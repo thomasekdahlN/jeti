@@ -625,7 +625,7 @@ end
 -- Play the status sound, or the generic error sound if the status has no sound file
 local function playStatusAudio(statusText)
     local path = string.format("/Apps/ecu/audio/%s.wav", statusText)
-    local file = io.open(path, "r")
+    local file = io.open(path:sub(2), "r") -- io.open only finds the file without the leading "/"
 
     if(file) then
         pcall(io.close, file)
@@ -861,4 +861,4 @@ end
 lang = fileJson(string.format("Apps/ecu/locale/%s.jsn", system.getLocale()))
     or fileJson("Apps/ecu/locale/en.jsn")
     or {appName = "ECU", window1 = "ECU", window2 = "ECU"}
-return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='3.0', name=string.format("%s -16", lang.appName)}
+return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='3.1', name=string.format("%s -16", lang.appName)}

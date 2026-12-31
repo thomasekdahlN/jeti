@@ -89,14 +89,16 @@ function alarmhelper.Audio(tmpConfig)
     local audioFile
 
     if(tmpConfig and tmpConfig.enable and canAudio() and tmpConfig.file) then
-        audioPath = string.format("/%s/%s", audioRoot, tmpConfig.file)
+        -- io.open only finds the file without a leading "/", playFile needs it for an absolute path
+        audioPath = string.format("%s/%s", audioRoot, tmpConfig.file)
         audioFile = io.open(audioPath, "r")
 
         if(audioFile) then
-            pcall(function() audioFile:close() end)
-            system.playFile(audioPath, AUDIO_IMMEDIATE) -- alarms must not wait behind queued audio
+            pcall(io.close, audioFile)
+            system.playFile("/" .. audioPath, AUDIO_IMMEDIATE) -- alarms must not wait behind queued audio
         else
             logh.warn("alarmhelper.Audio", string.format("Missing audio file: %s", audioPath))
+            system.playBeep(2, 3000, 200) -- an enabled alarm must never be silent
         end
     end
 end

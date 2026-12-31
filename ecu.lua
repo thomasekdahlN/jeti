@@ -1028,4 +1028,4 @@ lang = loadh.fileJson(string.format("%s/locale/%s.jsn", APP_ROOT, system.getLoca
     or loadh.fileJson(string.format("%s/locale/en.jsn", APP_ROOT))
     or {appName = "ECU", window1 = "ECU", window2 = "ECU"}
 
-return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='3.0', name=lang.appName}
+return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='3.1', name=lang.appName}
