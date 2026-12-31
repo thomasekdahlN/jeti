@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Radial Dashboard</title>
+</head>
+<body>
+
+<h1>Radial Dashboard - engine monitoring for radial engines</h1>
+<p>For engines with 1 to 7 cylinders, with default limits for the Moki S 250. Shows the temperature of every cylinder and the RPM, and tells you by voice, message and vibration when something is wrong. When everything is fine it is completely silent.</p>
+<p>
+<img src="normal.jpg">
+<img src="alarm.jpg">
+<img src="message.jpg">
+<img src="small.jpg">
+<img src="cylinders-3.jpg">
+<img src="cylinders-7.jpg">
+</p>
+
+<h2>What you see</h2>
+<ul>
+<li>The engine seen from the front: cylinder 1 at 12 o'clock, the others counted counter clockwise</li>
+<li>Each cylinder with its temperature now, and its highest temperature beside it</li>
+<li>Colors: blue = cold, green = normal, yellow = warning, red with flashing outline = critical, grey = sensor lost, outline only = no sensor selected</li>
+<li>RPM now, highest and lowest, and the engine state</li>
+<li>Two windows: "Radial Dashboard" (full screen) and "Radial small"</li>
+</ul>
+
+<h2>What it warns about</h2>
+<ul>
+<li>High cylinder temperature: warning and critical</li>
+<li>High RPM: warning and critical</li>
+<li>RPM too low while the engine runs</li>
+<li>Engine stopped, unless you stopped it with the ignition switch</li>
+<li>Lost sensor, or all engine telemetry lost</li>
+</ul>
+<p>Every alarm is written to the Jeti flight log. Critical temperature and RPM alarms repeat every 30 seconds for as long as they last.</p>
+
+<h2>Setup</h2>
+<p>
+<img src="sensors.jpg">
+<img src="limits.jpg">
+</p>
+<ol>
+<li>Turn the model on so the sensors are detected. Add the app in Applications - User Applications.</li>
+<li>Open Applications - Radial Dashboard and choose the number of cylinders. The menu and the windows follow it.</li>
+<li>Select the RPM sensor. If there is only one it is already selected.</li>
+<li>Select a temperature sensor for each cylinder. Cylinders without a sensor are left at ---.</li>
+<li>Select the ignition switch. On must mean that the engine can run. Without it, every engine stop gives an alarm.</li>
+<li>Optional: select a switch for alarm sound and vibration. Messages are still shown and logged when it is off.</li>
+<li>Add the window "Radial Dashboard" in Timers/Sensors - Displayed Telemetry.</li>
+</ol>
+
+<h2>Default limits</h2>
+<ul>
+<li>Normal temperature from 90 C, warning at 130 C, critical at 140 C</li>
+<li>Low RPM 800, warning at 4800, critical at 5500</li>
+</ul>
+<p>All limits can be changed in the setup and reset to default. The temperatures depend on where the sensors are mounted, so check them against your own engine. For other engines than the Moki S 250, set the limits from the manual of the engine. The limits are in Celsius.</p>
+
+<h2>Good to know</h2>
+<ul>
+<li>After a planned stop, temperature alarms wait 10 minutes, because the cylinders get warmer for a while after the engine stops.</li>
+<li>If you see "Check ignition switch setup", the engine started while the ignition switch was off. The switch is probably reversed.</li>
+<li>The app only reads telemetry and cannot control the engine. It does not replace your own checks before flight.</li>
+</ul>
+<p>Transmitters: Jeti DC-24 and DS-24, all versions.</p>
+</body>
+</html>
