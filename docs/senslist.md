@@ -53,7 +53,7 @@ flowchart LR
 
 ## What to send
 
-Open a GitHub issue at <https://github.com/thomasekdahlN/jeti-ecu-telemetry-dashboard/issues> titled `New turbine support: <make> <model>`, and attach the files. Include:
+Open a GitHub issue at <https://github.com/thomasekdahlN/jeti/issues> titled `New turbine support: <make> <model>`, and attach the files. Include:
 
 | Item | Example |
 | --- | --- |

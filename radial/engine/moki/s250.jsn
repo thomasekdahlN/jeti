@@ -1,0 +1,19 @@
+{
+    "name"      : "Moki S 250",
+    "cylinders" : 5,
+    "temp" : {
+        "normal"   : 90,
+        "warning"  : 130,
+        "critical" : 140
+    },
+    "rpm" : {
+        "low"      : 800,
+        "warning"  : 4800,
+        "critical" : 5500,
+        "power"    : 2500
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "Handbook and https://rc.ekdahl.no/equipment/moki/250s.html"
+}

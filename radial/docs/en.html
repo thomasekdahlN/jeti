@@ -7,14 +7,16 @@
 <body>
 
 <h1>Radial Dashboard - engine monitoring for radial engines</h1>
-<p>For engines with 1 to 7 cylinders, with default limits for the Moki S 250. Shows the temperature of every cylinder and the RPM, and tells you by voice, message and vibration when something is wrong. When everything is fine it is completely silent.</p>
+<p>For radial engines with 1 to 9 cylinders. Pick your engine from the list (Moki, UMS, Saito, Seidel, NGH, O.S. or other), and the number of cylinders and all limits follow. Shows the temperature of every cylinder, the RPM and the ignition battery, and tells you by voice, message and vibration when something is wrong. When everything is fine it is completely silent.</p>
 <p>
 <img src="normal.jpg">
 <img src="alarm.jpg">
 <img src="message.jpg">
+<img src="battery.jpg">
 <img src="small.jpg">
 <img src="cylinders-3.jpg">
 <img src="cylinders-7.jpg">
+<img src="cylinders-9.jpg">
 </p>
 
 <h2>What you see</h2>
@@ -23,6 +25,7 @@
 <li>Each cylinder with its temperature now, and its highest temperature beside it</li>
 <li>Colors: blue = cold, green = normal, yellow = warning, red with flashing outline = critical, grey = sensor lost, outline only = no sensor selected</li>
 <li>RPM now, highest and lowest, and the engine state</li>
+<li>Ignition battery: a bar with the charge left and the voltage, and the current and used mAh. Only shown if you select a battery</li>
 <li>Two windows: "Radial Dashboard" (full screen) and "Radial small"</li>
 </ul>
 
@@ -31,32 +34,32 @@
 <li>High cylinder temperature: warning and critical</li>
 <li>High RPM: warning and critical</li>
 <li>RPM too low while the engine runs</li>
+<li>Engine not responding: high throttle but low RPM (if you select the throttle)</li>
 <li>Engine stopped, unless you stopped it with the ignition switch</li>
+<li>Ignition battery low or critical, current too high, or wrong battery type selected</li>
 <li>Lost sensor, or all engine telemetry lost</li>
 </ul>
-<p>Every alarm is written to the Jeti flight log. Critical temperature and RPM alarms repeat every 30 seconds for as long as they last.</p>
+<p>Every alarm is written to the Jeti flight log. Critical temperature, RPM and battery alarms repeat every 30 seconds for as long as they last.</p>
 
 <h2>Setup</h2>
 <p>
-<img src="sensors.jpg">
-<img src="limits.jpg">
+<img src="setup.jpg">
+<img src="engines.jpg">
 </p>
 <ol>
 <li>Turn the model on so the sensors are detected. Add the app in Applications - User Applications.</li>
-<li>Open Applications - Radial Dashboard and choose the number of cylinders. The menu and the windows follow it.</li>
+<li>Open Applications - Radial Dashboard and choose engine make and engine. The menu and the windows follow it. Use the make "other" if your engine is not listed.</li>
 <li>Select the RPM sensor. If there is only one it is already selected.</li>
 <li>Select a temperature sensor for each cylinder. Cylinders without a sensor are left at ---.</li>
 <li>Select the ignition switch. On must mean that the engine can run. Without it, every engine stop gives an alarm.</li>
+<li>Optional: select the throttle stick. The app can then warn when the engine does not follow, and log the throttle position when the engine stops. Full throttle must read as high.</li>
 <li>Optional: select a switch for alarm sound and vibration. Messages are still shown and logged when it is off.</li>
+<li>Optional: select the ignition battery type, its sensors for voltage, used mAh and current, and the capacity.</li>
 <li>Add the window "Radial Dashboard" in Timers/Sensors - Displayed Telemetry.</li>
 </ol>
 
-<h2>Default limits</h2>
-<ul>
-<li>Normal temperature from 90 C, warning at 130 C, critical at 140 C</li>
-<li>Low RPM 800, warning at 4800, critical at 5500</li>
-</ul>
-<p>All limits can be changed in the setup and reset to default. The temperatures depend on where the sensors are mounted, so check them against your own engine. For other engines than the Moki S 250, set the limits from the manual of the engine. The limits are in Celsius.</p>
+<h2>Limits</h2>
+<p>Every engine has its own file with the limits. Most of them are estimates, because the manufacturers give no temperature limits, and for several engines no RPM limits either. Compare them with the manual of your engine, and watch the temperatures on the first flights: they also depend on where the sensors are mounted. You can change the files or add your own in the folder radial/engine. The limits are in Celsius.</p>
 
 <h2>Good to know</h2>
 <ul>
@@ -65,5 +68,10 @@
 <li>The app only reads telemetry and cannot control the engine. It does not replace your own checks before flight.</li>
 </ul>
 <p>Transmitters: Jeti DC-24 and DS-24, all versions.</p>
+
+<h2>Release notes</h2>
+<ul>
+<li>1.1 - Engine list with cylinders and limits, up to 9 cylinders, ignition battery. The limits from the 1.0 menu are not used any more: choose your engine and select the sensors again.</li>
+</ul>
 </body>
 </html>

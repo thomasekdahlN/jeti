@@ -1,0 +1,19 @@
+{
+    "name"      : "O.S. FR5-300",
+    "cylinders" : 5,
+    "temp" : {
+        "normal"   : 80,
+        "warning"  : 150,
+        "critical" : 170
+    },
+    "rpm" : {
+        "low"      : 1400,
+        "warning"  : 8200,
+        "critical" : 8500,
+        "power"    : 3800
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "O.S.: practical range 1800 to 8500 rpm. Temperatures are estimates."
+}

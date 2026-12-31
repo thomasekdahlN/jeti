@@ -1,0 +1,7 @@
+{
+    "type"    : "life",
+    "cells"   : 5,
+    "low"     : 15.0,
+    "warning" : 15.5,
+    "high"    : 18.0
+}

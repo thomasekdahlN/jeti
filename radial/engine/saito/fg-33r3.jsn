@@ -1,0 +1,19 @@
+{
+    "name"      : "Saito FG-33R3",
+    "cylinders" : 3,
+    "temp" : {
+        "normal"   : 80,
+        "warning"  : 150,
+        "critical" : 170
+    },
+    "rpm" : {
+        "low"      : 1300,
+        "warning"  : 9200,
+        "critical" : 9500,
+        "power"    : 4300
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "Saito: practical rpm range. Temperatures are estimates."
+}

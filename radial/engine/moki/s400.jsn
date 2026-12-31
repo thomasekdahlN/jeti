@@ -1,0 +1,19 @@
+{
+    "name"      : "Moki S 400",
+    "cylinders" : 5,
+    "temp" : {
+        "normal"   : 90,
+        "warning"  : 130,
+        "critical" : 140
+    },
+    "rpm" : {
+        "low"      : 800,
+        "warning"  : 4400,
+        "critical" : 5000,
+        "power"    : 2200
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "Handbook: 3800 rpm with the recommended propeller. Limits above that are estimates."
+}

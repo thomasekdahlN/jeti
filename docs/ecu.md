@@ -33,7 +33,7 @@ If you want the shortest path to a working setup:
 | Step | Do this |
 | :---: | :--- |
 | **1** | 📦 [Install the app](#-installation-on-a-transmitter) with Jeti Studio, or copy `ecu.lc` or `ecu_16.lc` to the transmitter |
-| **2** | 📂 If you copy by hand: also copy the full `ecu/` directory |
+| **2** | 📂 If you copy by hand: also copy the full `ecu/`, `batt/` and `sound/` folders |
 | **3** | ➕ Add the ECU app from the transmitter Applications menu |
 | **4** | 🎛️ Choose converter family, turbine family, turbine config, battery config, and ECU sensor |
 | **5** | ✅ Verify the app starts without `Err` |
@@ -58,6 +58,10 @@ Your turbine or converter is not in the list? See [Is your turbine missing?](sen
 | ⛽ | Handles fuel threshold warnings and critical alerts |
 | 📴 | Detects ECU offline conditions after signal loss (status, RPM or EGT stop reporting) and repeats the warning up to 5 times |
 | 📈 | Logs every alarm and status change to the Jeti flight log timeline for post-flight analysis |
+| ⏱️ | Shows the run time, and the minutes of fuel left once the consumption is known |
+| 🧾 | Gives a flight summary after a planned stop, for example "Run 12:32 154K 790° 1.7V Fuel 87%": run time, highest RPM, EGT and pump voltage, and fuel used |
+| 🔧 | Follows the pump voltage from run to run and tells you after landing if it rises, which can mean a clogged fuel filter |
+| 🎚️ | Optional: warns if the turbine does not follow the throttle, and logs the throttle position with the low RPM alarm |
 | 🪲 | Reports important faults through a shared logger to make debugging easier |
 
 ## 🧩 Feature sets
@@ -113,11 +117,12 @@ Notes:
 
 | Capability | `ecu.lua` | `ecu_16.lua` |
 | :--- | :--- | :--- |
-| Telemetry windows | 2 (status/fuel and RPM/EGT/battery) | 1 (status/fuel/battery) |
+| Telemetry windows | 2 (full screen and small, both with everything) | 1 (status/fuel/battery) |
 | RPM2 / shaft RPM | ✅ | ➖ |
 | Alarm audio control switch | separate per-channel switch | single on/off switch for all alarms |
 | Alarm message control switch | separate per-channel switch | ➖ |
 | Alarm haptic control switch | separate per-channel switch | ➖ |
+| Fuel time left, flight summary, pump voltage trend, throttle | ✅ | ➖ |
 | Alarm config format | nested objects with `audio`, `message`, `haptic` | plain numeric `high` / `low` thresholds |
 | Fuel alarms | multi-threshold array with full alarm objects | percentage `warning` and `critical` thresholds |
 | Config validation | strict, with logged errors per field | structure checks, errors via `print()` |
@@ -125,60 +130,33 @@ Notes:
 | Runtime loop protection | `pcall`-guarded, repeated warning on a fault | `pcall`-guarded, repeated warning on a fault |
 | Centralized logging | `loghelper.lua` (info/warn/error) | `print()` only |
 | Helper libraries | external `require` modules | all helpers inlined |
-| Config directories | `turbine/`, `batterypack/`, `fuel/` | `turbine_16/`, `batterypack_16/`, `fuel_16/` |
+| Config directories | `turbine/`, `fuel/` | `turbine_16/`, `fuel_16/` |
+| Battery types and sounds | `batt/`, `sound/` | the same |
 
-## 📟 Telemetry windows and visualization
-
-The active telemetry presentation is intentionally simple and fast to render on the transmitter.
+## 📟 Telemetry windows
 
 ### Full app: `ecu.lua`
 
-The full app registers **two telemetry windows**.
+<p align="center">
+  <img src="../ecu/docs/normal.jpg" alt="The full screen window in normal flight" width="400">
+  <img src="../ecu/docs/small.jpg" alt="The small window" width="400">
+</p>
 
-#### Window 1
+There are two windows, "ECU Dashboard: full screen" and "ECU Dashboard: small". They show the same things:
 
-Shows the most important in-flight status information:
+- **Status line:** what the turbine is doing, and the run time. It is green while the turbine runs, and red with the name of the alarm when something is wrong. Grey `NO DATA` means that the ECU has not been online yet, or was switched off after a planned stop. Red `OFFLINE` means that contact was lost.
+- **RPM and EGT** as gauges, with the highest value below. Blue is low, green normal, yellow warning and red alarm. The marks on the gauges show the limits.
+- **RPM2** and **pump voltage**, if the ECU sends them.
+- **Fuel** as a bar with the percentage left, and the minutes left once the consumption is known.
+- **ECU battery** as an identical bar. The charge is calculated from the voltage and the battery type you selected, so it is a rough estimate.
 
-- **fuel level** on the left
-- **turbine status text** at the upper right
-- **pump voltage** and **ECU voltage** at the lower right
-
-Visualization:
-
-- fuel is shown as a **vertical segmented gauge** with `F` and `E` markers
-- when fuel is critically low, the normal gauge is replaced by a **blinking warning triangle** with the remaining percentage
-- turbine status is shown as large text such as normal status, `UNKNOWN`, `UNCONFIG`, `NO CONFIG`, or `OFFLINE`
-- pump and ECU voltages are shown as direct numeric voltage readouts
-
-#### Window 2
-
-Shows live engine values and peak values:
-
-- **ECU battery/voltage level** as a gauge on the left
-- **RPM** current and maximum values
-- **RPM2** current and maximum values
-- **EGT** current and maximum values
-
-Visualization:
-
-- ECU voltage is shown as a **vertical segmented battery-style gauge**
-- RPM, RPM2, and EGT are shown in a compact **table layout** with `SENS`, `NOW`, and `MAX` columns
-- RPM is abbreviated in **thousands** using `K`
-- EGT is shown in **degrees C**
+The limits for the colors are in the [config file of each turbine](#ecuturbineturbinejsn). `high` and `low` give alarms. `warning` only changes the color.
 
 ### Low-memory app: `ecu_16.lua`
 
-The `-16` version registers **one telemetry window**:
+One window with a fuel gauge, turbine status, pump voltage and ECU voltage. RPM and EGT are not shown, but their alarms work.
 
-- fuel gauge on the left
-- turbine status text on the upper right
-- pump and ECU voltage readouts on the lower right
-
-RPM and EGT are not shown in the telemetry window in the low-memory version. The alarm system fires audio and a message box directly using `AUDIO_IMMEDIATE` rather than going through the shared alarm helper. Status changes always show a message, but only fault statuses (names such as failure, bad, flameout, high temp) also play a sound, and the alarm off switch silences all of it.
-
-### Experimental windows
-
-There are additional experimental/legacy window modules in the repository, but they are **not registered by default** in the active runtime.
+Status changes always show a message, but only fault statuses (names such as failure, bad, flameout, high temp) also play a sound. The alarm off switch silences all of it.
 
 ## 🔌 Supported configuration families
 
@@ -256,7 +234,7 @@ The app is also in Jeti's own app list. On older low-memory transmitters, use op
 Copy these items to the transmitter application storage:
 
 - `ecu.lc` or `ecu_16.lc`
-- the full `ecu/` directory
+- the full `ecu/`, `batt/` and `sound/` folders
 
 After that:
 
@@ -292,6 +270,15 @@ Most combinations are designed so you do not need to edit JSON manually.
 - **Alarm off switch** — disables all alarms (audio and message) when active
 
 Assigning a switch is optional. If no switch is assigned, alarms are always enabled.
+
+### Turbine off switch and throttle
+
+`ecu.lua` has two more optional settings. The app works without them:
+
+- **Turbine off switch (on = run)**: the switch you stop the turbine with. The app then knows that a stop was planned. If the turbine is still running 15 seconds after the switch was turned off, the app says "Check switch setup", because the switch is probably reversed.
+- **Throttle**: warns if the RPM stays too low for 8 seconds at 70% throttle or more. Full throttle must read as high.
+
+**Reset pump voltage history** starts the pump voltage comparison again. Use it when you change turbine, pump or fuel filter.
 
 ## 📜 Logging and debugging
 
@@ -368,13 +355,14 @@ Use this checklist in order:
    - older/lower-memory transmitters: `ecu_16.lc`
 
 2. **Confirm the full `ecu/` asset folder was copied**
+   - the `batt/` and `sound/` folders are needed too
    - missing JSON, locale, or audio files can break startup or leave the app unusable
 
 3. **Open the debug console log**
    - the first `ERROR` line usually points to the failing file, sensor map, or status config
 
 4. **Re-copy the app files if the update may have been partial**
-   - replace both the compiled file and the `ecu/` directory together
+   - replace the compiled file and the `ecu/`, `batt/` and `sound/` folders together
 
 5. **Check the selected configuration on the transmitter**
    - verify converter family, turbine family, turbine config, battery config, and ECU sensor were selected correctly
@@ -395,7 +383,7 @@ Use this checklist in order:
    - if you customized JSON manually, validate the syntax and restore a known-good file if needed
 
 9. **If the log mentions missing audio files**
-   - re-copy the `ecu/audio/` content or the full `ecu/` folder
+   - re-copy the `sound/` folder. If a sound is missing, the app beeps instead
 
 10. **If the app still crashes after a clean copy**
     - remove the app entry from the transmitter
@@ -427,24 +415,14 @@ When reporting a transmitter crash or startup failure, include:
 
 ## 📸 Screenshots
 
-Representative screenshots from installation, alarms, and telemetry presentation:
-
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://cloud.githubusercontent.com/assets/26059207/25081407/87552642-234a-11e7-897d-e4f2ae4de45f.jpg" alt="alarm - ecu offline" width="100%"><br><sub>alarm - ecu offline</sub></td>
-    <td align="center" width="50%"><img src="https://cloud.githubusercontent.com/assets/26059207/25081408/875af9a0-234a-11e7-8c05-8a3d246c3d4a.jpg" alt="gui - configuration" width="100%"><br><sub>gui - configuration</sub></td>
+    <td align="center" width="50%"><img src="../ecu/docs/alarm%20-%20egt%20high.jpg" alt="EGT too high" width="100%"><br><sub>Alarm: EGT too high</sub></td>
+    <td align="center" width="50%"><img src="../ecu/docs/alarm%20-%20fuel%20critical.jpg" alt="Fuel critical" width="100%"><br><sub>Alarm: fuel critical</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://cloud.githubusercontent.com/assets/26059207/25081412/8a63e396-234a-11e7-821d-f0bab51e141d.jpg" alt="alarm - rc off" width="100%"><br><sub>alarm - rc off</sub></td>
-    <td align="center" width="50%"><img src="https://cloud.githubusercontent.com/assets/26059207/25081413/8a64ccf2-234a-11e7-8d4c-b7ea80fa20b6.jpg" alt="alarm - shaft rpm low" width="100%"><br><sub>alarm - shaft rpm low</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="https://cloud.githubusercontent.com/assets/26059207/25081414/8a7c2f32-234a-11e7-832a-1a6286d56952.jpg" alt="display - ecu battery and fuel indicators" width="100%"><br><sub>display - ecu battery and fuel indicators</sub></td>
-    <td align="center" width="50%"><img src="https://cloud.githubusercontent.com/assets/26059207/25081415/8a7fcb42-234a-11e7-8dcd-ee8d33662952.jpg" alt="display - ecu offline" width="100%"><br><sub>display - ecu offline</sub></td>
-  </tr>
-  <tr>
-    <td align="center" width="50%"><img src="https://user-images.githubusercontent.com/26059207/31859266-ace26e62-b709-11e7-8dd3-b01205e7d07a.png" alt="install - application added and running" width="100%"><br><sub>install - application added and running</sub></td>
-    <td align="center" width="50%"><img src="https://user-images.githubusercontent.com/26059207/31859268-ad135fd6-b709-11e7-8338-7fd456c0731d.png" alt="install - debug info after pressing the command button" width="100%"><br><sub>install - debug info after pressing the command button</sub></td>
+    <td align="center" width="50%"><img src="../ecu/docs/summary.jpg" alt="Flight summary after landing" width="100%"><br><sub>Flight summary after a planned stop</sub></td>
+    <td align="center" width="50%"><img src="../ecu/docs/configuration.jpg" alt="Setup menu" width="100%"><br><sub>Setup menu</sub></td>
   </tr>
 </table>
 
@@ -498,14 +476,15 @@ flowchart TD
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#ffb072','primaryTextColor':'#1b1b1f','primaryBorderColor':'#c2410c','secondaryColor':'#bae6fd','tertiaryColor':'#e2e8f0','lineColor':'#8b95a7','textColor':'#8b95a7','signalColor':'#8b95a7','signalTextColor':'#8b95a7','actorBkg':'#ffb072','actorBorder':'#c2410c','actorTextColor':'#1b1b1f','noteBkgColor':'#bae6fd','noteTextColor':'#1b1b1f'}}}%%
 flowchart LR
     T["turbine/turbine/preset.jsn"] --> C[Runtime config]
-    B["batterypack/preset.jsn"] --> C
+    B["batt/type.jsn"] --> C
+    A["ecuv/config.jsn"] --> C
     F["fuel/config.jsn"] --> C
     S["status/turbine.jsn"] --> C
     V["converter/converter/turbine/config.jsn"] --> C
     C --> R[ecu.lua runtime loop]
 ```
 
-`ecu_16.lua` uses the `turbine_16/`, `batterypack_16/`, and `fuel_16/` folders plus the same converter config, and takes its status alert behavior from the turbine `_16` preset instead of `status/<turbine>.jsn`. Its status decoding also shows `Status <n>` for an unmapped code instead of logging an error.
+`ecu_16.lua` uses the `turbine_16/` and `fuel_16/` folders plus the same battery types and converter config, and takes its status alert behavior from the turbine `_16` preset instead of `status/<turbine>.jsn`. Its status decoding also shows `Status <n>` for an unmapped code instead of logging an error.
 
 ### Startup flow
 
@@ -529,19 +508,19 @@ At startup, the selected combination is assembled from:
 
 - converter config in `ecu/converter/.../config.jsn`
 - turbine config in `ecu/turbine/.../*.jsn` or `ecu/turbine_16/.../*.jsn`
-- battery config in `ecu/batterypack/*.jsn` or `ecu/batterypack_16/*.jsn`
+- battery type in `batt/*.jsn`, and the ECU battery alarms in `ecu/ecuv/config.jsn`
 - fuel config in `ecu/fuel/config.jsn` or `ecu/fuel_16/config.jsn`
 - status config in `ecu/status/*.jsn`
 - locale config in `ecu/locale/*.jsn`
 
-`ecu.lua` uses the full `turbine/`, `batterypack/`, and `fuel/` schemas. `ecu_16.lua` uses the reduced `turbine_16/`, `batterypack_16/`, and `fuel_16/` schemas to save memory.
+`ecu.lua` uses the full `turbine/` and `fuel/` schemas. `ecu_16.lua` uses the reduced `turbine_16/` and `fuel_16/` schemas to save memory.
 
 The menus on the transmitter are filesystem-driven:
 
 - converter menu = folders in `ecu/converter/`
 - turbine menu = folders inside `ecu/converter/<converter>/`
 - turbine config menu = `.jsn` files in `ecu/turbine/<turbine>/` or `ecu/turbine_16/<turbine>/`
-- battery menu = `.jsn` files in `ecu/batterypack/` or `ecu/batterypack_16/`
+- battery menu = `.jsn` files in `batt/`
 
 This means a new turbine will not appear in setup unless the expected folders and files exist in the right places.
 
@@ -707,6 +686,11 @@ Each sensor block uses this shape:
 - `sensorname`
 - `high`
 - `low`
+- `warning` - `rpm` and `egt` only: the gauge turns yellow from here. No alarm
+- `power` - `rpm` only: the lowest RPM to expect at 70% throttle, for the "Turbine not responding" alarm
+
+> [!NOTE]
+> The `warning` and `power` values are estimates and the same for most turbines. Adjust them to your turbine.
 
 Each `high` and `low` block contains alarm metadata such as:
 
@@ -715,7 +699,7 @@ Each `high` and `low` block contains alarm metadata such as:
 - `message.enable` - enables or disables the Jeti popup message for that threshold
 - `message.seconds` - how long the popup message stays visible
 - `audio.enable` - enables or disables playback of the configured warning sound
-- `audio.file` - `.wav` file to play from `Apps/ecu/audio/`
+- `audio.file` - `.wav` file to play from `Apps/sound/`
 - `haptic.enable` - enables or disables transmitter vibration for that threshold
 - `haptic.stick` - which side should vibrate, typically `left` or `right`
 - `haptic.vibrationProfile` - Jeti vibration pattern/profile number used for the haptic alert
@@ -736,42 +720,26 @@ Schema difference from the full version:
 - typically includes `rpm`, `rpm2`, `egt`, `pumpv`, and `status`
 - `status` usually only needs `sensorname`
 
-#### `ecu/batterypack/*.jsn`
+#### `batt/*.jsn`
 
 Purpose:
 
-- defines ECU battery alarm thresholds and actions for the full app
+- defines the voltages of a battery type. Shared by all apps, including the Radial Dashboard
 
-Available presets cover several chemistries and cell counts:
+Available types: `lipo-1s` … `lipo-6s`, `life-1s` … `life-6s`, `a123-1s` … `a123-6s`, `liion-2s`, `liion-3s`, `nimh-04s` … `nimh-06s` and `nicd-06s` … `nicd-12s`.
 
-- `lipo-1s` … `lipo-6s`
-- `life-1s` … `life-6s`
-- `a123-1s` … `a123-6s`
-- `nicd-06s` … `nicd-12s`
+Keys:
 
-Schema:
+- `type` and `cells`
+- `low` - empty: 0 % on the bar, red, and the low battery alarm
+- `warning` - the bar turns yellow
+- `high` - full: 100 % on the bar. A higher voltage gives an alarm
 
-- same general alarm-block structure as the full turbine sensor files
-- `sensorname` is normally `ecuv`
-- includes metadata such as `type` and `cells`
-
-The `ecu/batterytype/` folder holds per-chemistry voltage-to-percentage reference data (`a123`, `life`, `lipo`, `nicd`, `nimh`).
-
-#### `ecu/batterypack_16/*.jsn`
+#### `ecu/ecuv/config.jsn`
 
 Purpose:
 
-- defines simplified ECU battery thresholds for the low-memory app
-
-Ships a reduced subset of presets (for example `lipo-2s`…`lipo-4s`, `life-2s`…`life-4s`, `a123-2s`…`a123-4s`, and `nicd-10s`) to save memory.
-
-Schema:
-
-- `sensorname`
-- `type`
-- `cells`
-- numeric `high`
-- numeric `low`
+- defines the text, sound, message and vibration of the ECU battery alarms in the full app
 
 #### `ecu/fuel/config.jsn`
 
@@ -847,12 +815,14 @@ Supported languages:
 | `it.jsn` | Italian           |
 | `no.jsn` | Norwegian         |
 
-Each locale file is a flat JSON object with the same 13 keys:
+Each locale file is a flat JSON object with the same 19 keys:
 
 - `appName` - application name shown in the transmitter menu
 - `window1`, `window2` - telemetry window titles
 - `selectConverterType`, `selectTurbineType`, `selectTurbineConfig`, `selectBatteryConfig`, `selectTurbineSensor`, `selectLeftTurbineSensor` - setup menu labels
-- `alarmOffSwitch`, `AudioOffSwitch`, `HapticOffSwitch`, `MessageOffSwitch` - switch labels
+- `alarmOffSwitch`, `AudioOffSwitch`, `HapticOffSwitch`, `MessageOffSwitch`, `turbineOffSwitch`, `throttle` - switch and control labels
+- `resetPump` - link that resets the pump voltage history
+- `fuel`, `battery`, `pump` - words in the telemetry windows
 
 Technical tokens (`ECU`, `RPM`, `EGT`, `volt`) and the product name `ECU Dashboard` are kept consistent across all languages.
 
@@ -860,7 +830,7 @@ To add a new language:
 
 1. Copy `ecu/locale/en.jsn` to `ecu/locale/<code>.jsn`, where `<code>` is the two-letter code returned by `system.getLocale()` on your transmitter.
 2. Translate the values only; do not rename, add, or remove keys.
-3. Keep every file at the same 13 keys so the interface stays complete in all languages.
+3. Keep every file at the same 19 keys so the interface stays complete in all languages.
 
 </details>
 
@@ -890,12 +860,12 @@ If you want the same turbine family to be selectable in both active entrypoints,
 ├── ecu_16.lc              # Compiled app for older transmitters
 ├── senslist.lua           # Sensor discovery utility (temporary app)
 ├── docs/                  # Jeti Lua API documentation
+├── batt/                  # Battery types, shared by all apps
+├── sound/                 # Voice files, shared by all apps
+├── tests/                 # Simulated flights, run on a computer
 ├── ecu/
-│   ├── audio/             # Alarm/status audio files (175 .wav files)
-│   ├── batterypack/       # Battery config for full app
-│   ├── batterypack_16/    # Battery config for low-memory app
-│   ├── batterytype/       # Battery chemistry voltage/percentage reference data
 │   ├── converter/         # Converter-specific sensor/status mapping
+│   ├── ecuv/              # Alarms for the ECU battery
 │   ├── fuel/              # Fuel config for full app
 │   ├── fuel_16/           # Fuel config for low-memory app
 │   ├── lib/               # Shared helpers used by entrypoints
@@ -912,13 +882,13 @@ Important helpers under `ecu/lib/`:
 
 - `alarmhelper.lua` - audio, message, and haptic alarm dispatch
 - `drawhelper.lua` - shared telemetry drawing helpers
+- `flighthelper.lua` - run time, fuel time left, flight summary, pump voltage trend and throttle check
 - `fuelhelper.lua` - fuel calculations and threshold helpers
 - `loadhelper.lua` - JSON/file loading helpers
 - `loghelper.lua` - centralized `info`, `warn`, and `error` logging
 - `sensorhelper.lua` - sensor discovery/menu helpers
 - `tablehelper.lua` - directory/file-backed selection list helpers
-- `window1.lua` and `window2.lua` - active telemetry window renderers
-- `window3.lua` and `window4.lua` - experimental/full-screen window renderers, not registered by default
+- `window1.lua` - draws both telemetry windows
 - `ecuvhelper.lua` - placeholder module reserved for future ECU-voltage helpers
 - `fakesensor.lua` - development-only fake sensor source for testing without live telemetry (its `require` is commented out in the entrypoints)
 
@@ -953,6 +923,12 @@ luac -p ecu_16.lua
 luac -p ecu/lib/loadhelper.lua
 luac -p ecu/lib/alarmhelper.lua
 luac -p ecu/lib/loghelper.lua
+```
+
+Run the simulated flights, which cover both versions and every converter:
+
+```bash
+lua tests/ecu_test.lua
 ```
 
 Run linting if `luacheck` is installed:

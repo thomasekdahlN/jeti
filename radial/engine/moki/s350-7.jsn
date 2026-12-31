@@ -1,0 +1,19 @@
+{
+    "name"      : "Moki S 350/7",
+    "cylinders" : 7,
+    "temp" : {
+        "normal"   : 90,
+        "warning"  : 130,
+        "critical" : 140
+    },
+    "rpm" : {
+        "low"      : 800,
+        "warning"  : 4800,
+        "critical" : 5500,
+        "power"    : 2500
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "As the S 300. All limits are estimates."
+}

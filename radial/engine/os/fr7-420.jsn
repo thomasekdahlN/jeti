@@ -1,0 +1,19 @@
+{
+    "name"      : "O.S. FR7-420",
+    "cylinders" : 7,
+    "temp" : {
+        "normal"   : 80,
+        "warning"  : 150,
+        "critical" : 170
+    },
+    "rpm" : {
+        "low"      : 1100,
+        "warning"  : 6700,
+        "critical" : 7000,
+        "power"    : 3200
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "O.S.: practical range 1500 to 7000 rpm. Temperatures are estimates."
+}

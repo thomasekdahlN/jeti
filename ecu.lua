@@ -10,7 +10,7 @@
 -- # Can be used and changed non commercial, but feel free to send us changes back to be incorporated in the main code.
 -- # If using parts of this project elsewhere, please give me credit for it
 -- #                       
--- # Version: 3.0
+-- # Version: 4.1
 -- ############################################################################# 
 
 local loadh      = require "ecu/lib/loadhelper"
@@ -19,11 +19,9 @@ local alarmh     = require "ecu/lib/alarmhelper"
 local sensorh    = require "ecu/lib/sensorhelper"
 local fuelh      = require "ecu/lib/fuelhelper"
 local logh       = require "ecu/lib/loghelper"
+local flighth    = require "ecu/lib/flighthelper"
 --local fake       = require "ecu/lib/fakesensor"
 local window1    = require "ecu/lib/window1"
-local window2    = require "ecu/lib/window2"
---local window3 = require "ecu/lib/window3"
---local window4 = require "ecu/lib/window4"
 
 local APP_ROOT = "Apps/ecu"
 local EMPTY_SENSOR = {value = 0, max = 0, valid = false}
@@ -35,11 +33,32 @@ local FAULT_REPEAT_SECONDS = 30
 local OFFLINE_REPEAT_SECONDS = 15 -- repeat the ECU offline warning this often...
 local OFFLINE_MAX_ALERTS = 5      -- ...at most this many times per offline period
 local OFFLINE_AUDIO = {enable = true, file = "Ecu converter offline.wav"}
+local DROPOUT_SECONDS = 3         -- a shorter telemetry gap keeps the last value and gives no alarm
+local START_GRACE     = 30        -- no alarms this long after power on, the ECU is starting up
+local RETURN_GRACE    = 3         -- the same when telemetry comes back while the turbine runs
+local SWITCH_CHECK    = 15        -- turbine still running this long after its switch was turned off = wrong setup
+-- Optional sensors that are reported if they stop working while the turbine runs
+local LOST_AUDIO = {
+    fuel  = {enable = true, file = "Fuel sensor problem.wav"},
+    pumpv = {enable = true, file = "Pumpv sensor problem.wav"},
+    rpm2  = {enable = true, file = "Rpm2 sensor problem.wav"},
+    ecuv  = {enable = true, file = "ecuv_lost.wav"}
+}
+local THROTTLE_AUDIO = {enable = true, file = "no_response.wav"}
+local SWITCH_AUDIO   = {enable = true, file = "check_switch.wav"}
 
 -- Monotonic seconds since the transmitter started. system.getTime() is the wall clock and jumps
 -- when the date/time is changed, which would stretch or cut the alarm cooldown windows.
+-- The counter is a signed 32-bit number of milliseconds that wraps from positive to negative.
+local clockLast, clockOffset = 0, 0
 local function nowSeconds()
-    return system.getTimeCounter() // 1000
+    local counter = system.getTimeCounter()
+
+    if(clockLast > 0 and counter < 0) then
+        clockOffset = clockOffset + 4294967
+    end
+    clockLast = counter
+    return counter // 1000 + clockOffset
 end
 
 logh.init("ECU")
@@ -77,6 +96,12 @@ local TankSize           = 0
 -- Locals for the application
 local prevStatus = 0
 local audioOffSwitch, hapticOffSwitch, messageOffSwitch = 0,0,0
+local turbineOffSwitch                    -- Optional: off = the turbine is stopped on purpose
+local throttleInput                       -- Optional: the throttle stick
+local throttlePos                         -- Percent, nil if it is not known
+local switchOffAt, switchSaid = false, false
+local lowRpmSaid    = false               -- The low rpm alarm has been given since the turbine last ran
+local standingStill = false               -- The turbine does not turn, and that was announced or never ran
 local configValid = false
 
 local lang              = {"..."} -- Language read from file
@@ -113,11 +138,12 @@ local sensorState = {
     valid = 0,
     allOnline = false,
     hadFullSignal = false,
+    quiet = false,     -- true while the turbine is stopped on purpose
     offlineAlerts = 0, -- offline warnings given since the ECU was last online
     configError = false -- true when a sensor is selected but the configuration is unusable (no monitoring)
 }
 
-local nextFaultAlert = 0 -- system time of the next repeated "monitoring is off" warning
+local nextFaultAlert = false -- system time of the next repeated "monitoring is off" warning
 
 local SensorID              = 0
 local ConverterTypeTable    = {"..."}   -- Array with all available turbine types
@@ -152,6 +178,10 @@ local function resetMonitoringState()
     sensorState.allOnline = false
     sensorState.hadFullSignal = false
     sensorState.offlineAlerts = 0
+    sensorState.quiet = false
+    switchOffAt, switchSaid = false, false
+    lowRpmSaid, standingStill = false, false
+    flighth.reset()
 
     for alarmKey, _ in pairs(fuelAlarm) do
         fuelAlarm[alarmKey] = nil
@@ -215,6 +245,12 @@ local function validateConfig()
         return false
     end
 
+    -- Without any of these nothing useful is monitored, so that must not look like a working setup
+    if(not hasSensorMapping("rpm") and not hasSensorMapping("egt")) then
+        logh.error("validateConfig", "Converter has no rpm or egt sensor", 3)
+        return false
+    end
+
     -- Alarm structure is dereferenced in the runtime loop, so reject incomplete presets here
     -- instead of failing later while the turbine is running.
     for _, sensorName in ipairs(thresholdSensors) do
@@ -225,6 +261,11 @@ local function validateConfig()
                 or not validThreshold(sensorConfig.high)
                 or not validThreshold(sensorConfig.low)) then
                 logh.error("validateConfig", string.format("Invalid high/low alarm config: %s", sensorName), 3)
+                return false
+            end
+            if(sensorConfig.warning ~= nil and (type(sensorConfig.warning) ~= "number"
+                or sensorConfig.warning <= sensorConfig.low.value or sensorConfig.warning > sensorConfig.high.value)) then
+                logh.error("validateConfig", string.format("Warning must be between low and high: %s", sensorName), 3)
                 return false
             end
         end
@@ -320,6 +361,22 @@ end
 
 --------------------------------------------------------------------
 -- Read the config file for a spesific turbine, this is the first config that has to be run
+-- The alarms for the ECU battery, with the voltages of the selected battery. The files in Apps/batt
+-- only describe the batteries and are shared with the other dashboards.
+local function loadBattery()
+    local battery = loadh.fileJson(string.format("Apps/batt/%s.jsn", BatteryConfig))
+    local alarms  = loadh.fileJson(string.format("%s/ecuv/config.jsn", APP_ROOT))
+
+    if(type(battery) ~= "table" or type(alarms) ~= "table" or type(alarms.low) ~= "table" or type(alarms.high) ~= "table") then
+        return nil
+    end
+    alarms.low.value  = battery.low
+    alarms.high.value = battery.high
+    alarms.warning    = battery.warning
+    return alarms
+end
+
+----------------------------------------------------------------------
 local function loadConfig()
     local selectionValues = {
         ConverterType = ConverterType,
@@ -339,7 +396,7 @@ local function loadConfig()
     end
 
     -- Generic config loading adding to default turbine config
-    currentConfig.ecuv = loadh.fileJson(string.format("%s/batterypack/%s.jsn", APP_ROOT, BatteryConfig))
+    currentConfig.ecuv = loadBattery()
     currentConfig.fuel = loadh.fileJson(string.format("%s/fuel/config.jsn", APP_ROOT))
     currentConfig.status = loadh.fileJson(string.format("%s/status/%s.jsn", APP_ROOT, TurbineType))
     currentConfig.converter = loadh.fileJson(string.format("%s/converter/%s/%s/config.jsn", APP_ROOT, ConverterType, TurbineType))
@@ -505,7 +562,7 @@ local function initForm(subform)
         ConverterTypeTable, ConverterTypeIndex  = tableh.fromDirectory(string.format("%s/converter", APP_ROOT), ConverterType)
         TurbineTypeTable,   TurbineTypeIndex    = tableh.fromDirectory(string.format("%s/converter/%s", APP_ROOT, ConverterType), TurbineType)
         TurbineConfigTable, TurbineConfigIndex  = tableh.fromFiles(string.format("%s/turbine/%s", APP_ROOT, TurbineType), TurbineConfig)
-        BatteryConfigTable, BatteryConfigIndex  = tableh.fromFiles(string.format("%s/batterypack", APP_ROOT), BatteryConfig)
+        BatteryConfigTable, BatteryConfigIndex  = tableh.fromFiles("Apps/batt", BatteryConfig)
         collectgarbage()
 
         form.addRow(2)
@@ -547,6 +604,17 @@ local function initForm(subform)
         form.addRow(2)
         form.addLabel({label=lang.MessageOffSwitch, width=200})
         form.addInputbox(messageOffSwitch,true, function(value) messageOffSwitch=value; system.pSave("messageOffSwitch",value) end ) 
+
+        form.addRow(2)
+        form.addLabel({label=lang.turbineOffSwitch or "Turbine off switch", width=200})
+        form.addInputbox(turbineOffSwitch,false, function(value) turbineOffSwitch=value; switchSaid=false; system.pSave("turbineOffSwitch",value) end )
+
+        form.addRow(2)
+        form.addLabel({label=lang.throttle or "Throttle", width=200})
+        form.addInputbox(throttleInput,true, function(value) throttleInput=value; system.pSave("throttleInput",value) end )
+
+        form.addRow(1)
+        form.addLink(flighth.resetPumpTrend, {label=string.format("%s >>", lang.resetPump or "Reset pump voltage history")})
 
         form.addRow(1)
         form.addLabel({label=string.format("ECU converter: %s",ConverterType)})
@@ -640,11 +708,19 @@ local function processGeneric(tmpCfg)
     end
 
     sensor = sensorEntry.sensor
+    sensorEntry.alarm = nil
     if(not sensor or not sensor.valid) then
         return
     end
 
     sensorEntry.percent = fuelh.calcPercent(sensor.value, tmpCfg.high.value, tmpCfg.low.value)
+
+    -- Shown in the windows for as long as it lasts
+    if(sensor.value > tmpCfg.high.value) then
+        sensorEntry.alarm = tmpCfg.high
+    elseif(sensor.value < tmpCfg.low.value and alarmLowValuePassed[tmpCfg.sensorname]) then
+        sensorEntry.alarm = tmpCfg.low
+    end
 
     if(alarmTriggeredTime[tmpCfg.sensorname] >= nowSeconds()) then
         return
@@ -656,7 +732,7 @@ local function processGeneric(tmpCfg)
     -- All other sensors require exceeding the low threshold first.
     local armThreshold = (tmpCfg.sensorname == "ecuv") and 0 or tmpCfg.low.value
     if(sensor.value > armThreshold and not alarmLowValuePassed[tmpCfg.sensorname]
-        and not (turbineStopped and STOP_GATED_SENSORS[tmpCfg.sensorname])) then
+        and not (sensorState.quiet and STOP_GATED_SENSORS[tmpCfg.sensorname])) then
         alarmLowValuePassed[tmpCfg.sensorname] = true
     end
 
@@ -665,13 +741,23 @@ local function processGeneric(tmpCfg)
         alarmh.All(tmpCfg.high,string.format("%s (%.1f > %.1f)", tmpCfg.high.text, sensor.value, tmpCfg.high.value))
     elseif(sensor.value < tmpCfg.low.value and alarmLowValuePassed[tmpCfg.sensorname]) then
         alarmTriggeredTime[tmpCfg.sensorname] = nowSeconds() + 30
-        alarmh.All(tmpCfg.low,string.format("%s (%.1f < %.1f)", tmpCfg.low.text, sensor.value, tmpCfg.low.value))
+        lowRpmSaid = lowRpmSaid or tmpCfg.sensorname == "rpm"
+        alarmh.All(tmpCfg.low,string.format("%s (%.1f < %.1f)%s", tmpCfg.low.text, sensor.value, tmpCfg.low.value,
+            tmpCfg.sensorname == "rpm" and throttlePos and string.format(", throttle %d%%", throttlePos) or ""))
     end
 end
 
 
 -- Planned stop states. RPM, EGT and pump voltage fall below their low limits on purpose here.
 local STOPPED_WORDS = {"stop", "off", "cool", "ready", "lock", "standby", "trim low", "stick low"}
+
+-- RPM, EGT and pump voltage fall below their low limits when the turbine stops. They are armed
+-- again by the next run (a real reading above the low limit).
+local function disarmLowAlarms()
+    for sensorName, _ in pairs(STOP_GATED_SENSORS) do
+        alarmLowValuePassed[sensorName] = false
+    end
+end
 
 local function isStoppedStatus(statusText)
     local lowered = string.lower(statusText)
@@ -707,14 +793,16 @@ local function processStatus(tmpCfg)
         return
     end
 
+    if(sensorEntry.code == sensor.value and prevStatus == sensorEntry.text) then
+        return -- Same code as last time
+    end
+
+    -- An unknown code gets a name of its own, so it is reported once like any other new status
     statusCode = tostring(math.floor(sensor.value))
     statusText = config.converter.statusmap and config.converter.statusmap[statusCode]
+        or string.format("Status %s", statusCode)
+    sensorEntry.code = sensor.value
     sensorEntry.text = statusText
-
-    if(not statusText) then
-        logh.error("processStatus", string.format("Unknown status code: %s", statusCode), 2)
-        return
-    end
 
     -- If status hasn't changed since last check, nothing to do
     if(prevStatus == statusText) then
@@ -729,9 +817,8 @@ local function processStatus(tmpCfg)
     -- disarm them and keep them disarmed until the next run (a real reading above the low limit).
     turbineStopped = isStoppedStatus(statusText)
     if(turbineStopped) then
-        for sensorName, _ in pairs(STOP_GATED_SENSORS) do
-            alarmLowValuePassed[sensorName] = false
-        end
+        sensorState.quiet = true
+        disarmLowAlarms()
     end
 
     -- If still inside the startup cooldown, suppress the alarm output
@@ -770,6 +857,96 @@ local function enableAlarmCheck(OffSwitch)
 end
 
 ----------------------------------------------------------------------
+-- Throttle in percent, nil if none is selected. The value goes from -1 to 1, or from 0 to 1 if the
+-- control is set up as one-way ("C" in the mode).
+local function readThrottle()
+    local info = throttleInput and system.getSwitchInfo(throttleInput)
+    local v    = info and info.assigned ~= false and info.value
+
+    if(type(v) ~= "number" or v ~= v) then
+        return nil
+    end
+    if(not (type(info.mode) == "string" and info.mode:find("C", 1, true))) then
+        v = (v + 1) / 2
+    end
+    return math.floor(math.max(0, math.min(1, v)) * 100 + 0.5)
+end
+
+----------------------------------------------------------------------
+-- Is the turbine stopped on purpose? Known from the ECU status, or from the turbine off switch.
+-- Converters without status: stopped if it does not turn (that was announced when it happened).
+local function updateQuiet()
+    local rpm    = SensorT.rpm and SensorT.rpm.sensor
+    local limits = hasSensorMapping("rpm") and config.rpm
+    local now    = nowSeconds()
+    local quiet  = turbineStopped
+
+    if(not hasSensorMapping("status")) then
+        quiet = standingStill
+    end
+
+    if(enableAlarmCheck(turbineOffSwitch)) then
+        switchOffAt = false
+    else
+        switchOffAt = switchOffAt or now
+        if(limits and rpm and rpm.valid and rpm.value >= limits.low.value and now - switchOffAt >= SWITCH_CHECK) then
+            -- Still running: a wrong switch or direction must not hide the alarms
+            if(not switchSaid and not quiet) then
+                switchSaid = true
+                if(enableAlarmMessage) then
+                    system.messageBox("ECU: Check turbine off switch", 5)
+                end
+                alarmh.Audio(SWITCH_AUDIO)
+            end
+        else
+            quiet = true
+        end
+    end
+
+    if(quiet and not sensorState.quiet) then
+        disarmLowAlarms()
+    end
+    sensorState.quiet = quiet
+end
+
+----------------------------------------------------------------------
+-- The low alarms are given once when the turbine stops, not again and again while it stands still.
+-- They stay armed until the low rpm alarm has really been given, so a flameout is never missed.
+local function checkStandingStill()
+    local rpm = hasSensorMapping("rpm") and SensorT.rpm.sensor
+
+    if(not rpm or not rpm.valid) then
+        return
+    end
+    if(rpm.value >= config.rpm.low.value) then
+        lowRpmSaid, standingStill = false, false
+    elseif(flighth.isStopRpm(rpm.value, config.rpm.low.value) and (lowRpmSaid or not alarmLowValuePassed.rpm)) then
+        standingStill = true
+        disarmLowAlarms()
+    end
+end
+
+----------------------------------------------------------------------
+-- An optional sensor that worked and then stopped while the turbine runs is reported once
+local function checkLostSensors()
+    local entry
+
+    if(not flighth.state().running or not sensorState.allOnline or sensorState.quiet) then
+        return
+    end
+    for sensorName, audio in pairs(LOST_AUDIO) do
+        entry = SensorT[sensorName]
+        if(entry and entry.lost and not entry.lostSaid and hasSensorMapping(sensorName)) then
+            entry.lostSaid = true
+            if(enableAlarmMessage) then
+                system.messageBox(string.format("ECU: %s sensor lost", string.upper(sensorName)), 5)
+            end
+            alarmh.Audio(audio)
+        end
+    end
+end
+
+----------------------------------------------------------------------
 -- Reset all alarms with 10 seconds pause until telemetry systems is stabilised after first loop with all sensors read
 local function resetAlarmTriggeredTime(delay)
 
@@ -786,8 +963,10 @@ local function readParamsFromSensor(tmpSensorID)
     local countSensors      = 0
     local countCritical     = 0
     local countCriticalValid = 0
+    local now = nowSeconds()
     local sensorEntry
     local sensorParam
+    local sensor
 
     for tmpSensorName, tmpSensorParam in pairs(config.converter.sensormap) do
         sensorEntry = SensorT[tmpSensorName] or newSensorEntry()
@@ -795,27 +974,34 @@ local function readParamsFromSensor(tmpSensorID)
         sensorParam = tonumber(tmpSensorParam) or 0
 
         if(sensorParam > 0) then
-            --print(string.format("rsensor: %s : %s : %s", tmpSensorID, tmpSensorName, tonumber(tmpSensorParam)))
-            sensorEntry.sensor = system.getSensorByID(tmpSensorID, sensorParam)
+            sensor = system.getSensorByID(tmpSensorID, sensorParam)
 
-            if(sensorEntry.sensor) then
+            if(sensor or sensorEntry.seen) then
                 countSensors = countSensors + 1
                 if(CRITICAL_SENSORS[tmpSensorName]) then
                     countCritical = countCritical + 1
                 end
+            end
 
-                if(sensorEntry.sensor.valid) then
-                    countSensorsValid = countSensorsValid + 1
-                    if(CRITICAL_SENSORS[tmpSensorName]) then
-                        countCriticalValid = countCriticalValid + 1
-                    end
-                else
-                    -- The sensor exist, but is not valid yet.
-                    sensorEntry.sensor.value = 0
-                    sensorEntry.percent = 0
+            if(sensor and sensor.valid) then
+                sensorEntry.sensor = sensor
+                sensorEntry.seen = true
+                sensorEntry.invalidAt, sensorEntry.lost, sensorEntry.lostSaid = nil, nil, nil
+            elseif(sensorEntry.seen) then
+                sensorEntry.invalidAt = sensorEntry.invalidAt or now
+                if(now - sensorEntry.invalidAt >= DROPOUT_SECONDS) then
+                    sensorEntry.lost = true
+                end
+            end
+
+            if(sensorEntry.seen and not sensorEntry.lost) then
+                -- Valid, or a short gap where the last reading is kept
+                countSensorsValid = countSensorsValid + 1
+                if(CRITICAL_SENSORS[tmpSensorName]) then
+                    countCriticalValid = countCriticalValid + 1
                 end
             else
-                -- The sensor does not exist, ignore it. (not counting, no values)
+                -- Not valid yet, lost, or it does not exist
                 sensorEntry.sensor = EMPTY_SENSOR
                 sensorEntry.percent = 0
             end
@@ -842,8 +1028,12 @@ local function readParamsFromSensor(tmpSensorID)
         sensorState.offlineAlerts = 0
         if(not sensorState.hadFullSignal) then
             sensorState.hadFullSignal = true
-            resetAlarmTriggeredTime(30) -- Suppress all alarms for 30 s after first full signal to let ECU boot states settle
+            -- Let the ECU boot states settle. In flight the alarms must be back at once.
+            resetAlarmTriggeredTime(flighth.state().running and RETURN_GRACE or START_GRACE)
         end
+    elseif(sensorState.quiet) then
+        -- Switched off after a planned stop, that is not a fault
+        sensorState.hadFullSignal = false
     elseif((sensorState.hadFullSignal or sensorState.offlineAlerts > 0)
         and sensorState.offlineAlerts < OFFLINE_MAX_ALERTS
         and alarmTriggeredTime.offline < nowSeconds()) then -- Only trigger if the ECU has been online before
@@ -885,6 +1075,8 @@ local function init()
     audioOffSwitch    = system.pLoad("audioOffSwitch")
     hapticOffSwitch   = system.pLoad("hapticOffSwitch")
     messageOffSwitch  = system.pLoad("messageOffSwitch")
+    turbineOffSwitch  = system.pLoad("turbineOffSwitch")
+    throttleInput     = system.pLoad("throttleInput")
 
     alarmh.init(
         function()
@@ -895,8 +1087,7 @@ local function init()
         end,
         function()
             return enableAlarmAudio
-        end,
-        APP_ROOT
+        end
     )
 
     fuelh.init(
@@ -916,11 +1107,7 @@ local function init()
 
     window1.init(function()
         return SensorID, SensorT, config, sensorState
-    end)
-
-    window2.init(function()
-        return SensorID, SensorT, config, sensorState
-    end)
+    end, lang)
 
     -- A failure here must not stop the app from starting: the windows and the repeated warning
     -- in loop() report an unusable configuration instead.
@@ -929,11 +1116,8 @@ local function init()
     -- read all the config files
     reloadConfig("init")
 
-    system.registerTelemetry(1, lang.window1, 2,window1.show)
-    system.registerTelemetry(2, lang.window2, 2, window2.show)
-
-    --system.registerTelemetry(2, lang.window1, 2, telemetry1.window)  
-    --system.registerTelemetry(2, "Large", 4, window4.show)  - Full screen 
+    system.registerTelemetry(1, lang.window1, 4, window1.full)  -- Full screen
+    system.registerTelemetry(2, lang.window2, 2, window1.small)
 
     resetAlarmTriggeredTime(10800) -- No alarms until 3 hours after turn on, or another reset event (like all sensors online)
 
@@ -943,11 +1127,22 @@ end
 ----------------------------------------------------------------------
 -- One cycle of sensor reading and alarm processing (called through pcall from loop)
 local function loopBody()
+    local event
+    local text
+
     enableAlarmAudio   = enableAlarmCheck(audioOffSwitch)
     enableAlarmHaptic  = enableAlarmCheck(hapticOffSwitch)
     enableAlarmMessage = enableAlarmCheck(messageOffSwitch)
 
+    throttlePos        = readThrottle()
+
     readParamsFromSensor(SensorID)
+
+    -- Status first: it tells if low readings are a planned stop
+    if(hasSensorMapping("status")) then
+        processStatus(config.status)
+    end
+    updateQuiet()
 
     -- All converters has these sensors
     if(hasSensorMapping("fuel")) then
@@ -970,12 +1165,25 @@ local function loopBody()
         processGeneric(config.ecuv)
     end
 
-    -- Check if converter has these sensor before processing them, since the availibility varies
-    if(hasSensorMapping("status")) then
-        processStatus(config.status)
-    end
     if(hasSensorMapping("rpm2")) then
         processGeneric(config.rpm2)
+    end
+
+    checkStandingStill()
+    checkLostSensors()
+
+    event, text = flighth.update(nowSeconds(), SensorT, config, sensorState.quiet, throttlePos)
+    if(event) then
+        -- The flight summary and pump message come after landing and have no sound
+        if(enableAlarmMessage) then
+            system.messageBox(string.format("ECU: %s", text), 8)
+        end
+        if(event == "throttle") then
+            alarmh.Audio(THROTTLE_AUDIO)
+            if(enableAlarmHaptic) then
+                system.vibration(true, 4)
+            end
+        end
     end
 end
 
@@ -986,7 +1194,7 @@ end
 local function faultAlert(reason, detail)
     local now = nowSeconds()
 
-    if(now < nextFaultAlert) then
+    if(nextFaultAlert and now < nextFaultAlert) then
         return
     end
     nextFaultAlert = now + FAULT_REPEAT_SECONDS
@@ -1028,4 +1236,4 @@ lang = loadh.fileJson(string.format("%s/locale/%s.jsn", APP_ROOT, system.getLoca
     or loadh.fileJson(string.format("%s/locale/en.jsn", APP_ROOT))
     or {appName = "ECU", window1 = "ECU", window2 = "ECU"}
 
-return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='3.1', name=lang.appName}
+return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='4.1', name=lang.appName}

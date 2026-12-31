@@ -1,5 +1,5 @@
 -- #############################################################################
--- # Radial Dashboard - telemetry monitoring for radial engines with 1 to 7 cylinders
+-- # Radial Dashboard - telemetry monitoring for radial engines with 1 to 9 cylinders
 -- #
 -- # Copyright (c) 2026, Thomas Ekdahl (thomas@ekdahl.no)
 -- #
@@ -10,9 +10,9 @@
 -- # Silent cockpit: no message, sound or vibration unless something is wrong.
 -- #############################################################################
 
--- Channels 1-7 are the cylinder head temperatures, channel 8 is the engine speed
-local MAX_CYLINDERS = 7
-local RPM           = 8
+-- Channels 1-9 are the cylinder head temperatures, channel 10 is the engine speed
+local MAX_CYLINDERS = 9
+local RPM           = 10
 
 -- Everything is timed in integer milliseconds from system.getTimeCounter(). The counter is a signed
 -- 32-bit number that can be negative and wraps around, so times are only compared by their
@@ -30,22 +30,39 @@ local SOUND_TIME    = 2500    -- Assumed length of one announcement
 local STOP_RPM      = 200
 local TEMP_HYST, RPM_HYST, LOW_HYST = 3, 200, 50
 
--- Limits: 1 normal from, 2 warning, 3 critical (C), 4 low, 5 warning, 6 critical (rpm).
--- Defaults for the Moki S 250, from its handbook. Rpm critical is below the 5800 rpm ignition
--- cut, otherwise the ignition could cut before the alarm is given.
-local DEFAULT_LIMITS = {90, 130, 140, 800, 4800, 5500}
+local POWER_HOLD    = 5000    -- High throttle this long without the rpm for it = not responding
+local POWER_THROTTLE = 70     -- High throttle, in percent
 
--- Events: 1-7 cylinder temperature, 8 high rpm, and these
-local EV_LOW, EV_STOPPED, EV_OFFLINE, EV_CYL_LOST, EV_RPM_LOST, EV_SWITCH = 9, 10, 11, 11, 19, 20
--- (EV_CYL_LOST + cylinder = 12-18)
-local EV_ORDER = {10, 8, 9, 1, 2, 3, 4, 5, 6, 7, 11, 19, 12, 13, 14, 15, 16, 17, 18, 20} -- Most serious first
+-- Limits: 1 normal from, 2 warning, 3 critical (C), 4 low, 5 warning, 6 critical (rpm),
+-- 7 lowest rpm at high throttle (only used if a throttle control is selected).
+-- They come from the engine files in Apps/radial/engine. These, for the Moki S 250 with 5 cylinders,
+-- are only used if the file cannot be read.
+local DEFAULT_LIMITS = {90, 130, 140, 800, 4800, 5500, 2500}
+local DEFAULT_AMPS   = 3
+
+local BATT_HOLD      = 5000   -- The ignition battery must be low this long, starting takes a short peak
+local BATT_USED      = {80, 90} -- Percent of the capacity used: warning, critical
+
+-- Events: 1-9 cylinder temperature, 10 high rpm, and these
+local EV_LOW, EV_STOPPED, EV_OFFLINE, EV_CYL_LOST, EV_RPM_LOST, EV_SWITCH, EV_POWER = 11, 12, 13, 13, 23, 24, 25
+-- (EV_CYL_LOST + cylinder = 14-22)
+local EV_BATT, EV_BATT_LOST, EV_AMPS, EV_BATT_TYPE = 26, 27, 28, 29
+local EV_ORDER = {12, 10, 11, 25, 26, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 23, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+    27, 28, 24, 29} -- Most serious first, every event once
 local WARNING, CRITICAL = 1, 2
 
 -- Settings
-local cylinders = 5           -- Number of cylinders on the engine
-local sensors = {}            -- id, param for each channel (16 integers), id 0 = not selected
+local engineMake, engineModel -- Folder and file in Apps/radial/engine
+local cylinders = 5           -- From the engine file, like the limits
 local limits                  -- As DEFAULT_LIMITS
+local maxAmps                 -- Highest normal ignition current
+local sensors = {}            -- id, param for each channel (20 integers), id 0 = not selected
+local batteryName             -- File in Apps/batt, nil = no ignition battery to watch
+local battery                 -- What is in it: low, warning and high voltage
+local battSensors = {}        -- id, param of voltage, used mAh and current (6 integers)
+local battCapacity = 0        -- mAh, 0 = not known
 local ignitionSwitch          -- Off = the engine is stopped on purpose
+local throttle                -- Optional: the throttle stick, tells what the pilot asks for
 local alarmSwitch             -- Off = no sound and vibration, messages are still logged
 
 -- Readings by channel. value, high and lowRpm are false until there is something to show.
@@ -60,17 +77,24 @@ local said                  = {} -- Severity announced while the level has been 
 local lastSaid, lastSaidAt  = {}, {}
 local event                 = {} -- Severity of each event waiting to be announced
 
+-- Ignition battery. The readings are false until there is something to show.
+local battValue, battInvalid = {}, {}
+local battPercent = false
+local battLevel, battSaid, battWarnSince, battCritSince, battSaidAt
+local battSeen, battLostSaid, battTypeSaid, ampsSince, ampsSaid
+
 -- Engine state
 local running, switchOff, alarmsOn
 local startSince, stopSince, lowSince, lowSaidAt, switchOffAt, soakSince
+local throttlePos              -- Percent, or nil if it is not known
+local powerSince, powerSaidAt
 local validCount, configured
 local offlineCount, offlineAt
 local soundUntil, soundSeverity
 local lastRun, faultAt = false, false
 
 -- Setup menu and graphics, only created when they are used
-local menu                    -- Sensor lists while the setup menu is open
-local limitBoxes              -- Form components of the six limits
+local menu                    -- Lists while the setup menu is open
 local shapes                  -- Antialiased outlines of the cylinders and the crankcase
 local layout                  -- Text positions for each cylinder
 
@@ -82,23 +106,98 @@ local function sensorId(i)
 end
 
 ----------------------------------------------------------------------
--- True if the time t is more than "duration" ago
-local function passed(t, now, duration)
-    return t and now - t >= duration
+-- Milliseconds from t to now, also when the counter has wrapped around in between
+local function elapsed(t, now)
+    local d = now - t
+
+    return d < -2147483647 and d + 4294967296 or d
 end
 
 ----------------------------------------------------------------------
--- Limits must be six integers in rising order, or the alarms cannot be trusted
+-- True if the time t is more than "duration" ago
+local function passed(t, now, duration)
+    return t and elapsed(t, now) >= duration
+end
+
+----------------------------------------------------------------------
+-- Limits must be integers in rising order, or the alarms cannot be trusted
 local function limitsValid(l)
     if(type(l) ~= "table") then
         return false
     end
-    for i = 1, 6 do
+    for i = 1, #DEFAULT_LIMITS do
         if(math.type(l[i]) ~= "integer") then
             return false
         end
     end
-    return l[1] < l[2] and l[2] < l[3] and l[4] > STOP_RPM and l[4] < l[5] and l[5] < l[6]
+    return l[1] < l[2] and l[2] < l[3] and l[4] > STOP_RPM and l[4] < l[7] and l[7] < l[5] and l[5] < l[6]
+end
+
+----------------------------------------------------------------------
+-- Read and decode a JSON file, nil if that is not possible
+local function readJson(path)
+    local text = io.readall(path)
+    local ok, data
+
+    if(text) then
+        ok, data = pcall(json.decode, text)
+    end
+    return ok and type(data) == "table" and data or nil
+end
+
+----------------------------------------------------------------------
+-- A number from a file as an integer, false if it is none
+local function whole(v)
+    return type(v) == "number" and math.tointeger(math.floor(v + 0.5)) or false
+end
+
+----------------------------------------------------------------------
+-- Cylinders and limits of the selected engine. Returns false if the file cannot be used: then the
+-- defaults apply, so the engine is still watched, and the pilot is told.
+local function loadEngine()
+    local e = readJson(string.format("Apps/radial/engine/%s/%s.jsn", engineMake, engineModel))
+    local t, r = e and e.temp, e and e.rpm
+    local n    = e and whole(e.cylinders)
+    local l
+
+    if(type(t) == "table" and type(r) == "table" and n and n >= 1 and n <= MAX_CYLINDERS) then
+        l = {whole(t.normal), whole(t.warning), whole(t.critical), whole(r.low), whole(r.warning), whole(r.critical), whole(r.power)}
+    end
+    if(limitsValid(l)) then
+        cylinders, limits = n, l
+        maxAmps = type(e.ignition) == "table" and tonumber(e.ignition.amps) or DEFAULT_AMPS
+        return true
+    end
+
+    limits = {}
+    for i = 1, #DEFAULT_LIMITS do
+        limits[i] = DEFAULT_LIMITS[i]
+    end
+    cylinders, maxAmps = 5, DEFAULT_AMPS
+    return false
+end
+
+----------------------------------------------------------------------
+-- Voltages of the selected battery. The files are shared with the other dashboards.
+local function loadBattery()
+    local b = batteryName and readJson(string.format("Apps/batt/%s.jsn", batteryName))
+
+    battery = nil
+    if(b and type(b.low) == "number" and type(b.warning) == "number" and type(b.high) == "number"
+        and 0 < b.low and b.low < b.warning and b.warning < b.high) then
+        battery = b
+    end
+    return battery ~= nil or not batteryName
+end
+
+----------------------------------------------------------------------
+local function resetBattery()
+    for i = 1, 3 do
+        battValue[i], battInvalid[i] = false, false
+    end
+    battPercent = false
+    battLevel, battSaid, battWarnSince, battCritSince, battSaidAt = 0, 0, false, false, false
+    battSeen, battLostSaid, battTypeSaid, ampsSince, ampsSaid = false, false, false, false, false
 end
 
 ----------------------------------------------------------------------
@@ -138,9 +237,10 @@ local function resetState()
     end
     running, switchOff, alarmsOn = false, false, true
     startSince, stopSince, lowSince, switchOffAt, soakSince = false, false, false, false, false
-    lowSaidAt = false
+    lowSaidAt, powerSince, powerSaidAt, throttlePos = false, false, false, nil
     offlineCount, offlineAt = 0, false
     soundUntil, soundSeverity = false, 0
+    resetBattery()
 end
 
 ----------------------------------------------------------------------
@@ -149,6 +249,22 @@ local function isOff(switch)
     local info = switch and system.getSwitchInfo(switch)
 
     return (info and info.assigned ~= false and type(info.value) == "number" and info.value < 0) or false
+end
+
+----------------------------------------------------------------------
+-- Throttle in percent, nil if none is selected. The value goes from -1 to 1, or from 0 to 1 if the
+-- control is set up as one-way ("C" in the mode).
+local function readThrottle()
+    local info = throttle and system.getSwitchInfo(throttle)
+    local v    = info and info.assigned ~= false and info.value
+
+    if(type(v) ~= "number" or v ~= v) then
+        return nil
+    end
+    if(not (type(info.mode) == "string" and info.mode:find("C", 1, true))) then
+        v = (v + 1) / 2
+    end
+    return math.floor(math.max(0, math.min(1, v)) * 100 + 0.5)
 end
 
 ----------------------------------------------------------------------
@@ -241,6 +357,21 @@ local function updateEngine(now)
             lowSaidAt = now
             event[EV_LOW] = CRITICAL
         end
+    end
+end
+
+----------------------------------------------------------------------
+-- High throttle but not the rpm for it: the engine does not do what the pilot asks for.
+-- Below the low rpm limit the low rpm alarm already tells about it.
+local function checkPower(now)
+    if(not running or switchOff or not valid[RPM] or not throttlePos or throttlePos < POWER_THROTTLE
+        or value[RPM] < limits[4] or value[RPM] >= limits[7]) then
+        powerSince = false
+    elseif(not powerSince) then
+        powerSince = now
+    elseif(passed(powerSince, now, POWER_HOLD) and (not powerSaidAt or passed(powerSaidAt, now, REPEAT))) then
+        powerSaidAt = now
+        event[EV_POWER] = CRITICAL
     end
 end
 
@@ -346,24 +477,153 @@ local function checkLost(now, silent)
 end
 
 ----------------------------------------------------------------------
+-- Read voltage, used mAh and current. A short dropout keeps the last value.
+local function readBattery(now)
+    local id, sensor, v
+
+    for i = 1, 3 do
+        id = battSensors[i * 2 - 1]
+        if(id ~= 0) then
+            sensor = system.getSensorValueByID(id, battSensors[i * 2])
+            v = sensor and sensor.valid and sensor.value
+            if(type(v) == "number" and v == v) then
+                battValue[i], battInvalid[i] = v, false
+            elseif(not battInvalid[i]) then
+                battInvalid[i] = now
+            elseif(passed(battInvalid[i], now, LOST_HOLD)) then
+                battValue[i] = false
+            end
+        end
+    end
+
+    -- Used mAh is more accurate than the voltage, but needs the capacity
+    if(battValue[2] and battCapacity > 0) then
+        v = 100 - battValue[2] * 100 / battCapacity
+    elseif(battValue[1] and battery) then
+        v = (battValue[1] - battery.low) * 100 / (battery.high - battery.low)
+    else
+        v = false
+    end
+    battPercent = v and math.max(0, math.min(100, v))
+end
+
+----------------------------------------------------------------------
+-- How bad the battery is now. margin > 0 is used to get out of an alarm, so it does not chatter.
+local function batteryState(margin)
+    local volts = battValue[1]
+    local used  = battValue[2] and battCapacity > 0 and battValue[2] * 100 / battCapacity
+    local state = 0
+
+    if(volts and battery) then
+        state = volts < battery.low * (1 + margin) and CRITICAL or volts < battery.warning * (1 + margin) and WARNING or 0
+    end
+    if(used) then
+        state = math.max(state, used >= BATT_USED[2] and CRITICAL or used >= BATT_USED[1] and WARNING or 0)
+    end
+    return state
+end
+
+----------------------------------------------------------------------
+-- Alarms for the ignition battery: an empty one stops the engine. A battery that is switched off or
+-- not connected before the start is no fault.
+local function checkBattery(now)
+    local volts, amps, state
+
+    readBattery(now)
+    volts, amps = battValue[1], battValue[3]
+    battSeen = battSeen or (volts and volts >= 1)
+
+    if(switchOff or (not running and (not volts or volts < 1))) then
+        battLevel, battSaid, battWarnSince, battCritSince, ampsSince = 0, 0, false, false, false
+        return
+    end
+
+    state = batteryState(0)
+    if(state >= WARNING) then battWarnSince = battWarnSince or now else battWarnSince = false end
+    if(state == CRITICAL) then battCritSince = battCritSince or now else battCritSince = false end
+    if(passed(battCritSince, now, BATT_HOLD)) then
+        battLevel = CRITICAL
+    elseif(battLevel == 0 and passed(battWarnSince, now, BATT_HOLD)) then
+        battLevel = WARNING
+    elseif(state < battLevel) then
+        battLevel = math.min(battLevel, batteryState(0.02))
+    end
+    if(battLevel == 0 and passed(battSaidAt, now, REPEAT)) then
+        battSaid = 0
+    end
+    if(battLevel > battSaid or (battLevel == CRITICAL and passed(battSaidAt, now, REPEAT))) then
+        battSaid, battSaidAt = battLevel, now
+        event[EV_BATT] = battLevel
+    end
+
+    if(battery and volts and volts > battery.high * 1.05 and not battTypeSaid) then
+        battTypeSaid = true -- The wrong battery is selected, then its limits do not protect
+        event[EV_BATT_TYPE] = WARNING
+    end
+
+    if(amps and amps > maxAmps) then
+        ampsSince = ampsSince or now
+        if(not ampsSaid and passed(ampsSince, now, BATT_HOLD)) then
+            ampsSaid = true
+            event[EV_AMPS] = WARNING
+        end
+    else
+        ampsSince = false
+        if(amps and amps < maxAmps * 0.9) then
+            ampsSaid = false
+        end
+    end
+
+    -- Without any other telemetry the loss of all of it is told instead
+    if(volts) then
+        battLostSaid = false
+    elseif(running and battSeen and validCount > 0 and not battLostSaid) then
+        battLostSaid = true
+        event[EV_BATT_LOST] = WARNING
+    end
+end
+
+----------------------------------------------------------------------
+-- The battery readings for the messages, "7.1 V, 35%"
+local function batteryText()
+    local volts = battValue[1] and string.format("%.1f V", battValue[1]) or ""
+
+    if(battPercent) then
+        volts = string.format("%s%s%.0f%%", volts, volts ~= "" and ", " or "", battPercent)
+    end
+    return volts
+end
+
+----------------------------------------------------------------------
 -- Message text and sound file name for an event
 local function describe(ev, severity)
     local word = severity == CRITICAL and "critical" or "warning"
+    local gas  = throttlePos and string.format(", throttle %d%%", throttlePos) or "" -- For the flight log
 
     if(ev <= MAX_CYLINDERS) then
         return string.format("Cylinder %d %s: %.0f C", ev, word, value[ev] or 0), string.format("cyl%d_%s", ev, word)
     elseif(ev == RPM) then
         return string.format("RPM %s: %.0f", word, value[RPM] or 0), "rpm_" .. word
     elseif(ev == EV_LOW) then
-        return string.format("RPM low: %.0f", value[RPM] or 0), "rpm_low"
+        return string.format("RPM low: %.0f%s", value[RPM] or 0, gas), "rpm_low"
     elseif(ev == EV_STOPPED) then
-        return "Engine stopped", "engine_stopped"
+        return "Engine stopped" .. gas, "engine_stopped"
+    elseif(ev == EV_POWER) then
+        return string.format("Engine not responding: %.0f%s", value[RPM] or 0, gas), "no_response"
     elseif(ev == EV_OFFLINE) then
         return "Engine telemetry lost", "telemetry_lost"
     elseif(ev == EV_RPM_LOST) then
         return "RPM sensor lost", "rpm_lost"
     elseif(ev == EV_SWITCH) then
         return "Check ignition switch setup", "check_switch"
+    elseif(ev == EV_BATT) then
+        return string.format("Ignition battery %s: %s", severity == CRITICAL and "critical" or "low", batteryText()), "ignition_" .. word
+    elseif(ev == EV_BATT_LOST) then
+        return "Ignition battery sensor lost", "ignition_lost"
+    elseif(ev == EV_AMPS) then
+        return string.format("Ignition current high: %.1f A", battValue[3] or 0), "ignition_current"
+    elseif(ev == EV_BATT_TYPE) then
+        return string.format("Check ignition battery type: %.1f V", battValue[1] or 0), "ignition_check"
     end
     return string.format("Cylinder %d sensor lost", ev - EV_CYL_LOST), "sensor_lost"
 end
@@ -372,11 +632,11 @@ end
 -- A more serious announcement interrupts, all others wait for their turn.
 -- A missing sound file gives beeps, an alarm must never be silent.
 local function play(name, severity, now)
-    local path = string.format("/Apps/radial/audio/%s.wav", name) -- playFile needs the leading "/"
+    local path = string.format("/Apps/sound/%s.wav", name) -- playFile needs the leading "/"
     local mode = AUDIO_QUEUE
     local file
 
-    if(not soundUntil or now - soundUntil >= 0 or severity > soundSeverity) then
+    if(not soundUntil or elapsed(soundUntil, now) >= 0 or severity > soundSeverity) then
         mode, soundUntil, soundSeverity = AUDIO_IMMEDIATE, now, severity
     end
     soundUntil = soundUntil + SOUND_TIME
@@ -395,13 +655,14 @@ end
 -- the one that stays on the screen, but it is the first one to be spoken.
 local function announce(now)
     local ev, _, name
-    local critical = false
+    local vibrate = false
 
     for severity = WARNING, CRITICAL do
         for i = #EV_ORDER, 1, -1 do
             ev = EV_ORDER[i]
             if(event[ev] == severity) then
                 system.messageBox((describe(ev, severity)), 5)
+                vibrate = vibrate or severity == CRITICAL or ev == EV_BATT
             end
         end
     end
@@ -414,13 +675,12 @@ local function announce(now)
                 if(alarmsOn) then
                     _, name = describe(ev, severity)
                     play(name, severity, now)
-                    critical = critical or severity == CRITICAL
                 end
             end
         end
     end
 
-    if(critical) then
+    if(vibrate and alarmsOn) then
         system.vibration(false, 4)
     end
 end
@@ -432,9 +692,12 @@ local function loopBody(now)
 
     switchOff = isOff(ignitionSwitch)
     alarmsOn  = not isOff(alarmSwitch)
+    throttlePos = readThrottle()
 
     readSensors(now)
     updateEngine(now)
+    checkPower(now)
+    checkBattery(now)
 
     -- After a planned stop the heads get hotter for a while, that is not a fault
     silent = not running and (switchOff or (soakSince and not passed(soakSince, now, SOAK_TIME)))
@@ -460,7 +723,7 @@ local function loop()
     local now = system.getTimeCounter()
     local ok, err
 
-    if(lastRun and now - lastRun < PERIOD) then
+    if(lastRun and not passed(lastRun, now, PERIOD)) then
         return
     end
     lastRun = now
@@ -528,11 +791,11 @@ end
 ----------------------------------------------------------------------
 local function number(v)
     -- Capped to the space there is, a faulty sensor can send anything
-    return v and string.format("%.0f", math.max(-99, math.min(v, 9999))) or "--"
+    return v and string.format("%.0f", math.max(-99, math.min(v, 99999))) or "--"
 end
 
 ----------------------------------------------------------------------
--- Max with an up arrow above min with a down arrow
+-- The highest value, with an up arrow
 local function drawMax(i, x, y)
     lcd.drawLine(x, y + 8, x + 2, y + 4)
     lcd.drawLine(x + 2, y + 4, x + 4, y + 8)
@@ -618,7 +881,8 @@ local function drawRpm(x, y, width)
         lcd.drawFilledRectangle(x, y, width, 40)
         if(black) then lcd.setColor(0, 0, 0) else lcd.setColor(255, 255, 255) end
     end
-    drawCentered(x + width // 2, y + 20, number(value[RPM]), FONT_MAXI)
+    drawCentered(x + width // 2, y + 20, number(value[RPM]),
+        value[RPM] and value[RPM] >= 9999.5 and width < 100 and FONT_BIG or FONT_MAXI)
     setTextColor()
 end
 
@@ -640,10 +904,56 @@ local function drawCylinder(i)
         shapes[i]:renderPolyline(3)
     end
     if(black) then lcd.setColor(0, 0, 0) else lcd.setColor(255, 255, 255) end
-    drawCentered(layout[p], layout[p + 1], value[i] and number(value[i]) or "?", FONT_BIG)
+    drawCentered(layout[p], layout[p + 1], value[i] and number(math.min(value[i], 999)) or "?",
+        cylinders > 7 and FONT_BOLD or FONT_BIG)
 
     setTextColor()
     drawMax(i, layout[p + 4], layout[p + 5])
+end
+
+----------------------------------------------------------------------
+-- True if there is an ignition battery to show
+local function hasBattery()
+    return battSensors[1] ~= 0 or battSensors[3] ~= 0
+end
+
+----------------------------------------------------------------------
+-- Ignition battery, the same bar as in the turbine dashboard: charge to the left, voltage to the right
+local function drawBattery(x, y, width, height, font)
+    local state = batteryState(0)
+    local left  = battPercent and string.format("%.0f%%", battPercent) or "?"
+    local right = battValue[1] and string.format("%.1fV", math.max(0, math.min(battValue[1], 99))) or ""
+
+    lcd.setColor(205, 205, 205)
+    lcd.drawFilledRectangle(x, y, width, height)
+    if(battPercent and battPercent > 1) then
+        if(state == CRITICAL) then
+            lcd.setColor(225, 35, 35)
+        elseif(state == WARNING) then
+            lcd.setColor(255, 200, 0)
+        else
+            lcd.setColor(95, 185, 60)
+        end
+        lcd.drawFilledRectangle(x, y, math.floor(width * battPercent / 100), height)
+    end
+    lcd.setColor(0, 0, 0)
+    lcd.drawText(x + 3, y + (height - lcd.getTextHeight(font)) // 2, left, font)
+    lcd.drawText(x + width - 3 - lcd.getTextWidth(font, right), y + (height - lcd.getTextHeight(font)) // 2, right, font)
+    setTextColor()
+end
+
+----------------------------------------------------------------------
+-- "IGN 0.8A 340mAh", with what there are sensors for
+local function batteryLabel()
+    local text = "IGN"
+
+    if(battValue[3]) then
+        text = string.format(battValue[3] < 9.95 and "%s %.1fA" or "%s %.0fA", text, math.max(0, math.min(battValue[3], 99)))
+    end
+    if(battValue[2]) then
+        text = string.format("%s %.0fmAh", text, math.max(0, math.min(battValue[2], 9999)))
+    end
+    return text
 end
 
 ----------------------------------------------------------------------
@@ -661,7 +971,13 @@ local function drawFull()
         lcd.drawLine(34, 94, 36, 90)
         lcd.drawText(39, 86, number(lowRpm), FONT_MINI)
     end
-    drawCentered(50, 132, stateText(), FONT_BOLD)
+    if(hasBattery()) then
+        drawCentered(50, 112, stateText(), FONT_BOLD)
+        drawCentered(50, 130, batteryLabel(), FONT_MINI)
+        drawBattery(0, 138, 100, 20, FONT_BOLD)
+    else
+        drawCentered(50, 132, stateText(), FONT_BOLD)
+    end
 
     for i = 1, cylinders do
         drawCylinder(i)
@@ -677,25 +993,34 @@ end
 
 ----------------------------------------------------------------------
 local function drawSmall()
-    local step = 150 // cylinders -- Width of each field
-    local font = cylinders > 5 and FONT_MINI or FONT_BOLD
-    local x, black
+    local rows   = cylinders > 7 and 2 or 1 -- Many cylinders need two rows
+    local perRow = (cylinders + rows - 1) // rows
+    local step   = 150 // perRow            -- Width of each field
+    local height = rows == 2 and 11 or 20
+    local font   = cylinders > 5 and FONT_MINI or FONT_BOLD
+    local x, y, black
 
     setTextColor()
     drawRpm(0, 0, 84)
-    drawCentered(118, 9, "RPM", FONT_MINI)
-    drawCentered(118, 29, stateText(), FONT_MINI)
+    if(hasBattery()) then
+        drawCentered(118, 9, stateText(), FONT_MINI)
+        drawBattery(87, 20, 63, 18, FONT_MINI)
+    else
+        drawCentered(118, 9, "RPM", FONT_MINI)
+        drawCentered(118, 29, stateText(), FONT_MINI)
+    end
 
     for i = 1, cylinders do
-        x = (i - 1) * step + 1
+        x = (i - 1) % perRow * step + 1
+        y = 45 + (i - 1) // perRow * 12
         if(sensorId(i) == 0) then
             lcd.setColor(150, 150, 150)
-            lcd.drawRectangle(x, 46, step - 2, 20)
+            lcd.drawRectangle(x, y, step - 2, height)
         else
             black = setLevelColor(i)
-            lcd.drawFilledRectangle(x, 46, step - 2, 20)
+            lcd.drawFilledRectangle(x, y, step - 2, height)
             if(black) then lcd.setColor(0, 0, 0) else lcd.setColor(255, 255, 255) end
-            drawCentered(x + step // 2 - 1, 56, value[i] and number(value[i]) or "?", font)
+            drawCentered(x + step // 2 - 1, y + height // 2, value[i] and number(math.min(value[i], 999)) or "?", font)
         end
     end
 end
@@ -747,10 +1072,9 @@ local function sensorMenu(all, pattern)
 end
 
 ----------------------------------------------------------------------
--- Index in the menu of the sensor used by a channel. A selected sensor that is not detected now
--- stays in the menu, so opening the setup never hides or changes it.
-local function sensorIndex(m, channel)
-    local id, param = sensors[channel * 2 - 1], sensors[channel * 2]
+-- Index in the menu of the selected sensor. One that is not detected now stays in the menu, so
+-- opening the setup never hides or changes it.
+local function sensorIndex(m, id, param)
 
     if(id == 0) then
         return 1
@@ -788,41 +1112,62 @@ end
 local function addSensorRow(label, channel, m)
     form.addRow(2)
     form.addLabel({label = label, width = 120})
-    form.addSelectbox(m.labels, sensorIndex(m, channel), true, function(n)
+    form.addSelectbox(m.labels, sensorIndex(m, sensors[channel * 2 - 1], sensors[channel * 2]), true, function(n)
         selectSensor(channel, m.list[n * 2 - 1], m.list[n * 2])
     end, {width = 190})
 end
 
 ----------------------------------------------------------------------
--- A limit that would pass its neighbour is refused, the box goes back to the last good value
-local function addLimitRow(label, n, step, unit)
+-- Sensor of the ignition battery: 1 voltage, 2 used mAh, 3 current
+local function addBatteryRow(label, n, m)
     form.addRow(2)
-    form.addLabel({label = label, width = 200})
-    limitBoxes[n] = form.addIntbox(limits[n], 0, 9900, DEFAULT_LIMITS[n], 0, step, function(v)
-        local old = limits[n]
-
-        if(v == old) then
-            return
-        end
-        limits[n] = v
-        if(limitsValid(limits)) then
-            system.pSave("limits", limits)
-        else
-            limits[n] = old
-            form.setValue(limitBoxes[n], old)
-        end
-    end, {label = unit})
+    form.addLabel({label = label, width = 120})
+    form.addSelectbox(m.labels, sensorIndex(m, battSensors[n * 2 - 1], battSensors[n * 2]), true, function(k)
+        battSensors[n * 2 - 1], battSensors[n * 2] = m.list[k * 2 - 1], m.list[k * 2]
+        system.pSave("battSensors", battSensors)
+        resetBattery()
+    end, {width = 190})
 end
 
 ----------------------------------------------------------------------
--- The setup menu and the windows follow the new number at once
-local function setCylinders(n)
-    if(n == cylinders) then
-        return
+-- Names of the folders in a path, or of the .jsn files without the ending, in alphabetical order.
+-- The selected one is always in the list. Returns the list and the index of the selected one.
+local function names(path, folders, selected, first)
+    local list = {}
+    local name, index
+
+    for n, kind in dir(path) do
+        name = folders and kind == "folder" and n or not folders and n:match("^(.+)%.jsn$")
+        if(name and name:sub(1, 1) ~= ".") then
+            list[#list + 1] = name
+            index = index or name == selected
+        end
     end
-    cylinders = n
-    system.pSave("cylinders", n)
-    for i = n + 1, MAX_CYLINDERS do -- No readings or alarms left from removed cylinders
+    if(selected and not index) then
+        list[#list + 1] = selected
+    end
+    table.sort(list)
+    if(first) then
+        table.insert(list, 1, first)
+    end
+    for i = 1, #list do
+        if(list[i] == selected) then
+            return list, i
+        end
+    end
+    return list, 1
+end
+
+----------------------------------------------------------------------
+-- The engine decides the cylinders and all limits. Setup menu and windows follow at once.
+local function selectEngine(make, model)
+    engineMake, engineModel = make, model
+    system.pSave("engineMake", make)
+    system.pSave("engineModel", model)
+    if(not loadEngine()) then
+        system.messageBox("Radial: engine file cannot be used", 5)
+    end
+    for i = 1, RPM do -- No readings or alarms left from the old engine
         resetChannel(i)
     end
     shapes, layout = nil, nil
@@ -830,89 +1175,143 @@ local function setCylinders(n)
 end
 
 ----------------------------------------------------------------------
+local function selectBattery(name)
+    batteryName = name
+    system.pSave("battery", name)
+    if(not loadBattery()) then
+        system.messageBox("Radial: battery file cannot be used", 5)
+    end
+    resetBattery()
+    form.reinit(1)
+end
+
+----------------------------------------------------------------------
+local function addSwitchRow(label, item, proportional, changed)
+    form.addRow(2)
+    form.addLabel({label = label, width = 200})
+    form.addInputbox(item, proportional, changed)
+end
+
+----------------------------------------------------------------------
 local function initForm()
     local all = system.getSensors()
+    local list, index
 
-    menu       = {temp = sensorMenu(all, "[cf]$"), rpm = sensorMenu(all, "rpm")}
-    limitBoxes = {}
+    menu = {temp = sensorMenu(all, "[cf]$"), rpm = sensorMenu(all, "rpm")}
 
     -- First setup: the only rpm sensor is selected without asking
     if(system.pLoad("sensors") == nil and #menu.rpm.labels == 2) then
         selectSensor(RPM, menu.rpm.list[3], menu.rpm.list[4])
     end
 
+    menu.makes, index = names("Apps/radial/engine", true, engineMake)
     form.addRow(2)
-    form.addLabel({label = "Number of cylinders", width = 200})
-    form.addSelectbox({"1", "2", "3", "4", "5", "6", "7"}, cylinders, true, setCylinders)
+    form.addLabel({label = "Engine make", width = 120})
+    form.addSelectbox(menu.makes, index, true, function(n)
+        if(menu.makes[n] ~= engineMake) then
+            list = names(string.format("Apps/radial/engine/%s", menu.makes[n]), false)
+            if(list[1]) then
+                selectEngine(menu.makes[n], list[1])
+            end
+        end
+    end, {width = 190})
+
+    menu.models, index = names(string.format("Apps/radial/engine/%s", engineMake), false, engineModel)
+    form.addRow(2)
+    form.addLabel({label = "Engine", width = 120})
+    form.addSelectbox(menu.models, index, true, function(n)
+        if(menu.models[n] ~= engineModel) then
+            selectEngine(engineMake, menu.models[n])
+        end
+    end, {width = 190})
+
+    form.addRow(1)
+    form.addLabel({label = string.format("%d cyl, warning/critical %d/%d\u{B0}C, %d/%d rpm", cylinders, limits[2], limits[3],
+        limits[5], limits[6]), font = FONT_MINI})
 
     addSensorRow("RPM sensor", RPM, menu.rpm)
     for i = 1, cylinders do
         addSensorRow(string.format("Cylinder %d", i), i, menu.temp)
     end
 
-    form.addRow(2)
-    form.addLabel({label = "Ignition switch (on = run)", width = 200})
-    form.addInputbox(ignitionSwitch, false, function(v)
+    addSwitchRow("Ignition switch (on = run)", ignitionSwitch, false, function(v)
         ignitionSwitch = v
         system.pSave("ignitionSwitch", v)
     end)
-    form.addRow(2)
-    form.addLabel({label = "Alarm sound switch", width = 200})
-    form.addInputbox(alarmSwitch, false, function(v)
+    addSwitchRow("Throttle (optional)", throttle, true, function(v)
+        throttle = v
+        system.pSave("throttle", v)
+    end)
+    addSwitchRow("Alarm sound switch", alarmSwitch, false, function(v)
         alarmSwitch = v
         system.pSave("alarmSwitch", v)
     end)
 
-    addLimitRow("Normal from", 1, 1, "\u{B0}C")
-    addLimitRow("Temperature warning", 2, 1, "\u{B0}C")
-    addLimitRow("Temperature critical", 3, 1, "\u{B0}C")
-    addLimitRow("Low RPM", 4, 50, "")
-    addLimitRow("RPM warning", 5, 50, "")
-    addLimitRow("RPM critical", 6, 50, "")
+    menu.batteries, index = names("Apps/batt", false, batteryName, "---")
+    form.addRow(2)
+    form.addLabel({label = "Ignition battery", width = 120})
+    form.addSelectbox(menu.batteries, index, true, function(n)
+        selectBattery(n > 1 and menu.batteries[n] or nil)
+    end, {width = 190})
 
-    form.addRow(1)
-    form.addLink(function()
-        for i = 1, 6 do
-            limits[i] = DEFAULT_LIMITS[i]
-            form.setValue(limitBoxes[i], limits[i])
-        end
-        system.pSave("limits", limits)
-    end, {label = "Reset limits to default >>"})
+    if(batteryName) then
+        addBatteryRow("Battery voltage", 1, sensorMenu(all, "^m?v$"))
+        addBatteryRow("Battery mAh", 2, sensorMenu(all, "ah$"))
+        addBatteryRow("Battery current", 3, sensorMenu(all, "^m?a$"))
+        form.addRow(2)
+        form.addLabel({label = "Battery capacity", width = 200})
+        form.addIntbox(battCapacity, 0, 20000, 0, 0, 50, function(v)
+            battCapacity = v
+            system.pSave("battCapacity", v)
+        end, {label = "mAh"})
+    end
+
     form.addRow(1)
     form.addLink(resetMinMax, {label = "Reset highest and lowest >>"})
 end
 
 ----------------------------------------------------------------------
 local function closeForm()
-    menu, limitBoxes = nil, nil
+    menu = nil
     collectgarbage()
 end
 
 ----------------------------------------------------------------------
 local function init()
-    local saved = system.pLoad("cylinders")
+    local saved, engineOk
 
-    cylinders = math.type(saved) == "integer" and saved >= 1 and saved <= MAX_CYLINDERS and saved or 5
+    engineMake  = system.pLoad("engineMake")
+    engineModel = system.pLoad("engineModel")
+    if(type(engineMake) ~= "string" or type(engineModel) ~= "string") then
+        engineMake, engineModel = "moki", "s250"
+    end
+    engineOk = loadEngine()
     shapes, layout = nil, nil
+
+    batteryName = system.pLoad("battery")
+    if(type(batteryName) ~= "string") then
+        batteryName = nil
+    end
+    if(not loadBattery()) then
+        system.messageBox("Radial: battery file cannot be used", 5)
+    end
+    if(not engineOk) then
+        system.messageBox("Radial: engine file cannot be used", 5)
+    end
 
     saved = system.pLoad("sensors")
     for i = 1, RPM * 2 do
-        sensors[i] = type(saved) == "table" and math.type(saved[i]) == "integer" and saved[i] or 0
+        sensors[i] = type(saved) == "table" and #saved == RPM * 2 and math.type(saved[i]) == "integer" and saved[i] or 0
     end
-
-    saved  = system.pLoad("limits")
-    if(not limitsValid(saved)) then
-        if(saved ~= nil) then
-            system.messageBox("Radial: limits reset to default", 5)
-        end
-        saved = DEFAULT_LIMITS
+    saved = system.pLoad("battSensors")
+    for i = 1, 6 do
+        battSensors[i] = batteryName and type(saved) == "table" and math.type(saved[i]) == "integer" and saved[i] or 0
     end
-    limits = {}
-    for i = 1, 6 do -- A copy, the setup menu changes it
-        limits[i] = saved[i]
-    end
+    saved = system.pLoad("battCapacity")
+    battCapacity = math.type(saved) == "integer" and saved > 0 and saved or 0
 
     ignitionSwitch = system.pLoad("ignitionSwitch")
+    throttle       = system.pLoad("throttle")
     alarmSwitch    = system.pLoad("alarmSwitch")
 
     resetState()
@@ -925,4 +1324,4 @@ local function init()
     collectgarbage()
 end
 
-return {init = init, loop = loop, author = "Thomas Ekdahl", version = "1.0", name = "Radial Dashboard"}
+return {init = init, loop = loop, author = "Thomas Ekdahl", version = "1.1", name = "Radial Dashboard"}

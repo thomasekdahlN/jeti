@@ -25,11 +25,11 @@ local canAudio = function()
     return true
 end
 
-local audioRoot = "Apps/ecu/audio"
+local AUDIO_ROOT = "Apps/sound" -- Shared with the other dashboards
 
 ----------------------------------------------------------------------
 -- Initialize state providers from the main application.
-function alarmhelper.init(messageProvider, hapticProvider, audioProvider, appRoot)
+function alarmhelper.init(messageProvider, hapticProvider, audioProvider)
     if(type(messageProvider) == "function") then
         canMessage = messageProvider
     end
@@ -40,10 +40,6 @@ function alarmhelper.init(messageProvider, hapticProvider, audioProvider, appRoo
 
     if(type(audioProvider) == "function") then
         canAudio = audioProvider
-    end
-
-    if(appRoot) then
-        audioRoot = string.format("%s/audio", appRoot)
     end
 end
 
@@ -90,7 +86,7 @@ function alarmhelper.Audio(tmpConfig)
 
     if(tmpConfig and tmpConfig.enable and canAudio() and tmpConfig.file) then
         -- io.open only finds the file without a leading "/", playFile needs it for an absolute path
-        audioPath = string.format("%s/%s", audioRoot, tmpConfig.file)
+        audioPath = string.format("%s/%s", AUDIO_ROOT, tmpConfig.file)
         audioFile = io.open(audioPath, "r")
 
         if(audioFile) then

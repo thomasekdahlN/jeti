@@ -1,0 +1,19 @@
+{
+    "name"      : "Seidel R 250",
+    "cylinders" : 5,
+    "temp" : {
+        "normal"   : 70,
+        "warning"  : 130,
+        "critical" : 145
+    },
+    "rpm" : {
+        "low"      : 800,
+        "warning"  : 5300,
+        "critical" : 5500,
+        "power"    : 2500
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "No limits found, as UMS engines of the same size. All limits are estimates."
+}

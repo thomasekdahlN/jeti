@@ -1,0 +1,7 @@
+{
+    "type"    : "lipo",
+    "cells"   : 1,
+    "low"     : 3.1,
+    "warning" : 3.6,
+    "high"    : 4.2
+}

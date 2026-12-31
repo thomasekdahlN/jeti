@@ -1,0 +1,19 @@
+{
+    "name"      : "Seidel R 400",
+    "cylinders" : 5,
+    "temp" : {
+        "normal"   : 70,
+        "warning"  : 130,
+        "critical" : 145
+    },
+    "rpm" : {
+        "low"      : 800,
+        "warning"  : 4400,
+        "critical" : 5000,
+        "power"    : 2200
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "No limits found, as UMS engines of the same size. All limits are estimates."
+}

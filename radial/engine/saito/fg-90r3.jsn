@@ -1,0 +1,19 @@
+{
+    "name"      : "Saito FG-90R3",
+    "cylinders" : 3,
+    "temp" : {
+        "normal"   : 80,
+        "warning"  : 150,
+        "critical" : 170
+    },
+    "rpm" : {
+        "low"      : 1000,
+        "warning"  : 6700,
+        "critical" : 7000,
+        "power"    : 3200
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "Saito: practical rpm range. Temperatures are estimates."
+}

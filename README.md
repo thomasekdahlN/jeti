@@ -17,7 +17,7 @@ Engine monitoring apps for Jeti DC/DS transmitters. They follow the **silent coc
 
 ### [ECU Turbine Telemetry](docs/ecu.md)
 
-Live turbine dashboard and alarms for RPM, EGT, fuel, voltages and ECU status. Supports many ECU converters and turbines.
+Live turbine dashboard and alarms for RPM, EGT, fuel, ECU battery, pump voltage and ECU status. Supports many ECU converters and turbines.
 
 <a href="docs/ecu.md"><img src="assets/ecu-demo.gif" alt="ECU Turbine Telemetry during a simulated flight" width="420"></a>
 
@@ -25,11 +25,15 @@ Live turbine dashboard and alarms for RPM, EGT, fuel, voltages and ECU status. S
 
 ### [Radial Dashboard](docs/radial.md)
 
-Temperature of every cylinder and RPM for radial engines with 1 to 7 cylinders. The default limits are for the Moki S 250.
+Temperature of every cylinder, RPM and ignition battery for radial engines with 1 to 9 cylinders. Pick your engine from the list: Moki, UMS, Saito, Seidel, NGH, O.S. or other.
 
 <a href="docs/radial.md"><img src="assets/radial-demo.gif" alt="Radial Dashboard during a simulated flight" width="420"></a>
 
-**[Read more: alarms, setup and limits →](docs/radial.md)**
+**[Read more: alarms, setup and engines →](docs/radial.md)**
+
+## 🔊 Only the sounds?
+
+All 208 voice files are in the [`sound/`](sound) folder. Download them as [jeti-sounds.zip](jeti-sounds.zip) to use them in your own alarms, without installing any app.
 
 ## 📥 Install with Jeti Studio
 
@@ -39,7 +43,7 @@ Jeti Studio can install and update the apps directly from this repository:
 2. Add this on a **new line** below the existing address:
 
    ```text
-   https://thomasekdahln.github.io/jeti-ecu-telemetry-dashboard/Apps.json
+   https://thomasekdahln.github.io/jeti/Apps.json
    ```
 
 3. Connect the transmitter and open the list of Lua apps. The apps from this repository are at the bottom of the list.
@@ -49,7 +53,27 @@ You can also copy the files by hand, see the page for each app.
 
 ## 🔧 For developers
 
-The Lua sources are in the repository root, and each app has a folder with its sounds and settings. Read [AGENTS.md](AGENTS.md) before changing code, and the [technical reference](docs/ecu.md#-technical-reference) for how the turbine app works.
+This repository holds several apps, laid out like the `Apps/` folder on the transmitter:
+
+| App | Code | Settings and shop text | Documentation |
+| :--- | :--- | :--- | :--- |
+| ECU Turbine Telemetry | `ecu.lua`, `ecu_16.lua` (low memory) | `ecu/` | [docs/ecu.md](docs/ecu.md) |
+| Radial Dashboard | `radial.lua` | `radial/` | [docs/radial.md](docs/radial.md) |
+| senslist, a helper tool | `senslist.lua` | – | [docs/senslist.md](docs/senslist.md) |
+
+The apps share two folders, and new apps can use them too:
+
+- `batt/`: battery types, with the voltages for full, low and empty
+- `sound/`: all voice files. The file name says what is spoken
+
+Read [AGENTS.md](AGENTS.md) before changing code, and the [technical reference](docs/ecu.md#-technical-reference) for how the turbine app works.
+
+To add an app:
+
+1. Put `<app>.lua` in the root and its files in `<app>/`, with the shop text in `<app>/docs/en.html`.
+2. Add a line to `Apps.csv`. List `batt` and `sound` too if the app uses them. `make_apps_json.py` then includes the app.
+3. Write `docs/<app>.md` and add the app to this page.
+4. If it also goes to Jeti's own app list, add it to `pack_for_jeti_appstore.sh`.
 
 To publish a new version:
 
@@ -57,6 +81,8 @@ To publish a new version:
 2. Compile the changed `.lua` files, including those in `ecu/lib/`, to `.lc` with Jeti Studio.
 3. Run `python3 make_apps_json.py`. It writes `Apps.json` with the address, size and checksum of every file. It stops if a compiled file is missing or older than its source.
 4. Commit and push `Apps.json` **together with** the `.lc` files and everything else that changed. Jeti Studio compares checksums, so they must match.
+
+If a sound changed, also run `python3 make_apps_json.py --sounds` to update `jeti-sounds.zip`. Test with `lua tests/ecu_test.lua` and `lua tests/radial_test.lua`.
 
 GitHub Pages must be turned on once: **Settings → Pages → Deploy from a branch → master → / (root)**.
 

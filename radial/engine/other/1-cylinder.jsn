@@ -1,0 +1,19 @@
+{
+    "name"      : "1 cylinder",
+    "cylinders" : 1,
+    "temp" : {
+        "normal"   : 70,
+        "warning"  : 130,
+        "critical" : 145
+    },
+    "rpm" : {
+        "low"      : 800,
+        "warning"  : 5500,
+        "critical" : 6000,
+        "power"    : 2700
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "For engines without a file of their own. All limits are estimates."
+}

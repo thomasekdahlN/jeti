@@ -1,0 +1,19 @@
+{
+    "name"      : "Moki S 180",
+    "cylinders" : 5,
+    "temp" : {
+        "normal"   : 90,
+        "warning"  : 130,
+        "critical" : 140
+    },
+    "rpm" : {
+        "low"      : 800,
+        "warning"  : 5700,
+        "critical" : 6200,
+        "power"    : 2800
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "Handbook: 5500 rpm with the recommended propeller. Limits above that are estimates."
+}

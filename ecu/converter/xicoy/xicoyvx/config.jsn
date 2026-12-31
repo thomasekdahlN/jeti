@@ -1,14 +1,14 @@
 {
     "sensormap" : {
-        "EGT" : "1",
-        "Speed" : "2",
-        "Bat." : "3",
-        "Pump" : "4",
-        "Throttle" : "5",
-        "Fuel" : "6",
-        "Status" : "7",
-        "Rotor" : "8",
-        "GearBoxT" : "9"
+        "egt" : "1",
+        "rpm" : "2",
+        "ecuv" : "3",
+        "pumpv" : "4",
+        "throttle" : "5",
+        "fuel" : "6",
+        "status" : "7",
+        "rpm2" : "8",
+        "gearboxt" : "9"
     },
     "fuel" : {
         "countingdown" : false

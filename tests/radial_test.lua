@@ -3,8 +3,8 @@
 
 local clock, sensorData, saved, log, soundFiles, brokenApi
 local clockStart = tonumber(arg and arg[1]) or 0 -- e.g. lua tests/radial_test.lua " -5000"
-local IGN, MUTE = {name = "ign"}, {name = "mute"}
-local app
+local IGN, MUTE, GAS = {name = "ign"}, {name = "mute"}, {name = "gas"}
+local app, engine
 local passed, failed = 0, 0
 
 AUDIO_IMMEDIATE, AUDIO_QUEUE = "now", "queue"
@@ -15,7 +15,7 @@ system = {
         if(brokenApi) then error("simulated API failure") end
         return sensorData[id * 100 + param]
     end,
-    getSwitchInfo = function(s) return {value = s.value, assigned = true} end,
+    getSwitchInfo = function(s) return {value = s.value, assigned = true, mode = s.mode} end,
     pLoad      = function(key, default) if(saved[key] == nil) then return default end return saved[key] end,
     messageBox = function(text) log[#log + 1] = {t = clock, kind = "msg", text = text} end,
     playFile   = function(path, mode) log[#log + 1] = {t = clock, kind = "snd", text = path:match("([^/]+)%.wav$"), mode = mode} end,
@@ -28,7 +28,7 @@ system.registerForm = function(n, _, _, init, _, _, close) forms[n] = {init = in
 system.registerTelemetry = function(n, _, size, draw) windows[n] = {size = size, draw = draw} end
 system.getSensors = function() return sensorList end
 system.pSave = function(key, v) -- Like the transmitter: stores a copy
-    if(type(v) == "table" and v ~= IGN and v ~= MUTE) then local c = {}; for i = 1, #v do c[i] = v[i] end; v = c end
+    if(type(v) == "table" and v ~= IGN and v ~= MUTE and v ~= GAS) then local c = {}; for i = 1, #v do c[i] = v[i] end; v = c end
     saved[key] = v
 end
 
@@ -107,11 +107,33 @@ io.open = function(path, mode)
 end
 io.close = function() end
 
+-- Files. Engine "test/e" is made by start(), everything else is read from the repository.
+local ENGINE = "Apps/radial/engine/test/e.jsn"
+io.readall = function(path)
+    if(path == ENGINE) then return engine end
+    local f = realOpen((path:gsub("^Apps/", "")), "rb")
+    if(not f) then return nil end
+    local t = f:read("a"); f:close(); return t
+end
+local function decode(t) return assert(load("return " .. t:gsub('"([%w_]+)"%s*:', "%1 =")))() end
+json = {decode = function(t) if(type(t) == "table") then return t end return decode(t) end}
+local function ls(path)
+    local list = {}; local p = io.popen('ls -p "' .. path .. '"'); for l in p:lines() do list[#list + 1] = l end; p:close()
+    return list
+end
+dir = function(path)
+    local list, i = path == "Apps/radial/engine/test" and {"e.jsn"} or ls((path:gsub("^Apps/", ""))), 0
+    return function()
+        i = i + 1
+        if(list[i]) then local folder = list[i]:sub(-1) == "/"; return folder and list[i]:sub(1, -2) or list[i], folder and "folder" or "file", 0 end
+    end
+end
+
 -- Set a reading. nil = no valid data. Channel 6 is rpm.
 local function set(ch, v)
     sensorData[ch * 100 + 1] = {valid = v ~= nil, value = v or 0, type = 1}
 end
-local function temps(v) for i = 1, 5 do set(i, v) end; set(16, v); set(17, v) end
+local function temps(v) for i = 1, 5 do set(i, v) end; for c = 6, 9 do set(c + 10, v) end end
 
 local function run(seconds, step)
     for _ = 1, seconds * 40 do
@@ -121,18 +143,23 @@ local function run(seconds, step)
     end
 end
 
--- options: count (of cylinders), noRpm, cylinders (list), noSwitch, limits, savedSensors
--- Sensor ids: 1-5 = cylinders 1-5, 6 = rpm, 16 and 17 = cylinders 6 and 7
+-- options: count (of cylinders), noRpm, cylinders (list), noSwitch, limits, savedSensors, battery, capacity
+-- Sensor ids: 1-5 = cylinders 1-5, 6 = rpm, 16 to 19 = cylinders 6 to 9, 20 to 22 = battery V, mAh, A
 local function sensorOf(c) return c > 5 and c + 10 or c end
 local function start(o)
     o = o or {}
     clock, sensorData, log, soundFiles, brokenApi = 5000, {}, {}, true, false
     local s = {}
-    for i = 1, 16 do s[i] = 0 end
-    for _, c in ipairs(o.cylinders or {1, 2, 3, 4, 5, 6, 7}) do s[c * 2 - 1], s[c * 2] = sensorOf(c), 1 end
-    if(not o.noRpm) then s[15], s[16] = 6, 1 end
+    for i = 1, 20 do s[i] = 0 end
+    for _, c in ipairs(o.cylinders or {1, 2, 3, 4, 5, 6, 7, 8, 9}) do s[c * 2 - 1], s[c * 2] = sensorOf(c), 1 end
+    if(not o.noRpm) then s[19], s[20] = 6, 1 end
     IGN.value, MUTE.value = 1, 1
-    saved = {sensors = s, cylinders = o.count, limits = o.limits, alarmSwitch = MUTE}
+    GAS.value, GAS.mode = -1, "P"
+    local l = o.limits or {90, 130, 140, 800, 4800, 5500, 2500}
+    engine = {cylinders = o.count or 5, temp = {normal = l[1], warning = l[2], critical = l[3]},
+        rpm = {low = l[4], warning = l[5], critical = l[6], power = l[7]}, ignition = {amps = 3}}
+    saved = {sensors = s, engineMake = "test", engineModel = "e", battery = o.battery, battCapacity = o.capacity,
+        battSensors = o.battery and {20, 1, 21, 1, 22, 1} or nil, alarmSwitch = MUTE, throttle = o.throttle and GAS or nil}
     if(o.savedSensors ~= nil) then saved.sensors = o.savedSensors end
     if(not o.noSwitch) then saved.ignitionSwitch = IGN end
     app = dofile("radial.lua")
@@ -267,6 +294,35 @@ test("low rpm is critical while running, and restart arms everything again", fun
     set(6, 1200); run(10); set(6, 0); run(5); eq("stopped again", count("snd", "engine_stopped"), 2)
 end)
 
+test("throttle: engine that does not follow is critical and repeats, after 5 s", function()
+    flying({throttle = true}); GAS.value = 1; run(60); silent("full power")
+    set(6, 2400); run(4); silent("spooling up"); run(3)
+    eq("said", count("snd", "no_response"), 1); eq("log", count("msg", "Engine not responding: 2400, throttle 100%"), 1)
+    run(31); eq("repeat", count("snd", "no_response"), 2)
+    GAS.value = 0.3; run(40); eq("65 percent is not high", count("snd", "no_response"), 2)
+    GAS.value = 1; set(6, 700); run(10); eq("low rpm instead", count("snd", "no_response"), 2); eq("low", count("msg", "RPM low: 700, throttle 100%"), 1)
+end)
+
+test("throttle: idle, throttle bursts, planned stop and no throttle control are silent", function()
+    flying({throttle = true}); set(6, 1100); run(60)
+    for _ = 1, 10 do GAS.value = 1; run(3); GAS.value = -1; run(3) end
+    GAS.value = 1; IGN.value = -1; run(8); set(6, 0); run(60); silent("with throttle")
+    flying(); GAS.value = 1; set(6, 1100); run(60); silent("not selected")
+end)
+
+test("throttle: position in the engine stop message, one-way control, odd values", function()
+    flying({throttle = true}); GAS.value = -0.1; set(6, 0); run(5); eq("stop", count("msg", "Engine stopped, throttle 45%"), 1)
+    flying({throttle = true}); GAS.value, GAS.mode = 0.45, "PC"; set(6, 0); run(5); eq("one-way", count("msg", "Engine stopped, throttle 45%"), 1)
+    for _, v in ipairs({0 / 0, 1 / 0, -1 / 0, "x", false}) do flying({throttle = true}); GAS.value = v; run(20); eq("odd", count("msg", "fault"), 0) end
+    flying({throttle = true}); GAS.value = nil; set(6, 0); run(5); eq("unknown", log[1].text, "Engine stopped")
+end)
+
+test("setup: throttle is saved and used", function()
+    flying(); detected(); local f = openForm()
+    f["Throttle (optional)"].change(GAS); eq("saved", saved.throttle, GAS)
+    GAS.value = 1; set(6, 2000); run(8); eq("used", count("snd", "no_response"), 1)
+end)
+
 test("without a switch every stop is announced once", function()
     flying({noSwitch = true}); set(6, 0); run(60)
     eq("stopped", count("snd", "engine_stopped"), 1); eq("all", count("msg"), 1)
@@ -372,18 +428,21 @@ test("a script fault is reported and monitoring recovers", function()
     set(1, 150); run(5); eq("works again", count("snd", "cyl1_critical"), 1)
 end)
 
-test("damaged settings fall back to defaults", function()
-    for _, bad in ipairs({{90, 140, 130, 800, 4800, 5500}, {1, 2}, "x", {90, 130, 140, 100, 4800, 5500}, {90.5, 130, 140, 800, 4800, 5500}}) do
-        start({limits = bad}); eq("told", count("msg", "limits reset"), 1); eq("critical", private("limits")[3], 140)
+test("damaged settings: defaults are used and the pilot is told", function()
+    for _, bad in ipairs({{90, 140, 130, 800, 4800, 5500, 2500}, {1, 2}, {90, 130, 140, 100, 4800, 5500, 2500}, {"x", 130, 140, 800, 4800, 5500, 2500}}) do
+        start({limits = bad}); eq("told", count("msg", "engine file cannot be used"), 1); eq("critical", private("limits")[3], 140)
+        temps(20); set(6, 1200); run(20); set(1, 150); run(5); eq("still watched", count("snd", "cyl1_critical"), 1)
     end
-    start({limits = {80, 100, 110, 700, 4500, 5000}}); silent("custom"); eq("custom", private("limits")[3], 110)
+    for _, bad in ipairs({0, 10, -1, "x"}) do start({count = bad}); eq("told", count("msg", "engine file"), 1); eq("cylinders", private("cylinders"), 5) end
+    start({limits = {80, 100, 110, 700, 4500, 5000, 2000}}); silent("custom"); eq("custom", private("limits")[3], 110)
     start({savedSensors = "junk"}); run(5); silent("sensors")
+    start({battery = "nothing"}); eq("battery", count("msg", "battery file cannot be used"), 1); run(5)
 end)
 
 test("highest values and lowest rpm are meaningful", function()
     flying(); set(6, 1100); run(10); set(6, 4700); temps(120); run(10)
     IGN.value = -1; set(6, 500); run(0.5); set(6, 0); run(2); temps(40); run(20)
-    eq("rpm min", private("lowRpm"), 1100); eq("rpm max", private("high")[8], 4700)
+    eq("rpm min", private("lowRpm"), 1100); eq("rpm max", private("high")[10], 4700)
     eq("temp max", private("high")[1], 120)
 end)
 
@@ -412,7 +471,7 @@ test("front view: 1 at 12 o'clock, 2 upper left, 3 lower left, 4 lower right, 5 
 end)
 
 test("both windows stay inside the canvas with extreme values and dark theme", function()
-    for _, v in ipairs({0, 9, 100, 299, 999}) do for count = 1, 7 do
+    for _, v in ipairs({0, 9, 100, 299, 999}) do for count = 1, 9 do
         for _, rpm in ipairs({0, 5800, 99999}) do
             start({count = count}); temps(v); set(6, rpm); run(4); dark = v == 9
             for n = 1, 2 do local t = draw(n); eq("fault " .. count .. " " .. v .. " " .. rpm .. " " .. t, t:find("FAULT"), nil) end
@@ -441,7 +500,7 @@ test("setup: lists only fitting sensors, selects the only rpm sensor, saves choi
     start(); saved = {}; app = dofile("radial.lua"); app.init(); detected()
     local f = openForm()
     eq("temp list", #f["Cylinder 1"].list, 6); eq("rpm list", #f["RPM sensor"].list, 2)
-    eq("rpm preselected", f["RPM sensor"].index, 2); eq("saved", saved.sensors[15], 6)
+    eq("rpm preselected", f["RPM sensor"].index, 2); eq("saved", saved.sensors[19], 6)
     pick(f["Cylinder 3"], "MT3: Temp"); eq("id", saved.sensors[5], 3); eq("param", saved.sensors[6], 1)
     pick(f["RPM sensor"], "---"); forms[1].close(); f = openForm()
     eq("rpm stays off", f["RPM sensor"].index, 1); eq("cylinder 3 kept", f["Cylinder 3"].index, 4)
@@ -468,35 +527,129 @@ test("setup: changing a sensor or switch works at once and clears old readings",
     eq("stop announced", count("snd", "engine_stopped"), 1)
 end)
 
-test("setup: limits are checked, saved, used and reset; defaults are not damaged", function()
-    flying(); detected(); local f = openForm()
-    f["Temperature warning"].change(140); eq("refused", f["Temperature warning"].value, 130); eq("not saved", saved.limits, nil)
-    f["Low RPM"].change(200); eq("too low", f["Low RPM"].value, 800)
-    f["Temperature warning"].change(100); eq("saved", saved.limits[2], 100)
-    run(5); eq("used", count("snd", "cyl1_warning"), 1)
-    f["Reset limits to default >>"].change(); eq("reset", saved.limits[2], 130); eq("box", f["Temperature warning"].value, 130)
-    eq("limits", table.concat(private("DEFAULT_LIMITS"), " "), "90 130 140 800 4800 5500")
-    f["Reset highest and lowest >>"].change(); eq("max", private("high")[1], false); forms[1].close(); run(2)
+test("setup: engine make and engine set cylinders and limits at once", function()
+    flying(); detected(); set(1, 150); run(5); local f = openForm(); local before = reinits
+    eq("unknown make is kept", f["Engine make"].list[f["Engine make"].index], "test")
+    pick(f["Engine make"], "ums"); eq("saved", saved.engineMake, "ums"); eq("first model", saved.engineModel, "3-100"); eq("rebuilt", reinits, before + 1)
+    f = openForm(); pick(f["Engine"], "9-115"); f = openForm()
+    eq("nine", private("cylinders"), 9); eq("rows", f["Cylinder 9"] ~= nil, true); eq("critical", private("limits")[6], 6300)
+    eq("shown", f["Engine"].list[f["Engine"].index], "9-115")
+    pick(f["Engine make"], "moki"); f = openForm(); pick(f["Engine"], "s250")
+    eq("limits", table.concat(private("limits"), " "), "90 130 140 800 4800 5500 2500")
+    openForm()["Reset highest and lowest >>"].change(); eq("max", private("high")[1], false); forms[1].close(); run(2)
+    app = dofile("radial.lua"); app.init(); eq("loaded again", private("cylinders"), 5)
 end)
 
-test("1 to 7 cylinders: alarms, windows and setup follow the number", function()
-    for n = 1, 7 do
-        flying({count = n}); detected(); silent("normal flight " .. n)
-        local t, p = draw(1)
-        local _, green = p:gsub("10,140,60", ""); eq("cylinders drawn", green, n)
-        for c = 1, 7 do eq("number " .. c .. " of " .. n, ("|" .. t .. "|"):find("|" .. c .. "|", 1, true) ~= nil, c <= n) end
-        _, p = draw(2); _, green = p:gsub("10,140,60", ""); eq("small window", green, n)
-        local f = openForm()
-        for c = 1, 7 do eq("row " .. c, f["Cylinder " .. c] ~= nil, c <= n) end
-        eq("shown", f["Number of cylinders"].index, n)
-        for c = 1, 7 do set(sensorOf(c), 145) end; run(20)
-        for c = 1, 7 do eq("alarm " .. c .. " of " .. n, count("snd", "cyl" .. c .. "_critical"), c <= n and 1 or 0) end
+test("every engine file is complete, valid and within the known range", function()
+    local n = 0
+    for _, make in ipairs(ls("radial/engine")) do for _, file in ipairs(ls("radial/engine/" .. make)) do
+        start(); saved.engineMake, saved.engineModel = make:sub(1, -2), file:sub(1, -5)
+        app = dofile("radial.lua"); app.init(); silent(make .. file); run(1)
+        local l = private("limits")
+        assert(l[3] <= 180 and l[4] >= 700 and l[4] < 1800 and l[6] <= 10000, make .. file)
+        for w = 1, 2 do eq("window", draw(w):find("FAULT"), nil) end
+        local e = decode(io.readall("Apps/radial/engine/" .. make .. file)); assert(#e.name > 3 and #e.source > 10 and e.cylinders == private("cylinders"))
+        local c = file:match("^(%d)%-"); if(c) then eq(file, e.cylinders, tonumber(c)) end
+        n = n + 1
+    end end
+    assert(n >= 55, n)
+end)
+
+test("every battery file is valid and shared by the dashboards", function()
+    for _, file in ipairs(ls("batt")) do
+        local b = decode(io.readall("Apps/batt/" .. file))
+        assert(b.low < b.warning and b.warning < b.high and b.cells * 0.8 < b.low and b.high <= b.cells * 4.21, file)
     end
 end)
 
-test("text and outlines of neighbours do not overlap with 1 to 7 cylinders", function()
-    for n = 1, 7 do
-        start({count = n}); for c = 1, 7 do set(sensorOf(c), 100 + c) end; set(6, 0); run(1)
+----------------------------------------------------------------------
+local function battery(v, mah, a) set(20, v); set(21, mah); set(22, a) end
+local function flyingBattery(o)
+    o = o or {}; o.battery = o.battery or "lipo-2s"
+    start(o); battery(8.2, 0, 0.8); temps(20); set(6, 0); run(10); set(6, 1200); run(60); temps(105); set(6, 4000); run(60)
+end
+
+test("battery: normal flight, landing and switching off is silent", function()
+    flyingBattery({capacity = 2600})
+    for i = 1, 100 do battery(8.2 - i * 0.008, i * 10, 0.8); run(5) end
+    battery(6.0, 1000, 5); run(2); battery(7.4, 1000, 0.8); run(5) -- Short sag
+    IGN.value = -1; set(6, 500); run(0.6); set(6, 0); run(3); battery(0, 1000, 0); run(60); battery(nil); run(60); silent("flight")
+end)
+
+test("battery: low once, critical repeats, both vibrate and are logged", function()
+    flyingBattery(); battery(7.1, 0, 0.8); run(100)
+    eq("low sound", count("snd", "ignition_warning"), 1); eq("low log", count("msg", "Ignition battery low: 7.1 V, 41%"), 1); eq("low vibration", count("vib"), 1)
+    battery(6.1, 0, 0.8); run(66)
+    eq("critical", count("snd", "ignition_critical"), 3); eq("vibration", count("vib"), 4); eq("log", count("msg", "Ignition battery critical: 6.1 V, 0%"), 3)
+    battery(8, 0, 0.8); run(60); eq("quiet again", count("snd"), 4)
+end)
+
+test("battery: swinging around the limit does not chatter", function()
+    flyingBattery(); run(120, function() battery((clock // 6000) % 2 == 0 and 7.15 or 7.25, 0, 0.8) end)
+    eq("once", count("snd", "ignition_warning"), 1)
+end)
+
+test("battery: used capacity gives alarms and the percentage", function()
+    flyingBattery({capacity = 1000}); saved.battery = "life-2s"; app = dofile("radial.lua"); app.init(); battery(6.6, 500, 0.8); run(20); silent("half")
+    assert(draw(1):find("50%%"), "50%"); battery(6.6, 810, 0.8); run(10); eq("low", count("msg", "Ignition battery low: 6.6 V, 19%"), 1)
+    battery(6.6, 910, 0.8); run(10); eq("critical", count("snd", "ignition_critical"), 1)
+end)
+
+test("battery: low before the start is told, not connected is not", function()
+    start({battery = "lipo-2s"}); battery(0, 0, 0); run(60); silent("off")
+    battery(6.8, 0, 0.1); run(10); eq("low", count("snd", "ignition_warning"), 1)
+    IGN.value = -1; run(60); eq("switch off", count("snd"), 1)
+end)
+
+test("battery: disconnected in flight is critical, lost sensor is a warning", function()
+    flyingBattery(); battery(0, 0, 0); run(10); eq("critical", count("snd", "ignition_critical"), 1)
+    flyingBattery(); battery(nil); run(60); eq("lost", count("snd", "ignition_lost"), 1); eq("all", count("msg"), 1)
+    flyingBattery(); battery(nil); temps(nil); set(6, nil); run(10); eq("all lost", count("msg"), 1); eq("offline", count("snd", "telemetry_lost"), 1)
+end)
+
+test("battery: high current and wrong battery type are told once", function()
+    flyingBattery(); battery(8, 0, 3.5); run(60); eq("current", count("msg", "Ignition current high: 3.5 A"), 1); eq("sound", count("snd", "ignition_current"), 1)
+    flyingBattery({battery = "life-2s"}); run(60); eq("type", count("snd", "ignition_check"), 1); eq("all", count("msg"), 1)
+end)
+
+test("battery: bar in both windows in the right color, only if it is selected", function()
+    flyingBattery({count = 7}); battery(8, 340, 0.8); run(1)
+    for w = 1, 2 do local t, p = draw(w); assert(t:find("82%", 1, true) and t:find("8.0V", 1, true) and p:find("95,185,60", 1, true), t .. p) end
+    assert(draw(1):find("IGN 0.8A 340mAh", 1, true))
+    battery(7.1, 0, 1); run(1); for w = 1, 2 do local _, p = draw(w); assert(p:find("205,205,205 255,200,0", 1, true), p) end
+    battery(6.3, 0, 1); run(1); battery(nil); run(10); for w = 1, 2 do assert(draw(w):find("?", 1, true)) end
+    for _, v in ipairs({0, 99999, -5}) do battery(v, v, v); run(1); for w = 1, 2 do eq("fault", draw(w):find("FAULT"), nil) end end
+    flying(); assert(not draw(1):find("IGN") and not draw(2):find("%%"))
+end)
+
+test("battery: setup lists fitting sensors, saves and can be turned off", function()
+    flying(); detected(); sensor(20, 1, "MUI", "Voltage", "V"); sensor(20, 2, "MUI", "Capacity", "mAh"); sensor(20, 3, "MUI", "Current", "A")
+    local f = openForm(); eq("hidden", f["Battery voltage"], nil); pick(f["Ignition battery"], "life-2s"); eq("saved", saved.battery, "life-2s")
+    f = openForm(); eq("volts", table.concat(f["Battery voltage"].list, ","), "---,MRPM: Voltage,MUI: Voltage")
+    eq("mAh", #f["Battery mAh"].list, 2); eq("amps", #f["Battery current"].list, 2)
+    pick(f["Battery voltage"], "MUI: Voltage"); pick(f["Battery current"], "MUI: Current"); f["Battery capacity"].change(2600)
+    eq("sensors", table.concat(saved.battSensors, " "), "20 1 0 0 20 3"); eq("capacity", saved.battCapacity, 2600)
+    app = dofile("radial.lua"); app.init(); f = openForm(); eq("kept", f["Battery voltage"].index, 3)
+    pick(f["Ignition battery"], "---"); eq("off", saved.battery, nil); assert(not draw(1):find("IGN 0"))
+end)
+
+test("1 to 9 cylinders: alarms, windows and setup follow the number", function()
+    for n = 1, 9 do
+        flying({count = n}); detected(); silent("normal flight " .. n)
+        local t, p = draw(1)
+        local _, green = p:gsub("10,140,60", ""); eq("cylinders drawn", green, n)
+        for c = 1, 9 do eq("number " .. c .. " of " .. n, ("|" .. t .. "|"):find("|" .. c .. "|", 1, true) ~= nil, c <= n) end
+        _, p = draw(2); _, green = p:gsub("10,140,60", ""); eq("small window", green, n)
+        local f = openForm()
+        for c = 1, 9 do eq("row " .. c, f["Cylinder " .. c] ~= nil, c <= n) end
+        for c = 1, 9 do set(sensorOf(c), 145) end; run(20)
+        for c = 1, 9 do eq("alarm " .. c .. " of " .. n, count("snd", "cyl" .. c .. "_critical"), c <= n and 1 or 0) end
+    end
+end)
+
+test("text and outlines of neighbours do not overlap with 1 to 9 cylinders", function()
+    for n = 1, 9 do
+        start({count = n, battery = "lipo-2s", capacity = 5000}); set(20, 7.9); set(21, 1234); set(22, 1.2); for c = 1, 9 do set(sensorOf(c), 100 + c) end; set(6, 0); run(1)
         local boxes, real = {}, lcd.drawText
         lcd.drawText = function(x, y, s, font)
             real(x, y, s, font); boxes[#boxes + 1] = {x, y + 2, x + #s * DIGIT[font], y + HEIGHT[font] - 2, s}
@@ -509,17 +662,20 @@ test("text and outlines of neighbours do not overlap with 1 to 7 cylinders", fun
     end
 end)
 
-test("setup: changing the number of cylinders works at once and keeps the sensors", function()
+test("setup: a smaller engine removes the alarms of the other cylinders and keeps the sensors", function()
     flying({count = 7}); detected(); set(17, 150); run(5); eq("alarm", count("snd", "cyl7_critical"), 1)
-    local before, f = reinits, openForm()
-    f["Number of cylinders"].change(3); eq("saved", saved.cylinders, 3); eq("menu rebuilt", reinits, before + 1)
-    f = openForm(); eq("rows", f["Cylinder 4"], nil)
+    pick(openForm()["Engine make"], "moki"); eq("rows", openForm()["Cylinder 6"], nil)
     local n = count("msg"); run(60); eq("removed cylinder is quiet", count("msg"), n)
-    sensorData[1701] = nil; run(20); eq("and not reported lost", count("msg"), n)
-    f["Number of cylinders"].change(3); eq("no change, no rebuild", reinits, before + 1)
-    f["Number of cylinders"].change(7); eq("sensor kept", private("sensors")[13], 17)
-    set(17, 150); run(5); eq("alarm again", count("snd", "cyl7_critical"), 2)
-    for _, bad in ipairs({0, 8, -1, 2.5, "x"}) do start(); saved.cylinders = bad; app = dofile("radial.lua"); app.init(); eq("default", private("cylinders"), 5) end
+    pick(openForm()["Engine"], "s250-7"); eq("sensor kept", private("sensors")[13], 17); set(17, 150); run(5); eq("alarm again", count("snd", "cyl7_critical"), 2)
+end)
+
+test("clock that wraps around in flight keeps the monitoring running", function()
+    local old = clockStart; clockStart = 2147483647 - 5000 - 150000
+    local ok, err = pcall(function()
+        flyingBattery(); run(60); silent("over the wrap"); assert(system.getTimeCounter() < 0, "no wrap")
+        set(1, 145); run(35); eq("critical", count("snd", "cyl1_critical"), 2); eq("not queued", log[2].mode or log[3].mode, "now")
+    end)
+    clockStart = old; assert(ok, err)
 end)
 
 test("negative clock, as in the emulator and after 25 days", function()
@@ -531,31 +687,32 @@ test("negative clock, as in the emulator and after 25 days", function()
     clockStart = old; assert(ok, err)
 end)
 
-test("every sound the app can ask for is in radial/audio", function()
-    local names, n = {"fault", "rpm_warning", "rpm_critical"}, 0
-    for i = 1, 7 do names[#names + 1] = "cyl" .. i .. "_warning"; names[#names + 1] = "cyl" .. i .. "_critical" end
+test("every sound the app can ask for is in the common folder", function()
+    local names, n = {"fault", "rpm_warning", "rpm_critical", "ignition_warning", "ignition_critical"}, 0
+    for i = 1, 9 do names[#names + 1] = "cyl" .. i .. "_warning"; names[#names + 1] = "cyl" .. i .. "_critical" end
     for l in io.lines("radial.lua") do
         local name = l:match('return .*, "([a-z_]+)"$') or l:match('" *, "([a-z_]+)"$')
         if(name) then names[#names + 1] = name end
     end
     for _, name in ipairs(names) do
-        local f = realOpen("radial/audio/" .. name .. ".wav", "rb"); assert(f, "missing " .. name)
+        local f = realOpen("sound/" .. name .. ".wav", "rb"); assert(f, "missing " .. name)
         eq("format", f:read(4), "RIFF"); f:close(); n = n + 1
     end
-    eq("sounds", n, 23)
+    eq("sounds", n, 33)
 end)
 
 test("random data: no script fault", function()
     math.randomseed(250)
     local odd = {0 / 0, 1 / 0, -1 / 0, -40, 0, 799, 5800, 1e9}
-    flying({count = 7})
+    flyingBattery({count = 9, capacity = 2000, throttle = true})
     for _ = 1, 20000 do
-        local c, r = math.random(8), math.random()
+        local c, r = math.random(13), math.random()
         c = c > 6 and c + 9 or c
-        if(r > 0.998) then form.reinit(); openForm()["Number of cylinders"].change(math.random(7)) end
+        if(r > 0.998) then local e = openForm()["Engine make"]; e.change(math.random(#e.list)) end
         if(r < 0.1) then set(c, nil) elseif(r < 0.15) then sensorData[c * 100 + 1] = nil
         elseif(r < 0.2) then set(c, odd[math.random(#odd)]) elseif(r < 0.22) then sensorData[c * 100 + 1] = {valid = true}
         else set(c, c == 6 and math.random(0, 6000) or math.random(0, 160)) end
+        if(r > 0.97) then GAS.value = math.random() * 2 - 1 end
         if(r > 0.99) then IGN.value = -IGN.value end
         clock = clock + 210; app.loop()
         if(_ % 20 == 0) then canvasW, canvasH = 1e9, 1e9; texts = {}; windows[1].draw(); windows[2].draw() end
@@ -564,7 +721,7 @@ test("random data: no script fault", function()
 end)
 
 test("memory does not grow during ten hours", function()
-    flying()
+    flyingBattery({throttle = true, capacity = 1e6}); GAS.value = 0.8
     local before, after
     collectgarbage(); collectgarbage(); before = collectgarbage("count")
     for i = 1, 180000 do clock = clock + 200; app.loop(); if(i % 50 == 0) then draw(1); draw(2) end end

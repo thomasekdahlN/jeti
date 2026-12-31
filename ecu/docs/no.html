@@ -11,10 +11,11 @@
 Denne ene Lua-appen erstatter minst 20 separate alarmoppsett i senderen (høy/lav-alarmer per sensor for RPM, akselturtall, EGT, ECU-spenning og pumpespenning, drivstoffnivåterskler, feil på drivstoffsensor, ECU-frakoblet-vakt og hver navngitt turbinstatus) med én konfigurerbar app med grafisk grensesnitt. Hver alarm logges også til den vanlige Jeti-flyloggtidslinjen på modellen du bruker den på, noe som gjør etteranalyse av alarmer mye enklere.
 <p>
 <img src="normal.jpg">
-<img src="alarm - shaft rpm low.jpg">
-<img src="alarm - turbine rpm low.jpg">
+<img src="alarm - egt high.jpg">
+<img src="alarm - fuel critical.jpg">
+<img src="summary.jpg">
+<img src="small.jpg">
 <img src="configuration.jpg">
-<img src="logging.jpg">
 <p>
 MERK: Du trenger ikke redigere konfigurasjonsfiler; standardfilene for turbinen din er satt opp med beste praksis rett ut av boksen. Bare velg ECU-konverter, turbintype, batteripakke, ECU-sensor og gass-kuttbryter, så har du den mest avanserte turbinovervåkingen som er tilgjengelig for RC-turbinmodeller i dag.
 <p>
@@ -72,7 +73,7 @@ Turbinprofiler for Behotec, Colibri og Orbit er også inkludert og kan utvides t
 <li>Status - Lydalarm, mulighet til å endre lydfil. Konfigurerbart (ikke for -16)</li>
 <li>Status - Vibrasjonsrespons: hvilken stikke, hvilken vibrasjonsprofil, på/av. Konfigurerbart (ikke for -16).</li>
 <li>Status - Skjermvarsel på/av - viser statusteksten som et varsel. Logger også turbinstatusen til den vanlige Jeti-flyloggtidslinjen, slik at du etter flyturen kan se nøyaktig hvilke statuser og alarmer som oppstod (dette er kjempekult). Konfigurerbart (ikke for -16).</li>
-<li>168 lydfiler inkludert med alle statuser og alarmer.</li>
+<li>208 lydfiler inkludert med alle statuser og alarmer.</li>
 </ul>
 
 <h2>De vanlige alarmene (RPM, RPM2, EGT, ECUV, drivstoffnivå), men enklere oppsett</h2>
@@ -113,13 +114,11 @@ Konfigurasjonsmuligheter
 </ul>
 
 <h2>Annet</h2>
-Drivstoffmåler, pumpespenning, ECU-spenning og status i dobbeltvindu, basert på kode fra "ECU data display" for Orbit laget av Bernd Woköck</br>
-Batterimåler, RPM, RPM2, EGT og status i dobbeltvindu, basert på kode fra "ECU data display" for Orbit laget av Bernd Woköck (ikke for -16)</br>
-Eksperimentell rund RPM- og TEMP-måler (veldig kul, men ikke testet) (ikke for -16)</br>
-Eksperimentell fullskjerm-GUI (kun for -24)</br>
+Dashbord med gangtid, målere for RPM og EGT, drivstoff og ECU-batteri, i fullskjerm eller lite vindu (ikke for -16). Det enkle vinduet i -16-versjonen er basert på kode fra "ECU data display" for Orbit laget av Bernd Woköck.</br>
 
 <h2>Versjonsmerknader</h2>
 <ul>
+<li>4.1 - Nytt display med fargede målere for RPM og EGT og like søyler for drivstoff og ECU-batteri. Gjenværende drivstofftid, oppsummering etter landing, trend for pumpespenning og valgfri gasskontroll. Raskere alarmer etter signalbrudd. Alle lyder med samme stemme, og batterityper og lyder deles med Radial Dashboard.</li>
 <li>3.0 - Den native Kingtech ECU-konverteren dekker nå Kingtech g1-g5, lagt til støtte for Xicoy vX og den native JetCat-konverteren, utvidede batteripakker (LiPo/LiFe/A123 1s-6s og NiCd 6s-12s), fullstendig lokalisert brukergrensesnitt på engelsk, tysk, fransk, spansk, italiensk og norsk (en, de, es, fr, it, no), flere lydfiler (168) og herding mot falske alarmer (lavalarmer armeres kun etter en reell sensoravlesning, 30 s nådeperiode ved oppstart, 30 s mellom gjentakelser).</li>
 <li>2.6 - Støtte for Vspeak Kingtech-konverter og Kingtech-konverter; ECU-konverter-frakoblet-alarmen respekterer nå oppsettbryterne (ingen alarm hvis den brukes på samme bryter som turbin av), mange nye lyder og noen justeringer av standard konfigurasjonsfiler</li>
 </ul>

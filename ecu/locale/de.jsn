@@ -1,7 +1,7 @@
 {
     "appName":"ECU Dashboard",
-    "window1":"ECU: Tank, Status, Volt",
-    "window2":"ECU: Akku, RPM, EGT",
+    "window1":"ECU Dashboard: Vollbild",
+    "window2":"ECU Dashboard: klein",
     "selectConverterType":"ECU-Telemetrie-Konverter",
     "selectTurbineType":"ECU-Typ",
     "selectTurbineConfig":"Turbinen-Konfig",
@@ -11,5 +11,11 @@
     "alarmOffSwitch": "Alarm-Aus-Schalter",
     "AudioOffSwitch": "Audio-Aus-Schalter",
     "HapticOffSwitch": "Haptik-Aus-Schalter",
-    "MessageOffSwitch": "Meldung-Aus-Schalter"
+    "MessageOffSwitch": "Meldung-Aus-Schalter",
+    "fuel": "Kraftstoff",
+    "battery": "Akku",
+    "pump": "Pumpe",
+    "turbineOffSwitch": "Turbine-Aus-Schalter (ein = Lauf)",
+    "throttle": "Gas (optional)",
+    "resetPump": "Pumpenverlauf zurücksetzen"
 }

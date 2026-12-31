@@ -19,17 +19,28 @@ local SensorT           = {}
 local SensorMenuSensors = {"..."} -- Sensors offered in the setup menu (index 1 is the "..." placeholder)
 local EMPTY_SENSOR      = {value = 0, max = 0, valid = false} -- Shared stand-in for missing sensors, never written
 local configValid       = false   -- false = config unusable, nothing is monitored
-local nextFaultAlert    = 0       -- Next time the "monitoring is off" warning may repeat
+local nextFaultAlert    = false       -- Next time the "monitoring is off" warning may repeat
 -- While the turbine is in a planned stop state, RPM, EGT and pump voltage fall below their low
 -- limits on purpose, so those low alarms are not armed. The ECU battery stays armed.
 local turbineStopped    = false
 local offlineAlerts     = 0       -- ECU offline warnings given since the ECU was last online
-local nextOfflineAlert  = 0
+local nextOfflineAlert  = false
+local lowRpmSaid        = false   -- The low rpm alarm has been given since the turbine last ran
+local DROPOUT_SECONDS   = 3       -- A shorter telemetry gap keeps the last value and gives no alarm
+local LOST_SOUNDS       = {fuel = "Fuel sensor problem", pumpv = "Pumpv sensor problem", ecuv = "ecuv_lost"}
 
 -- Monotonic seconds since the transmitter started. system.getTime() is the wall clock and jumps
 -- when the date/time is changed, which would stretch or cut the alarm cooldown windows.
+-- The counter is a signed 32-bit number of milliseconds that wraps from positive to negative.
+local clockLast, clockOffset = 0, 0
 local function nowSeconds()
-    return system.getTimeCounter() // 1000
+    local counter = system.getTimeCounter()
+
+    if(clockLast > 0 and counter < 0) then
+        clockOffset = clockOffset + 4294967
+    end
+    clockLast = counter
+    return counter // 1000 + clockOffset
 end
 
 -- Sensors that must be valid for the ECU to count as online
@@ -259,7 +270,9 @@ local function window(width, height)
         local pump      = SensorT.pumpv
         local ecu       = SensorT.ecuv
 
-        if(sensormap.fuel and fuel and fuel.percent) then
+        if(sensormap.fuel and fuel and fuel.lost) then
+            lcd.drawText(12, 20, "?", FONT_BIG)
+        elseif(sensormap.fuel and fuel and fuel.percent) then
             DrawFuelGauge(fuel.percent, 1, 0)
         end
 
@@ -294,6 +307,12 @@ end
 local function validateConfig()
     if(type(config.converter) ~= "table" or type(config.converter.sensormap) ~= "table") then
         print("ECU-16: missing converter sensormap")
+        return false
+    end
+
+    -- Without any of these nothing useful is monitored
+    if(not mapped("rpm") and not mapped("egt")) then
+        print("ECU-16: converter has no rpm or egt sensor")
         return false
     end
 
@@ -337,7 +356,14 @@ local function readConfig()
     end
 
     -- Generic config loading adding to default turbine config
-    turbine.ecuv      = fileJson(string.format("Apps/ecu/batterypack_16/%s.jsn", BatteryConfig))
+    turbine.ecuv      = fileJson(string.format("Apps/batt/%s.jsn", BatteryConfig)) -- Shared with the other dashboards
+    if(type(turbine.ecuv) == "table") then
+        turbine.ecuv.sensorname = "ecuv"
+        -- One alarm only, so it comes at the warning level. LiFe batteries sag to that in normal use.
+        if(turbine.ecuv.type ~= "life" and turbine.ecuv.type ~= "a123") then
+            turbine.ecuv.low = turbine.ecuv.warning
+        end
+    end
     turbine.fuel      = fileJson("Apps/ecu/fuel_16/config.jsn")
     turbine.converter = fileJson(string.format("Apps/ecu/converter/%s/%s/config.jsn", ConverterType, TurbineType))
     config = turbine
@@ -444,7 +470,7 @@ local function initForm(subform)
     ConverterTypeTable, ConverterTypeIndex  = fromDirectory("Apps/ecu/converter", ConverterType)
     TurbineTypeTable,   TurbineTypeIndex    = fromDirectory(string.format("Apps/ecu/converter/%s", ConverterType), TurbineType)
     TurbineConfigTable, TurbineConfigIndex  = fromFiles(string.format("Apps/ecu/turbine_16/%s", TurbineType), TurbineConfig)
-    BatteryConfigTable, BatteryConfigIndex  = fromFiles("Apps/ecu/batterypack_16", BatteryConfig)
+    BatteryConfigTable, BatteryConfigIndex  = fromFiles("Apps/batt", BatteryConfig)
     collectgarbage()
 
     form.addRow(2)
@@ -533,6 +559,8 @@ end
 
 ----------------------------------------------------------------------
 --
+local fuelCriticalSaid = false
+
 local function processFuel(tmpCfg, tmpSensorID)
 
     if(SensorT[tmpCfg.sensorname].sensor.valid) then
@@ -552,18 +580,24 @@ local function processFuel(tmpCfg, tmpSensorID)
         
         -- Check for alarm thresholds
         if(enableAlarm and alarmLowValuePassed[tmpCfg.sensorname]) then
-            if(alarmTriggeredTime[tmpCfg.sensorname] < nowSeconds()) then
+            if(SensorT[tmpCfg.sensorname].percent >= tmpCfg.warning) then
+                fuelCriticalSaid = false
+            end
+            -- The first critical alarm must not wait for the pause after the warning
+            if(alarmTriggeredTime[tmpCfg.sensorname] < nowSeconds()
+                or (not fuelCriticalSaid and SensorT[tmpCfg.sensorname].percent < tmpCfg.critical)) then
                 if(SensorT[tmpCfg.sensorname].percent < tmpCfg.critical) then
 
+                    fuelCriticalSaid = true
                     alarmTriggeredTime[tmpCfg.sensorname] = nowSeconds() + 20
-                    system.messageBox(string.format("%s (%s < %s)", 'fuel critical', SensorT[tmpCfg.sensorname].percent, tmpCfg.critical))
-                    system.playFile("/Apps/ecu/audio/fuel_critical.wav",AUDIO_IMMEDIATE)
+                    system.messageBox(string.format("%s (%.0f%% < %s%%)", 'fuel critical', SensorT[tmpCfg.sensorname].percent, tmpCfg.critical))
+                    system.playFile("/Apps/sound/fuel_critical.wav",AUDIO_IMMEDIATE)
             
                 elseif(SensorT[tmpCfg.sensorname].percent < tmpCfg.warning) then
 
                     alarmTriggeredTime[tmpCfg.sensorname]  = nowSeconds() + 15
-                    system.messageBox(string.format("%s (%s < %s)", 'fuel warning', SensorT[tmpCfg.sensorname].percent, tmpCfg.warning))
-                    system.playFile("/Apps/ecu/audio/fuel_warning.wav",AUDIO_IMMEDIATE)
+                    system.messageBox(string.format("%s (%.0f%% < %s%%)", 'fuel warning', SensorT[tmpCfg.sensorname].percent, tmpCfg.warning))
+                    system.playFile("/Apps/sound/fuel_warning.wav",AUDIO_IMMEDIATE)
                  end
             end
         end
@@ -599,12 +633,13 @@ local function processGeneric(tmpCfg, tmpSensorID)
                     if(SensorT[tmpCfg.sensorname].sensor.value > tmpCfg.high) then
                         alarmTriggeredTime[tmpCfg.sensorname] = nowSeconds() + 30
                         system.messageBox(string.format("%s high (%s > %s)", tmpCfg.sensorname, SensorT[tmpCfg.sensorname].sensor.value, tmpCfg.high), 5)
-                        system.playFile(string.format("/Apps/ecu/audio/%s_high.wav", tmpCfg.sensorname),AUDIO_IMMEDIATE)
+                        system.playFile(string.format("/Apps/sound/%s_high.wav", tmpCfg.sensorname),AUDIO_IMMEDIATE)
                 
                     elseif(SensorT[tmpCfg.sensorname].sensor.value < tmpCfg.low and alarmLowValuePassed[tmpCfg.sensorname]) then
                         alarmTriggeredTime[tmpCfg.sensorname] = nowSeconds() + 30
+                        lowRpmSaid = lowRpmSaid or tmpCfg.sensorname == "rpm"
                         system.messageBox(string.format("%s low (%s < %s)", tmpCfg.sensorname, SensorT[tmpCfg.sensorname].sensor.value, tmpCfg.low), 5)
-                        system.playFile(string.format("/Apps/ecu/audio/%s_low.wav", tmpCfg.sensorname),AUDIO_IMMEDIATE)
+                        system.playFile(string.format("/Apps/sound/%s_low.wav", tmpCfg.sensorname),AUDIO_IMMEDIATE)
                     end
                 end
             end
@@ -624,13 +659,13 @@ end
 ----------------------------------------------------------------------
 -- Play the status sound, or the generic error sound if the status has no sound file
 local function playStatusAudio(statusText)
-    local path = string.format("/Apps/ecu/audio/%s.wav", statusText)
+    local path = string.format("/Apps/sound/%s.wav", statusText)
     local file = io.open(path:sub(2), "r") -- io.open only finds the file without the leading "/"
 
     if(file) then
         pcall(io.close, file)
     else
-        path = "/Apps/ecu/audio/Error.wav"
+        path = "/Apps/sound/Error.wav"
     end
     system.playFile(path, AUDIO_IMMEDIATE)
 end
@@ -707,6 +742,7 @@ local function readParamsFromSensor(tmpSensorID)
     local countSensors      = 0
     local countCritical     = 0
     local countCriticalValid = 0
+    local now = nowSeconds()
     local online
     local entry
     local sensor
@@ -726,25 +762,28 @@ local function readParamsFromSensor(tmpSensorID)
             sensor = system.getSensorByID(tmpSensorID, param) -- nil if the sensor is unknown
         end
 
-        if(sensor) then
+        if(sensor or entry.seen) then
             countSensors = countSensors + 1
             if(CRITICAL_SENSORS[tmpSensorName]) then
                 countCritical = countCritical + 1
             end
+        end
 
-            if(sensor.valid) then
-                countSensorsValid = countSensorsValid + 1
-                if(CRITICAL_SENSORS[tmpSensorName]) then
-                    countCriticalValid = countCriticalValid + 1
-                end
-            else
-                -- The sensor exist, but is not valid yet.
-                sensor.value  = 0
-                entry.percent = 0
+        if(sensor and sensor.valid) then
+            entry.sensor, entry.seen = sensor, true
+            entry.invalidAt, entry.lost, entry.lostSaid = nil, nil, nil
+        elseif(entry.seen) then
+            entry.invalidAt = entry.invalidAt or now
+            entry.lost      = entry.lost or now - entry.invalidAt >= DROPOUT_SECONDS
+        end
+
+        if(entry.seen and not entry.lost) then -- Valid, or a short gap where the last reading is kept
+            countSensorsValid = countSensorsValid + 1
+            if(CRITICAL_SENSORS[tmpSensorName]) then
+                countCriticalValid = countCriticalValid + 1
             end
-            entry.sensor = sensor
         else
-            -- The sensor does not exist, or the param is zero (not provided by this converter).
+            -- Not valid yet, lost, or not provided by this converter.
             -- Use the shared zero sensor so the process functions never see a nil sensor.
             entry.sensor  = EMPTY_SENSOR
             entry.percent = 0
@@ -765,9 +804,12 @@ local function readParamsFromSensor(tmpSensorID)
         -- suppression window so ECU boot states are silently recorded.
         if(not hadFullSignal) then
             hadFullSignal = true
-            alarmTriggeredTime.status = nowSeconds() + 30
+            -- In flight (rpm alarm armed) the status alarms must be back at once
+            alarmTriggeredTime.status = now + (alarmLowValuePassed.rpm and 3 or 30)
         end
-    elseif((hadFullSignal or offlineAlerts > 0) and offlineAlerts < 5 and nextOfflineAlert < nowSeconds()) then
+    elseif(turbineStopped) then
+        hadFullSignal = false -- Switched off after a planned stop, that is not a fault
+    elseif((hadFullSignal or offlineAlerts > 0) and offlineAlerts < 5 and (not nextOfflineAlert or nextOfflineAlert < now)) then
         -- The ECU was online and stopped reporting. Warn a few times (one announcement is easy to miss),
         -- then stay quiet until it has been online again.
         nextOfflineAlert = nowSeconds() + 15
@@ -777,7 +819,7 @@ local function readParamsFromSensor(tmpSensorID)
 
         if(enableAlarm) then
             system.messageBox("ECU offline", 3)
-            system.playFile("/Apps/ecu/audio/Ecu offline.wav", AUDIO_IMMEDIATE)
+            system.playFile("/Apps/sound/Ecu offline.wav", AUDIO_IMMEDIATE)
             system.vibration(false, 4)
         end
     end
@@ -795,6 +837,9 @@ local function init()
     BatteryConfig     = realValue(system.pLoad("BatteryConfig", 'lipo-2s'), "lipo-2s")
     TankSize          = system.pLoad("TankSize", 3500)
     alarmOffSwitch    = system.pLoad("alarmOffSwitch")
+    for name in pairs(alarmTriggeredTime) do -- The transmitter clock can be negative
+        alarmTriggeredTime[name] = nowSeconds() - 1
+    end
     -- read all the config files
     loadConfig()
     system.registerTelemetry(1, string.format("%s - 16", lang.window1),2,window)
@@ -802,12 +847,53 @@ local function init()
     print("Init finished: ", collectgarbage("count"))
 end
 ----------------------------------------------------------------------
+-- The low alarms are given once when the turbine stops, not again and again while it stands still.
+-- Converters without status: a turbine that does not turn is stopped.
+local function checkStopped()
+    local rpm = mapped("rpm") and SensorT.rpm.sensor
+
+    if(not rpm or not rpm.valid) then
+        return
+    end
+    if(rpm.value >= config.rpm.low) then
+        lowRpmSaid = false
+        turbineStopped = turbineStopped and mapped("status")
+    elseif(rpm.value < config.rpm.low / 4 and (lowRpmSaid or not enableAlarm or not alarmLowValuePassed.rpm)) then
+        -- Still armed until the low rpm alarm has really been given, so a flameout is never missed
+        disarmLowAlarms()
+        turbineStopped = turbineStopped or not mapped("status")
+    end
+end
+
+----------------------------------------------------------------------
+-- An optional sensor that worked and then stopped while the turbine runs is reported once
+local function checkLostSensors()
+    local entry
+
+    if(not enableAlarm or not hadFullSignal or not alarmLowValuePassed.rpm) then
+        return
+    end
+    for name, sound in pairs(LOST_SOUNDS) do
+        entry = SensorT[name]
+        if(entry and entry.lost and not entry.lostSaid and mapped(name)) then
+            entry.lostSaid = true
+            system.messageBox(string.format("%s sensor lost", name), 5)
+            system.playFile(string.format("/Apps/sound/%s.wav", sound), AUDIO_IMMEDIATE)
+        end
+    end
+end
+
+----------------------------------------------------------------------
 -- One cycle of sensor reading and alarm processing (called through pcall from loop)
 local function loopBody()
     enableAlarmCheck()
     readParamsFromSensor(SensorID) -- Real sensor values
 
-    -- Only process sensors the converter maps, since the availibility varies
+    -- Only process sensors the converter maps, since the availibility varies.
+    -- Status first: it tells if low readings are a planned stop.
+    if(mapped("status")) then
+        processStatus(config.status, SensorID)
+    end
     if(mapped("fuel")) then
         processFuel(config.fuel, SensorID)
     end
@@ -823,9 +909,8 @@ local function loopBody()
     if(mapped("ecuv")) then
         processGeneric(config.ecuv, SensorID)
     end
-    if(mapped("status")) then
-        processStatus(config.status, SensorID)
-    end
+    checkStopped()
+    checkLostSensors()
 end
 
 ----------------------------------------------------------------------
@@ -849,11 +934,11 @@ local function loop()
 
     if(not ok) then
         now = nowSeconds()
-        if(now >= nextFaultAlert) then
+        if(not nextFaultAlert or now >= nextFaultAlert) then
             nextFaultAlert = now + 30
             print(string.format("ECU-16: monitoring is OFF: %s", tostring(err)))
             system.messageBox(configValid and "ECU: monitoring fault" or "ECU: config invalid, NOT monitored", 3)
-            system.playFile("/Apps/ecu/audio/Error.wav", AUDIO_IMMEDIATE)
+            system.playFile("/Apps/sound/Error.wav", AUDIO_IMMEDIATE)
         end
     end
 end
@@ -861,4 +946,4 @@ end
 lang = fileJson(string.format("Apps/ecu/locale/%s.jsn", system.getLocale()))
     or fileJson("Apps/ecu/locale/en.jsn")
     or {appName = "ECU", window1 = "ECU", window2 = "ECU"}
-return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='3.1', name=string.format("%s -16", lang.appName)}
+return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='4.1', name=string.format("%s -16", lang.appName)}

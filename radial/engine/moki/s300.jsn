@@ -1,0 +1,19 @@
+{
+    "name"      : "Moki S 300",
+    "cylinders" : 5,
+    "temp" : {
+        "normal"   : 90,
+        "warning"  : 130,
+        "critical" : 140
+    },
+    "rpm" : {
+        "low"      : 800,
+        "warning"  : 4800,
+        "critical" : 5500,
+        "power"    : 2500
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "Factory: 3600 to 4200 rpm on the ground, 5500 at most in the air. Temperatures are estimates."
+}

@@ -1,0 +1,19 @@
+{
+    "name"      : "UMS 9-115",
+    "cylinders" : 9,
+    "temp" : {
+        "normal"   : 70,
+        "warning"  : 130,
+        "critical" : 145
+    },
+    "rpm" : {
+        "low"      : 800,
+        "warning"  : 6000,
+        "critical" : 6300,
+        "power"    : 2800
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "UMS manual: rpm range and highest rpm. Temperatures are estimates."
+}

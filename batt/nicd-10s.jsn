@@ -1,0 +1,7 @@
+{
+    "type"    : "nicd",
+    "cells"   : 10,
+    "low"     : 9.0,
+    "warning" : 10.0,
+    "high"    : 12.0
+}

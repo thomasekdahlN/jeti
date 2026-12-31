@@ -1,6 +1,8 @@
 {
     "rpm" : {
         "sensorname": "rpm",
+        "warning"   : 170000,
+        "power"     : 55000,
         "high"  : {
             "text"      : "Turbine RPM high",
             "value"     : 180000,
@@ -75,6 +77,7 @@
     },
     "egt" : {
         "sensorname": "egt",
+        "warning"   : 720,
         "high"  : {
             "text"      : "EGT high",
             "value"     : 750,

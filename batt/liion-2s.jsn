@@ -1,0 +1,7 @@
+{
+    "type"    : "liion",
+    "cells"   : 2,
+    "low"     : 6.2,
+    "warning" : 6.8,
+    "high"    : 8.4
+}

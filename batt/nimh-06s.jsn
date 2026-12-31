@@ -1,0 +1,7 @@
+{
+    "type"    : "nimh",
+    "cells"   : 6,
+    "low"     : 6.0,
+    "warning" : 6.3,
+    "high"    : 8.4
+}

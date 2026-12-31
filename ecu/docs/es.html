@@ -11,10 +11,11 @@
 Esta única app Lua sustituye al menos 20 configuraciones de alarma independientes de la emisora (alarmas alta/baja por sensor para RPM, RPM del eje, EGT, tensión de ECU y tensión de bomba, los umbrales de nivel de combustible, el fallo del sensor de combustible, el vigilante de ECU sin conexión y cada estado de turbina con nombre) por una sola app configurable con interfaz gráfica. Cada alarma también se registra en la línea de tiempo del registro de vuelo normal de Jeti del modelo en que la usas, lo que facilita mucho el análisis de alarmas tras el vuelo.
 <p>
 <img src="normal.jpg">
-<img src="alarm - shaft rpm low.jpg">
-<img src="alarm - turbine rpm low.jpg">
+<img src="alarm - egt high.jpg">
+<img src="alarm - fuel critical.jpg">
+<img src="summary.jpg">
+<img src="small.jpg">
 <img src="configuration.jpg">
-<img src="logging.jpg">
 <p>
 NOTA: No tienes que editar archivos de configuración; los archivos estándar de tu turbina vienen con buenas prácticas configuradas de fábrica. Solo elige el convertidor de ECU, el tipo de turbina, el pack de batería, el sensor de ECU y el interruptor de corte de gas, y tendrás la vigilancia de turbina más avanzada disponible hoy para modelos RC de turbina.
 <p>
@@ -72,7 +73,7 @@ También se incluyen perfiles de turbina para Behotec, Colibri y Orbit, que pued
 <li>Estado - Alarma de audio, con posibilidad de cambiar el archivo de audio. Configurable (no para -16)</li>
 <li>Estado - Respuesta háptica: qué palanca, qué perfil de vibración, activado/desactivado. Configurable (no para -16).</li>
 <li>Estado - Aviso en pantalla activado/desactivado - muestra el texto de estado como aviso. También registra el estado de la turbina en la línea de tiempo del registro de vuelo normal de Jeti, para que puedas revisar tras el vuelo exactamente qué estados y alarmas ocurrieron (esto es genial). Configurable (no para -16).</li>
-<li>168 archivos de audio incluidos con todos los estados y alarmas.</li>
+<li>208 archivos de audio incluidos con todos los estados y alarmas.</li>
 </ul>
 
 <h2>Las alarmas habituales (RPM, RPM2, EGT, ECUV, nivel de combustible), pero con configuración más fácil</h2>
@@ -113,13 +114,11 @@ Posibilidades de configuración
 </ul>
 
 <h2>Otros</h2>
-Indicador de combustible, tensión de bomba, tensión de ECU y estado en ventana doble, basado en código de "ECU data display" para Orbit de Bernd Woköck</br>
-Indicador de batería, RPM, RPM2, EGT y estado en ventana doble, basado en código de "ECU data display" para Orbit de Bernd Woköck (no para -16)</br>
-Indicador circular experimental de RPM y TEMP (muy chulo, pero sin probar) (no para -16)</br>
-GUI experimental a pantalla completa (solo para -24)</br>
+Panel con tiempo de marcha, indicadores de RPM y EGT, combustible y batería de la ECU, a pantalla completa o pequeño (no para -16). La ventana sencilla de la versión -16 se basa en el código de "ECU data display" para Orbit de Bernd Woköck.</br>
 
 <h2>Notas de la versión</h2>
 <ul>
+<li>4.1 - Nueva pantalla con indicadores en color para RPM y EGT y barras iguales para combustible y batería de la ECU. Tiempo de combustible restante, resumen del vuelo tras el aterrizaje, tendencia de la tensión de la bomba y control de gas opcional. Alarmas más rápidas tras una pérdida de señal. Una sola voz para todos los sonidos, y tipos de batería y sonidos compartidos con el Radial Dashboard.</li>
 <li>3.0 - El convertidor de ECU Kingtech nativo cubre ahora Kingtech g1-g5, se añadió soporte para Xicoy vX y el convertidor nativo JetCat, packs de batería ampliados (LiPo/LiFe/A123 1s-6s y NiCd 6s-12s), interfaz de usuario totalmente localizada en inglés, alemán, francés, español, italiano y noruego (en, de, es, fr, it, no), más archivos de audio (168) y refuerzo contra falsas alarmas (las alarmas bajas solo se arman tras una lectura real del sensor, 30 s de gracia al arranque, 30 s de repetición).</li>
 <li>2.6 - Soporte para el convertidor Vspeak Kingtech y el convertidor Kingtech; la alarma de convertidor de ECU sin conexión ahora respeta los interruptores de configuración (sin alarma si se usa el mismo interruptor que el apagado de la turbina), muchos sonidos nuevos y algunos ajustes en los archivos de configuración por defecto</li>
 </ul>

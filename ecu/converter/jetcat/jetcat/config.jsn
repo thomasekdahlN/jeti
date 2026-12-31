@@ -5,7 +5,7 @@
         "egt"       : "1",
         "pumpv"     : "4",
         "ecuv"      : "5",
-        "fuellevel" : "6",
+        "fuel"      : "6",
         "status"    : "3"
     },
     "fuel" : {

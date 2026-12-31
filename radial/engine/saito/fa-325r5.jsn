@@ -1,0 +1,19 @@
+{
+    "name"      : "Saito FA-325R5",
+    "cylinders" : 5,
+    "temp" : {
+        "normal"   : 80,
+        "warning"  : 150,
+        "critical" : 170
+    },
+    "rpm" : {
+        "low"      : 1300,
+        "warning"  : 7200,
+        "critical" : 7500,
+        "power"    : 3400
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "Saito: practical rpm range. Temperatures are estimates."
+}

@@ -11,10 +11,11 @@
 Cette seule application Lua remplace au moins 20 configurations d'alarme distinctes de l'émetteur (alarmes haut/bas par capteur pour RPM, RPM d'arbre, EGT, tension ECU et tension de pompe, les seuils de niveau de carburant, le défaut du capteur de carburant, la surveillance ECU hors ligne et chaque état de turbine nommé) par une seule application configurable dotée d'une interface graphique. Chaque alarme est aussi enregistrée dans la chronologie du journal de vol Jeti normal du modèle utilisé, ce qui facilite grandement l'analyse des alarmes après le vol.
 <p>
 <img src="normal.jpg">
-<img src="alarm - shaft rpm low.jpg">
-<img src="alarm - turbine rpm low.jpg">
+<img src="alarm - egt high.jpg">
+<img src="alarm - fuel critical.jpg">
+<img src="summary.jpg">
+<img src="small.jpg">
 <img src="configuration.jpg">
-<img src="logging.jpg">
 <p>
 REMARQUE : vous n'avez pas à modifier les fichiers de configuration ; les fichiers standard de votre turbine sont configurés selon les bonnes pratiques dès la sortie de boîte. Choisissez simplement le convertisseur ECU, le type de turbine, le pack de batterie, le capteur ECU et l'interrupteur de coupure des gaz, et vous disposerez de la surveillance de turbine la plus avancée disponible aujourd'hui pour les modèles RC à turbine.
 <p>
@@ -72,7 +73,7 @@ Des profils de turbine pour Behotec, Colibri et Orbit sont également inclus et 
 <li>État - Alarme audio, possibilité de changer le fichier audio. Configurable (pas pour -16)</li>
 <li>État - Retour haptique : quel manche, quel profil de vibration, activé/désactivé. Configurable (pas pour -16).</li>
 <li>État - Avertissement à l'écran activé/désactivé - affiche le texte d'état en avertissement. Enregistre aussi l'état de la turbine dans la chronologie du journal de vol Jeti normal, pour revoir après le vol exactement quels états et alarmes se sont produits (c'est super pratique). Configurable (pas pour -16).</li>
-<li>168 fichiers audio inclus pour tous les états et alarmes.</li>
+<li>208 fichiers audio inclus pour tous les états et alarmes.</li>
 </ul>
 
 <h2>Les alarmes habituelles (RPM, RPM2, EGT, ECUV, niveau de carburant), mais plus faciles à configurer</h2>
@@ -113,13 +114,11 @@ Possibilités de configuration
 </ul>
 
 <h2>Divers</h2>
-Jauge de carburant, tension de pompe, tension ECU et état en double fenêtre, basé sur le code de « ECU data display » pour Orbit de Bernd Woköck</br>
-Jauge de batterie, RPM, RPM2, EGT et état en double fenêtre, basé sur le code de « ECU data display » pour Orbit de Bernd Woköck (pas pour -16)</br>
-Jauge circulaire expérimentale RPM et TEMP (très cool, mais non testée) (pas pour -16)</br>
-GUI plein écran expérimentale (uniquement pour -24)</br>
+Tableau de bord avec durée de marche, cadrans RPM et EGT, carburant et batterie ECU, en plein écran ou petit format (pas pour -16). La fenêtre simple de la version -16 est basée sur le code de "ECU data display" pour Orbit par Bernd Woköck.</br>
 
 <h2>Notes de version</h2>
 <ul>
+<li>4.1 - Nouvel affichage avec cadrans en couleur pour RPM et EGT et barres identiques pour le carburant et la batterie ECU. Temps de carburant restant, résumé du vol après l'atterrissage, tendance de la tension de pompe et contrôle des gaz en option. Alarmes plus rapides après une perte de signal. Une seule voix pour tous les sons, types de batterie et sons partagés avec le Radial Dashboard.</li>
 <li>3.0 - Le convertisseur ECU Kingtech natif couvre désormais Kingtech g1-g5, ajout de la prise en charge de Xicoy vX et du convertisseur natif JetCat, packs de batterie étendus (LiPo/LiFe/A123 1s-6s et NiCd 6s-12s), interface utilisateur entièrement localisée en anglais, allemand, français, espagnol, italien et norvégien (en, de, es, fr, it, no), plus de fichiers audio (168) et renforcement contre les fausses alarmes (les alarmes basses ne s'arment qu'après une vraie lecture de capteur, 30 s de grâce au démarrage, 30 s d'espacement des répétitions).</li>
 <li>2.6 - Prise en charge du convertisseur Vspeak Kingtech et du convertisseur Kingtech ; l'alarme de convertisseur ECU hors ligne respecte désormais les interrupteurs de configuration (pas d'alarme si utilisé sur le même interrupteur que l'arrêt de la turbine), de nombreux nouveaux sons et quelques ajustements des fichiers de configuration par défaut</li>
 </ul>

@@ -1,0 +1,19 @@
+{
+    "name"      : "Saito FA-450R3",
+    "cylinders" : 3,
+    "temp" : {
+        "normal"   : 80,
+        "warning"  : 150,
+        "critical" : 170
+    },
+    "rpm" : {
+        "low"      : 900,
+        "warning"  : 6500,
+        "critical" : 6800,
+        "power"    : 3100
+    },
+    "ignition" : {
+        "amps" : 3
+    },
+    "source" : "Saito: practical rpm range. Temperatures are estimates."
+}

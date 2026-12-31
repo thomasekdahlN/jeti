@@ -10,7 +10,7 @@
 set -eu
 cd "$(dirname "$0")"
 
-LIBS="alarmhelper drawhelper fuelhelper loadhelper loghelper sensorhelper tablehelper window1 window2"
+LIBS="alarmhelper drawhelper flighthelper fuelhelper loadhelper loghelper sensorhelper tablehelper window1"
 problems=0
 
 check() {
@@ -45,6 +45,10 @@ mkdir ekdahl
 
 cp Apps.csv ekdahl/Apps.csv
 cp logo.png ekdahl/logo.png
+
+#Battery types and sounds, shared by the apps
+cp -R batt ekdahl/batt
+cp -R sound ekdahl/sound
 
 #Make ECU App for Jeti App Store
 cp -R ecu ekdahl/ecu

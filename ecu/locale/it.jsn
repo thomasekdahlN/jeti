@@ -1,7 +1,7 @@
 {
     "appName":"ECU Dashboard",
-    "window1":"ECU: Carburante, stato, volt",
-    "window2":"ECU: Batteria, RPM, EGT",
+    "window1":"ECU Dashboard: intero",
+    "window2":"ECU Dashboard: piccolo",
     "selectConverterType":"Convertitore telemetria ECU",
     "selectTurbineType":"Tipo di ECU",
     "selectTurbineConfig":"Config. turbina",
@@ -11,5 +11,11 @@
     "alarmOffSwitch": "Interruttore allarmi",
     "AudioOffSwitch": "Interruttore audio",
     "HapticOffSwitch": "Interruttore vibrazione",
-    "MessageOffSwitch": "Interruttore messaggi"
+    "MessageOffSwitch": "Interruttore messaggi",
+    "fuel": "Carburante",
+    "battery": "Batteria",
+    "pump": "Pompa",
+    "turbineOffSwitch": "Interruttore turbina (on = marcia)",
+    "throttle": "Gas (opzionale)",
+    "resetPump": "Azzera storico pompa"
 }

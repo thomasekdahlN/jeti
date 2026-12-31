@@ -1,7 +1,7 @@
 {
     "appName":"ECU Dashboard",
-    "window1":"ECU: Drivstoff, status, volt",
-    "window2":"ECU: Batteri, RPM, EGT",
+    "window1":"ECU Dashboard: fullskjerm",
+    "window2":"ECU Dashboard: liten",
     "selectConverterType":"ECU-telemetrikonverter",
     "selectTurbineType":"ECU-type",
     "selectTurbineConfig":"Turbinkonfig",
@@ -11,5 +11,11 @@
     "alarmOffSwitch": "Alarm-av-bryter",
     "AudioOffSwitch": "Lyd-av-bryter",
     "HapticOffSwitch": "Vibrasjon-av-bryter",
-    "MessageOffSwitch": "Melding-av-bryter"
+    "MessageOffSwitch": "Melding-av-bryter",
+    "fuel": "Drivstoff",
+    "battery": "Batteri",
+    "pump": "Pumpe",
+    "turbineOffSwitch": "Turbin-av-bryter (på = kjør)",
+    "throttle": "Gass (valgfri)",
+    "resetPump": "Nullstill pumpehistorikk"
 }
