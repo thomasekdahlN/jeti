@@ -51,6 +51,14 @@ Jeti Studio can install and update the apps directly from this repository:
 
 You can also copy the files by hand, see the page for each app.
 
+## 🧰 Smaller helpers
+
+| App | What it does | Read more |
+| :--- | :--- | :--- |
+| Speed warning | Voice and vibration for over speed, minimum safe speed, stall speed and take-off speed | [docs/speedwar.md](docs/speedwar.md) |
+| Full Stop | A stop signal for the engine that only works with the throttle at idle | [docs/fullstop.md](docs/fullstop.md) |
+| SensorList | Shows and saves all telemetry sensors, to get a new turbine supported | [docs/senslist.md](docs/senslist.md) |
+
 ## 🔧 For developers
 
 This repository holds several apps, laid out like the `Apps/` folder on the transmitter:
@@ -59,7 +67,9 @@ This repository holds several apps, laid out like the `Apps/` folder on the tran
 | :--- | :--- | :--- | :--- |
 | ECU Turbine Telemetry | `ecu.lua`, `ecu_16.lua` (low memory) | `ecu/` | [docs/ecu.md](docs/ecu.md) |
 | Radial Dashboard | `radial.lua` | `radial/` | [docs/radial.md](docs/radial.md) |
-| senslist, a helper tool | `senslist.lua` | – | [docs/senslist.md](docs/senslist.md) |
+| Speed warning | `speedwar.lua` | `speedwar/` | [docs/speedwar.md](docs/speedwar.md) |
+| Full Stop | `fullstopp.lua` | `fullstopp/` | [docs/fullstop.md](docs/fullstop.md) |
+| SensorList | `senslist.lua` | `senslist/` | [docs/senslist.md](docs/senslist.md) |
 
 The apps share two folders, and new apps can use them too:
 
@@ -82,7 +92,7 @@ To publish a new version:
 3. Run `python3 make_apps_json.py`. It writes `Apps.json` with the address, size and checksum of every file. It stops if a compiled file is missing or older than its source.
 4. Commit and push `Apps.json` **together with** the `.lc` files and everything else that changed. Jeti Studio compares checksums, so they must match.
 
-If a sound changed, also run `python3 make_apps_json.py --sounds` to update `jeti-sounds.zip`. Test with `lua tests/ecu_test.lua` and `lua tests/radial_test.lua`.
+If a sound changed, also run `python3 make_apps_json.py --sounds` to update `jeti-sounds.zip`. Test with `lua tests/ecu_test.lua`, `lua tests/radial_test.lua` and `lua tests/tools_test.lua`.
 
 GitHub Pages must be turned on once: **Settings → Pages → Deploy from a branch → master → / (root)**.
 

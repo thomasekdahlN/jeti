@@ -2,9 +2,9 @@
 -- # senslist.lua - Sensor discovery utility
 -- #
 -- # Shows all telemetry sensors with live values in the Applications menu.
--- # F1 = Refresh display   F5 = Write JSON files to Apps/<label>.jsn
+-- # F1 = Refresh sensors and values   F5 = Write JSON files to Apps/<label>.jsn
 -- #
--- # V3.0 - Applications menu only, no telemetry window
+-- # V3.1 - Reads values only when you ask, safe file names and JSON text
 -- #############################################################################
 
 -- GPS-type sensors (5, 9) have non-numeric data structures and are skipped.
@@ -19,27 +19,24 @@ local statusExpiry = 0
 
 -- ---------------------------------------------------------------------------
 local function collectSensors()
-    local raw    = system.getSensors()
     local parent = nil
     sensorGroups = {}
 
-    for _, s in ipairs(raw) do
-        if not GPS_TYPES[s.type] then
-            if s.param == 0 then
-                parent = { id = s.id, label = s.label, children = {} }
-                sensorGroups[#sensorGroups + 1] = parent
-            elseif parent then
-                parent.children[#parent.children + 1] = {
-                    param    = s.param,
-                    label    = s.label,
-                    unit     = s.unit     or "",
-                    type     = s.type     or 0,
-                    decimals = s.decimals or 0,
-                    value    = 0,
-                    max      = 0,
-                    valid    = false,
-                }
-            end
+    for _, s in ipairs(system.getSensors()) do
+        if s.param == 0 then
+            parent = { id = s.id, label = s.label, children = {} }
+            sensorGroups[#sensorGroups + 1] = parent
+        elseif parent and not GPS_TYPES[s.type] then
+            parent.children[#parent.children + 1] = {
+                param    = s.param,
+                label    = s.label,
+                unit     = s.unit     or "",
+                type     = s.type     or 0,
+                decimals = s.decimals or 0,
+                value    = 0,
+                max      = 0,
+                valid    = false,
+            }
         end
     end
 
@@ -59,7 +56,7 @@ end
 local function pollValues()
     for _, g in ipairs(sensorGroups) do
         for _, c in ipairs(g.children) do
-            local live = system.getSensorByID(g.id, c.param)
+            local live = system.getSensorValueByID(g.id, c.param)
             if live then
                 c.value = live.value
                 c.max   = live.max
@@ -70,24 +67,34 @@ local function pollValues()
 end
 
 -- ---------------------------------------------------------------------------
-local function writeFile(group)
-    local path = string.format("Apps/%s.jsn", group.label)
+-- Text inside a JSON string
+local function quoted(text)
+    return (tostring(text):gsub('[\\"]', '\\%0'):gsub("%c", " "))
+end
+
+local function writeFile(group, used)
+    local name = tostring(group.label):gsub('[/\\:*?"<>|%c]', "_")
+    if used[name] then -- Two devices with the same name
+        name = string.format("%s_%s", name, group.id)
+    end
+    used[name] = true
+    local path = string.format("Apps/%s.jsn", name)
     local file = io.open(path, "w")
     if not file then
         print(string.format("[senslist] ERROR: cannot open: %s", path))
-        return
+        return false
     end
     local ch = group.children
     io.write(file, "{\n")
     io.write(file, string.format("    \"id\"      : %s,\n",     tostring(group.id)))
-    io.write(file, string.format("    \"label\"   : \"%s\",\n", tostring(group.label)))
+    io.write(file, string.format("    \"label\"   : \"%s\",\n", quoted(group.label)))
     io.write(file, "    \"sensors\" : {\n")
     for i, s in ipairs(ch) do
         local comma = (i == #ch) and "" or ","
         local fmt   = "%." .. tostring(s.decimals) .. "f"
-        io.write(file, string.format("        \"%s\" : {\n",           tostring(s.label)))
+        io.write(file, string.format("        \"%s\" : {\n",           quoted(s.label)))
         io.write(file, string.format("            \"param\"    : %s,\n",    tostring(s.param)))
-        io.write(file, string.format("            \"unit\"     : \"%s\",\n", tostring(s.unit)))
+        io.write(file, string.format("            \"unit\"     : \"%s\",\n", quoted(s.unit)))
         io.write(file, string.format("            \"type\"     : %s,\n",    tostring(s.type)))
         io.write(file, string.format("            \"decimals\" : %s,\n",    tostring(s.decimals)))
         io.write(file, string.format("            \"value\"    : %s,\n",    string.format(fmt, s.value or 0)))
@@ -96,16 +103,19 @@ local function writeFile(group)
         io.write(file, "        }" .. comma .. "\n")
     end
     io.write(file, "    }\n}\n")
-    pcall(function() io.close(file) end)
+    io.close(file)
     print(string.format("[senslist] Written: %s", path))
+    return true
 end
 
 -- ---------------------------------------------------------------------------
 local function writeAllFiles()
-    local count = 0
+    local count, used = 0, {}
+    pollValues()
     for _, group in ipairs(sensorGroups) do
-        writeFile(group)
-        count = count + 1
+        if writeFile(group, used) then
+            count = count + 1
+        end
     end
     statusMsg    = string.format("Saved %d file(s) - see Apps/*.jsn", count)
     statusExpiry = system.getTime() + 10
@@ -114,6 +124,9 @@ end
 
 -- ---------------------------------------------------------------------------
 local function initForm(subform)
+    form.setButton(1, "Refresh", ENABLED)
+    form.setButton(5, "Save", ENABLED)
+
     -- Clamp scroll offset
     local maxOffset = math.max(0, #rows - ROWS_PER_PAGE)
     if scrollOffset > maxOffset then scrollOffset = maxOffset end
@@ -126,7 +139,7 @@ local function initForm(subform)
         form.addLabel({ label = "No sensors found", font = FONT_MINI })
     else
         local last = math.min(scrollOffset + ROWS_PER_PAGE, #rows)
-        form.addLabel({ label = string.format("Up/Dn=Scroll  F5=Save  [%d-%d/%d]", scrollOffset + 1, last, #rows), font = FONT_MINI })
+        form.addLabel({ label = string.format("Up/Down scrolls  [%d-%d/%d]", scrollOffset + 1, last, #rows), font = FONT_MINI })
     end
 
     -- Render only the visible slice of rows
@@ -147,11 +160,17 @@ end
 -- ---------------------------------------------------------------------------
 local function keyPressed(key)
     if key == KEY_5 then
+        form.preventDefault() -- Stay in the app and show the result
         writeAllFiles()
+    elseif key == KEY_1 then
+        collectSensors()
+        pollValues()
     elseif key == KEY_UP then
         scrollOffset = math.max(0, scrollOffset - 1)
     elseif key == KEY_DOWN then
         scrollOffset = math.min(math.max(0, #rows - ROWS_PER_PAGE), scrollOffset + 1)
+    else
+        return
     end
     form.reinit(1)
 end
@@ -159,18 +178,14 @@ end
 -- ---------------------------------------------------------------------------
 local function init()
     collectSensors()
-    system.registerForm(1, MENU_APPS, "SensorList", initForm, keyPressed)
-end
-
-local function loop()
     pollValues()
+    system.registerForm(1, MENU_APPS, "SensorList", initForm, keyPressed)
 end
 
 -- ---------------------------------------------------------------------------
 return {
     init    = init,
-    loop    = loop,
     author  = "Thomas Ekdahl",
-    version = "3.0",
+    version = "3.1",
     name    = "SensorList"
 }

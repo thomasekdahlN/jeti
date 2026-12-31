@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Package the ECU app and Radial Dashboard for the Jeti App Store.
+# Package all apps for the Jeti App Store.
 #
 # The .lc files are compiled with Jeti Studio (they must match the Jeti Lua build), so this script
 # only packages them. It refuses to run when a required .lc file is missing or older than its .lua
@@ -26,6 +26,9 @@ check() {
 check ecu
 check ecu_16
 check radial
+check speedwar
+check fullstopp
+check senslist
 for lib in $LIBS; do
     check "ecu/lib/$lib"
 done
@@ -65,13 +68,11 @@ rm -f ekdahl/ecu/lib/fakesensor.lc
 cp -R radial ekdahl/radial
 cp radial.lc ekdahl/radial.lc
 
-#Make SpeedWar App for Jeti App Store
-#cp -r speedwar ekdahl/speedwar
-#cp speedwar.lc ekdahl/speedwar.lc
-
-#Make FullStop App for Jeti App Store
-#cp -r fullstopp ekdahl/fullstopp
-#cp fullstopp.lc ekdahl/fullstopp.lc
+#Make the smaller apps for Jeti App Store
+for app in speedwar fullstopp senslist; do
+    cp -R "$app" "ekdahl/$app"
+    cp "$app.lc" "ekdahl/$app.lc"
+done
 
 find ekdahl -name '.DS_Store' -type f -delete
 

@@ -25,14 +25,14 @@ flowchart LR
 ## What you need
 
 - the transmitter with the ECU/converter connected and telemetry visible in the Jeti telemetry sensor list
-- `senslist.lua` from this repository
+- **SensorList** (`senslist.lua`), installed with [Jeti Studio from this repository](../README.md#-install-with-jeti-studio) or copied by hand
 - a way to read files from the transmitter afterwards (SD card reader, USB, or the Jeti Studio file browser)
 
 ## Step by step
 
 1. **Copy `senslist.lua`** into the `Apps/` folder on the transmitter (it does not need compiling, and it is only a temporary tool).
 2. **Add the app**: Menu → Applications → User applications → add **SensorList**.
-3. **Power the ECU and converter first** and check that its sensors show up in the transmitter's telemetry sensor list. `senslist.lua` reads the sensor list **once, when the app starts**. If it later shows `No sensors found`, restart the transmitter (or remove and re-add the app) with the ECU already online.
+3. **Power the ECU and converter first** and check that its sensors show up in the transmitter's telemetry sensor list. If it shows `No sensors found`, press **F1** once the ECU is online.
 4. **Open Menu → Applications → SensorList.** Every telemetry group is shown as a `--- header ---` followed by one row per parameter:
 
    ```text
@@ -42,7 +42,7 @@ flowchart LR
 
    - `P<n>` is the sensor **param number** the developer needs
    - a trailing `?` means the sensor is not reporting valid data yet
-   - the display only refreshes when you press a key, so press **F1** to update the live values
+   - the values are read when you press **F1** (Refresh)
    - **Up/Down** scrolls when there are more rows than fit on screen
 5. **Make the values move.** Turn the turbine over, change throttle, and let the ECU step through its states while you press **F1** and watch the rows. Values that never change, or that stay `?`, tell the developer which parameters your converter does not provide.
 6. **Record the status codes by hand, or attach the manufacturer's documentation.** `senslist.lua` shows the raw numeric status value but not its meaning. If the manufacturer of your telemetry sensor or converter publishes a document listing the status codes, attach that instead (or as well) and you can skip the manual table. Otherwise, each time the turbine changes state, write down the number from the status row and the name the ECU or its manual gives that state (for example `9 = Burner on`). Also note error/failure codes if your ECU can produce them safely, for example from its manual or by triggering them on the bench.
