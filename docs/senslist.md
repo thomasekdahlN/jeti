@@ -32,7 +32,7 @@ flowchart LR
 
 ## Step by step
 
-1. **Copy `senslist.lua`** into the `Apps/` folder on the transmitter (it does not need compiling, and it is only a temporary tool).
+1. **Install SensorList** with [Jeti Studio](../README.md#-install-with-jeti-studio), or copy `senslist.lua` into the `Apps/` folder on the transmitter (it does not need compiling, and it is only a temporary tool).
 2. **Add the app**: Menu → Applications → User applications → add **SensorList**.
 3. **Power the ECU and converter first** and check that its sensors show up in the transmitter's telemetry sensor list. If it shows `No sensors found`, press **F1** once the ECU is online.
 4. **Open Menu → Applications → SensorList.** Every telemetry group is shown as a `--- header ---` followed by one row per parameter:

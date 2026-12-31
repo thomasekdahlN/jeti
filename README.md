@@ -13,7 +13,9 @@
 
 Engine monitoring apps for Jeti DC/DS transmitters. They follow the **silent cockpit** principle: no sound, vibration or message while everything is normal, so when an app speaks, it matters.
 
-**[Install with Jeti Studio ↓](#-install-with-jeti-studio)**
+**All the apps can be installed and updated directly from Jeti Studio.** Add the address of this repository once, and the apps appear in Jeti Studio's app list. You don't need to copy any files by hand.
+
+**[How to install with Jeti Studio ↓](#-install-with-jeti-studio)**
 
 ## ✈️ The apps
 
@@ -104,7 +106,7 @@ For Jeti's own app list, `pack_for_jeti_appstore.sh` builds the archive to send 
 
 ## 📥 Install with Jeti Studio
 
-Jeti Studio can install and update the apps directly from this repository:
+Jeti Studio can install and update all five apps directly from this repository. It copies everything an app needs, including the sounds and the engine, turbine and battery files:
 
 1. Open Jeti Studio and go to **File → Configuration**, to the list of app sources.
 2. Add this on a **new line** below the existing address:
@@ -116,4 +118,6 @@ Jeti Studio can install and update the apps directly from this repository:
 3. Connect the transmitter and open the list of Lua apps. The apps from this repository are at the bottom of the list.
 4. Install the app you want, then add it on the transmitter under Applications → User Applications.
 
-You can also copy the files by hand, see the page for each app.
+You only add the address once. New versions then show up in the same list.
+
+ECU Turbine Telemetry is also in Jeti's own app list, without adding any address. You can also copy the files by hand, see the page for each app.
