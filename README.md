@@ -59,6 +59,12 @@ You can also copy the files by hand, see the page for each app.
 | Full Stop | A stop signal for the engine that only works with the throttle at idle | [docs/fullstop.md](docs/fullstop.md) |
 | SensorList | Shows and saves all telemetry sensors, to get a new turbine supported | [docs/senslist.md](docs/senslist.md) |
 
+<p align="center">
+  <a href="docs/speedwar.md"><img src="speedwar/docs/setup.jpg" alt="Speed warning setup" width="260"></a>
+  <a href="docs/fullstop.md"><img src="fullstopp/docs/setup.jpg" alt="Full Stop setup" width="260"></a>
+  <a href="docs/senslist.md"><img src="senslist/docs/setup.jpg" alt="SensorList" width="260"></a>
+</p>
+
 ## 🔧 For developers
 
 This repository holds several apps, laid out like the `Apps/` folder on the transmitter:

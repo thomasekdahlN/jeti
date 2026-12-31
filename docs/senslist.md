@@ -28,6 +28,8 @@ flowchart LR
 - **SensorList** (`senslist.lua`), installed with [Jeti Studio from this repository](../README.md#-install-with-jeti-studio) or copied by hand
 - a way to read files from the transmitter afterwards (SD card reader, USB, or the Jeti Studio file browser)
 
+<p align="center"><img src="../senslist/docs/setup.jpg" alt="SensorList showing sensors and values" width="400"></p>
+
 ## Step by step
 
 1. **Copy `senslist.lua`** into the `Apps/` folder on the transmitter (it does not need compiling, and it is only a temporary tool).

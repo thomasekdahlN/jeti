@@ -6,6 +6,8 @@ Makes a "full stop" signal, for example to stop an engine, that you can only tri
 
 The app is in the file `fullstopp.lua`.
 
+<p align="center"><img src="../fullstopp/docs/setup.jpg" alt="The setup menu of Full Stop" width="400"></p>
+
 ## How it works
 
 ```mermaid

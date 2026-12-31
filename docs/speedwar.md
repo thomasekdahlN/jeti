@@ -4,6 +4,8 @@
 
 Helps you fly at a safe speed. It tells you by voice, message and vibration when you are flying too fast or too slow, and when you have take-off speed. It needs a speed sensor.
 
+<p align="center"><img src="../speedwar/docs/setup.jpg" alt="The setup menu of Speed warning" width="400"></p>
+
 ## What it warns about
 
 | Warning | When | Repeats |
