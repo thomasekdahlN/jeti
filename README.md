@@ -35,21 +35,33 @@ Temperature of every cylinder, RPM and ignition battery for radial engines with 
 
 ## 🔊 Only the sounds?
 
-All 208 voice files are in the [`sound/`](sound) folder. Download them as [jeti-sounds.zip](jeti-sounds.zip) to use them in your own alarms, without installing any app.
+All 211 voice files are in the [`sound/`](sound) folder. Download them as [jeti-sounds.zip](jeti-sounds.zip) to use them in your own alarms, without installing any app.
 
 ## 🧰 Smaller helpers
 
-| App | What it does | Read more |
-| :--- | :--- | :--- |
-| Speed warning | Voice and vibration for over speed, minimum safe speed, stall speed and take-off speed | [docs/speedwar.md](docs/speedwar.md) |
-| Full Stop | A stop signal for the engine that only works with the throttle at idle | [docs/fullstop.md](docs/fullstop.md) |
-| SensorList | Shows and saves all telemetry sensors, to get a new turbine supported | [docs/senslist.md](docs/senslist.md) |
+### [Speed warning](docs/speedwar.md)
 
-<p align="center">
-  <a href="docs/speedwar.md"><img src="speedwar/docs/setup.jpg" alt="Speed warning setup" width="260"></a>
-  <a href="docs/fullstop.md"><img src="fullstopp/docs/setup.jpg" alt="Full Stop setup" width="260"></a>
-  <a href="docs/senslist.md"><img src="senslist/docs/setup.jpg" alt="SensorList" width="260"></a>
-</p>
+Tells you by voice, message and vibration when you fly too fast or too slow, so you can keep your eyes on the model. You set four speeds: over speed, minimum safe speed, stall speed and take-off speed. The low-speed warnings stay quiet on the ground before take-off, and every warning can be turned off. It needs a speed sensor, and you choose the sounds yourself.
+
+<a href="docs/speedwar.md"><img src="speedwar/docs/setup.jpg" alt="Speed warning setup" width="320"></a>
+
+**[Read more: warnings and setup →](docs/speedwar.md)**
+
+### [Full Stop](docs/fullstop.md)
+
+Protects against stopping the engine by touching a switch in flight. It makes a stop signal that you can only trigger when the throttle is at idle, and raising the throttle cancels it. It works with both normal and momentary switches. Test it on the ground with the engine off before you use it.
+
+<a href="docs/fullstop.md"><img src="fullstopp/docs/setup.jpg" alt="Full Stop setup" width="320"></a>
+
+**[Read more: how it works and setup →](docs/fullstop.md)**
+
+### [SensorList](docs/senslist.md)
+
+Shows all telemetry sensors on the transmitter with their values, and saves them to files. Use it when your turbine or ECU converter is missing in the turbine app: send us the files, and we can add support without you writing any code. It only reads telemetry, and you can remove it afterwards.
+
+<a href="docs/senslist.md"><img src="senslist/docs/setup.jpg" alt="SensorList showing sensors and values" width="320"></a>
+
+**[Read more: how to send us your turbine data →](docs/senslist.md)**
 
 ## 🔧 For developers
 

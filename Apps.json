@@ -1,0 +1,4362 @@
+{
+ "applications": [
+  {
+   "id": 0,
+   "name": {
+    "en": "ECU Turbine Telemetry",
+    "cz": "ECU Turbine Telemetry",
+    "de": "ECU Turbine Telemetry",
+    "fr": "ECU Turbine Telemetry"
+   },
+   "author": "Thomas Ekdahl",
+   "version": "4.2",
+   "hw": [
+    678,
+    679,
+    652,
+    653,
+    3857,
+    3858,
+    3859,
+    3860,
+    3861,
+    3862,
+    3863,
+    3864,
+    3865,
+    3866
+   ],
+   "releaseDate": "Thu, 31 Dec 2026 00:00:00 +0000",
+   "description": {
+    "en": "https://thomasekdahln.github.io/jeti/ecu/docs/en.html",
+    "cz": "https://thomasekdahln.github.io/jeti/ecu/docs/en.html",
+    "de": "https://thomasekdahln.github.io/jeti/ecu/docs/de.html",
+    "fr": "https://thomasekdahln.github.io/jeti/ecu/docs/fr.html"
+   },
+   "previewIcon": "https://thomasekdahln.github.io/jeti/logo.png",
+   "files": [
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu.lc",
+     "destination": "Apps/ecu.lc",
+     "size": 20779,
+     "hash": "b98882407a60783b15676085f8f827a1b68e0ed2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/cbelectroniks/jetcat/config.jsn",
+     "destination": "Apps/ecu/converter/cbelectroniks/jetcat/config.jsn",
+     "size": 893,
+     "hash": "144b2460e54d430de78598804ab0eb1085b1c054"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/cbelectroniks/xicoyv10/config.jsn",
+     "destination": "Apps/ecu/converter/cbelectroniks/xicoyv10/config.jsn",
+     "size": 1030,
+     "hash": "b8a8ed3ae3082e336b63bcd597ae094f9665e21c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/cbelectroniks/xicoyv6/config.jsn",
+     "destination": "Apps/ecu/converter/cbelectroniks/xicoyv6/config.jsn",
+     "size": 1043,
+     "hash": "aed9b98f51eab53da451d561d14848955063ae5e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/evojet/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/evojet/config.jsn",
+     "size": 616,
+     "hash": "f241f0bfb198beb375669a587dcfd3555209ae8a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/graupner/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/graupner/config.jsn",
+     "size": 680,
+     "hash": "f2bfa9627e2e7d5377f6fc0224e1d332e5253fdf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/hammer/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/hammer/config.jsn",
+     "size": 679,
+     "hash": "a5c04976203432cddaf87ad0b83e730661f5dd76"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/hornet/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/hornet/config.jsn",
+     "size": 1100,
+     "hash": "fdea9e787667c99359ebc3aae4673dcab930867f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/jetcat/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/jetcat/config.jsn",
+     "size": 953,
+     "hash": "33f51f52cbc63a7686f5d01d9eccef134e0e7921"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/kingtechg1/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/kingtechg1/config.jsn",
+     "size": 1034,
+     "hash": "a82afaf659b58bfd683ee0c710f442f78e414153"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/kingtechg2/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/kingtechg2/config.jsn",
+     "size": 992,
+     "hash": "2bf03710f6412c92e319ace47fb524d26c36994e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/lambert/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/lambert/config.jsn",
+     "size": 1097,
+     "hash": "567012835bd55e7e1f33394749b9db8afd29c652"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/xicoyv10/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/xicoyv10/config.jsn",
+     "size": 1097,
+     "hash": "567012835bd55e7e1f33394749b9db8afd29c652"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/digitech/xicoyv6/config.jsn",
+     "destination": "Apps/ecu/converter/digitech/xicoyv6/config.jsn",
+     "size": 1097,
+     "hash": "567012835bd55e7e1f33394749b9db8afd29c652"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/ecusimulator/amt/config.jsn",
+     "destination": "Apps/ecu/converter/ecusimulator/amt/config.jsn",
+     "size": 872,
+     "hash": "c665d28f9b68fca2f4d0c91a9db679e81ebe9ae1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/ecusimulator/evojet/config.jsn",
+     "destination": "Apps/ecu/converter/ecusimulator/evojet/config.jsn",
+     "size": 713,
+     "hash": "40a621e7d5b51b9db1b06e611c28c68fa112eff2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/ecusimulator/hornet/config.jsn",
+     "destination": "Apps/ecu/converter/ecusimulator/hornet/config.jsn",
+     "size": 1035,
+     "hash": "b301761e353a3f4788fa694e06ab8bf0456c7b37"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/ecusimulator/jakadofsky/config.jsn",
+     "destination": "Apps/ecu/converter/ecusimulator/jakadofsky/config.jsn",
+     "size": 713,
+     "hash": "40a621e7d5b51b9db1b06e611c28c68fa112eff2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/ecusimulator/jetcat/config.jsn",
+     "destination": "Apps/ecu/converter/ecusimulator/jetcat/config.jsn",
+     "size": 1924,
+     "hash": "7042529c0efbb86bdfcbb6b7648ecf2cd86d3eac"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/ecusimulator/pbs/config.jsn",
+     "destination": "Apps/ecu/converter/ecusimulator/pbs/config.jsn",
+     "size": 566,
+     "hash": "26bd12fb46de744655ba24a92b6027437ca98374"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/jetcat/jetcat/config.jsn",
+     "destination": "Apps/ecu/converter/jetcat/jetcat/config.jsn",
+     "size": 1945,
+     "hash": "18f53ecaae97ee7ec0fc7ab128cee16e0185345a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/kingtech/kingtechg1/config.jsn",
+     "destination": "Apps/ecu/converter/kingtech/kingtechg1/config.jsn",
+     "size": 157,
+     "hash": "56e18ba3f06fca509351567c41451bccb951cd1d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/kingtech/kingtechg2/config.jsn",
+     "destination": "Apps/ecu/converter/kingtech/kingtechg2/config.jsn",
+     "size": 283,
+     "hash": "2c973904b344fee6c5b4ae75359c1e51b63db529"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/kingtech/kingtechg3/config.jsn",
+     "destination": "Apps/ecu/converter/kingtech/kingtechg3/config.jsn",
+     "size": 283,
+     "hash": "2c973904b344fee6c5b4ae75359c1e51b63db529"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/kingtech/kingtechg4/config.jsn",
+     "destination": "Apps/ecu/converter/kingtech/kingtechg4/config.jsn",
+     "size": 283,
+     "hash": "2c973904b344fee6c5b4ae75359c1e51b63db529"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/kingtech/kingtechg5/config.jsn",
+     "destination": "Apps/ecu/converter/kingtech/kingtechg5/config.jsn",
+     "size": 283,
+     "hash": "2c973904b344fee6c5b4ae75359c1e51b63db529"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/vspeak/amt/config.jsn",
+     "destination": "Apps/ecu/converter/vspeak/amt/config.jsn",
+     "size": 847,
+     "hash": "12c222b983cce2ae56c393953d5e3aa81c559fc5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/vspeak/evojet/config.jsn",
+     "destination": "Apps/ecu/converter/vspeak/evojet/config.jsn",
+     "size": 819,
+     "hash": "bc13b92bcd51999acc83a13e67e88022f2faa63f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/vspeak/hornet/config.jsn",
+     "destination": "Apps/ecu/converter/vspeak/hornet/config.jsn",
+     "size": 1010,
+     "hash": "af43682fcc105b5c149005a944b76cc9c7071d36"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/vspeak/jakadofsky/config.jsn",
+     "destination": "Apps/ecu/converter/vspeak/jakadofsky/config.jsn",
+     "size": 762,
+     "hash": "e6ed757e2743e46212d58043b95e01557a2abe7a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/vspeak/jetcat/config.jsn",
+     "destination": "Apps/ecu/converter/vspeak/jetcat/config.jsn",
+     "size": 1924,
+     "hash": "dad42c39103f60731936d47a8a53faf18597c9c6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/vspeak/kingtech/config.jsn",
+     "destination": "Apps/ecu/converter/vspeak/kingtech/config.jsn",
+     "size": 1351,
+     "hash": "ce5ca16b89ae89e51be1e79e4987f07d03b0ad3d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/vspeak/pbs/config.jsn",
+     "destination": "Apps/ecu/converter/vspeak/pbs/config.jsn",
+     "size": 607,
+     "hash": "7f2828819b60a3f8dc19076b4035a9d859a99a40"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/xicoy/xicoyv10/config.jsn",
+     "destination": "Apps/ecu/converter/xicoy/xicoyv10/config.jsn",
+     "size": 1031,
+     "hash": "62a52c656554d945421e11a40d3856b8a3ec5da7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/xicoy/xicoyv6/config.jsn",
+     "destination": "Apps/ecu/converter/xicoy/xicoyv6/config.jsn",
+     "size": 1031,
+     "hash": "62a52c656554d945421e11a40d3856b8a3ec5da7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/converter/xicoy/xicoyvx/config.jsn",
+     "destination": "Apps/ecu/converter/xicoy/xicoyvx/config.jsn",
+     "size": 1061,
+     "hash": "c40dff7d8584f54accf692721fece0c5abdef7f0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/alarm%20-%20egt%20high.jpg",
+     "destination": "Apps/ecu/docs/alarm - egt high.jpg",
+     "size": 49191,
+     "hash": "18bfca1325d77c4efa75b8bb2c37a99800d82fea"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/alarm%20-%20fuel%20critical.jpg",
+     "destination": "Apps/ecu/docs/alarm - fuel critical.jpg",
+     "size": 46851,
+     "hash": "8a2afe2ac56d1e0d485e4545173a35a4bc55c1a0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/configuration.jpg",
+     "destination": "Apps/ecu/docs/configuration.jpg",
+     "size": 47630,
+     "hash": "fb69b287fae150a55a0364b88bab0fe027be633a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/de.html",
+     "destination": "Apps/ecu/docs/de.html",
+     "size": 9736,
+     "hash": "022307a2687c65c09004a017a72fce555fbd7c08"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/en.html",
+     "destination": "Apps/ecu/docs/en.html",
+     "size": 8739,
+     "hash": "31036eed940e7a63f7228fd9c579ed31dfd2d4bb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/es.html",
+     "destination": "Apps/ecu/docs/es.html",
+     "size": 10088,
+     "hash": "16adffe2f3e9ea566c60ea0c40c69a1b5611fba5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/fr.html",
+     "destination": "Apps/ecu/docs/fr.html",
+     "size": 10593,
+     "hash": "881e19e14f61daa9d5e14e93d98e08adc7caaa94"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/it.html",
+     "destination": "Apps/ecu/docs/it.html",
+     "size": 9897,
+     "hash": "4ee719ba71d060ff3ac17ea358e71aa5a2cd744a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/no.html",
+     "destination": "Apps/ecu/docs/no.html",
+     "size": 8977,
+     "hash": "603411c4e99e7d58355201bf89283750f11d3244"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/normal.jpg",
+     "destination": "Apps/ecu/docs/normal.jpg",
+     "size": 47562,
+     "hash": "56b0076c489fd153ccb74f4447520b1f01fe7478"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/small.jpg",
+     "destination": "Apps/ecu/docs/small.jpg",
+     "size": 39551,
+     "hash": "c80389f51a7609a3427fc1b8626d54da4476de6e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/docs/summary.jpg",
+     "destination": "Apps/ecu/docs/summary.jpg",
+     "size": 46053,
+     "hash": "ae5fe65e0f0a511be5201fe2f61ab34a5ebe8ca9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/ecuv/config.jsn",
+     "destination": "Apps/ecu/ecuv/config.jsn",
+     "size": 766,
+     "hash": "03ddf28d866bd7fa461532eee0f7ea2ea3b35eb8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/fuel/config.jsn",
+     "destination": "Apps/ecu/fuel/config.jsn",
+     "size": 4006,
+     "hash": "72b78585f9b969b31604ed29f76e4bcbe359291e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/fuel_16/config.jsn",
+     "destination": "Apps/ecu/fuel_16/config.jsn",
+     "size": 177,
+     "hash": "778f8370698f2426fec19d58367813fa5be63e79"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/img/egtgauge.png",
+     "destination": "Apps/ecu/img/egtgauge.png",
+     "size": 10199,
+     "hash": "ae8ffbcdb098e075bdb1ed093a89d5c79752e954"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/img/fuelgauge.png",
+     "destination": "Apps/ecu/img/fuelgauge.png",
+     "size": 10199,
+     "hash": "ae8ffbcdb098e075bdb1ed093a89d5c79752e954"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/img/rpmgauge.png",
+     "destination": "Apps/ecu/img/rpmgauge.png",
+     "size": 10199,
+     "hash": "ae8ffbcdb098e075bdb1ed093a89d5c79752e954"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/lib/alarmhelper.lc",
+     "destination": "Apps/ecu/lib/alarmhelper.lc",
+     "size": 1512,
+     "hash": "564cfa7ca9600685855e67f8b6427058fab6a9e7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/lib/drawhelper.lc",
+     "destination": "Apps/ecu/lib/drawhelper.lc",
+     "size": 3588,
+     "hash": "7884aecd190a5d86de718e1f4cad2ceb3c524625"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/lib/flighthelper.lc",
+     "destination": "Apps/ecu/lib/flighthelper.lc",
+     "size": 4225,
+     "hash": "ad5326aae2059e080c06156bca60ba4cdcc84d2c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/lib/fuelhelper.lc",
+     "destination": "Apps/ecu/lib/fuelhelper.lc",
+     "size": 1827,
+     "hash": "553fbcdfa2eeef424844111d6a7bbe72dadfb451"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/lib/loadhelper.lc",
+     "destination": "Apps/ecu/lib/loadhelper.lc",
+     "size": 561,
+     "hash": "5a3486648c2de6ce10ddd0ad4e23017c79dfeee3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/lib/loghelper.lc",
+     "destination": "Apps/ecu/lib/loghelper.lc",
+     "size": 761,
+     "hash": "373e6c0abbc5b96b51093560ea08115e9808fccc"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/lib/sensorhelper.lc",
+     "destination": "Apps/ecu/lib/sensorhelper.lc",
+     "size": 343,
+     "hash": "609090d66e745758796b034c6c3ad15dfb003579"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/lib/tablehelper.lc",
+     "destination": "Apps/ecu/lib/tablehelper.lc",
+     "size": 1423,
+     "hash": "f7435e51f9cb15042c13bbc422680d8944380fdc"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/lib/window1.lc",
+     "destination": "Apps/ecu/lib/window1.lc",
+     "size": 6343,
+     "hash": "d91db7d739e162aad4a16c33e544800e6a692a82"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/locale/de.jsn",
+     "destination": "Apps/ecu/locale/de.jsn",
+     "size": 808,
+     "hash": "8931906411af29c35e34f61a973987815540dde4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/locale/en.jsn",
+     "destination": "Apps/ecu/locale/en.jsn",
+     "size": 802,
+     "hash": "7addb4064aa5496064866607f5783429b7816712"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/locale/es.jsn",
+     "destination": "Apps/ecu/locale/es.jsn",
+     "size": 846,
+     "hash": "3b0688ba01e91a21dfd48fa5c82e49c0a03c041f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/locale/fr.jsn",
+     "destination": "Apps/ecu/locale/fr.jsn",
+     "size": 815,
+     "hash": "75628f133c383a95a27b6a650b111637d2f3bbc8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/locale/it.jsn",
+     "destination": "Apps/ecu/locale/it.jsn",
+     "size": 834,
+     "hash": "6488c6c325dd071b614b11524c2ae908d193cd7e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/locale/no.jsn",
+     "destination": "Apps/ecu/locale/no.jsn",
+     "size": 774,
+     "hash": "3a0ebf92834257cb549e3e4cee50ac7cfcd5a1f4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/amt.jsn",
+     "destination": "Apps/ecu/status/amt.jsn",
+     "size": 8384,
+     "hash": "a6933aef782e065d99be41c98dbf95d4ac35a808"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/behotec.jsn",
+     "destination": "Apps/ecu/status/behotec.jsn",
+     "size": 11211,
+     "hash": "16da58ae14470bde72bdc514853ed6ada383526d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/colibri.jsn",
+     "destination": "Apps/ecu/status/colibri.jsn",
+     "size": 11211,
+     "hash": "16da58ae14470bde72bdc514853ed6ada383526d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/evojet.jsn",
+     "destination": "Apps/ecu/status/evojet.jsn",
+     "size": 9049,
+     "hash": "48a473984780bcb290f14b29b18c0058f9772a0b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/graupner.jsn",
+     "destination": "Apps/ecu/status/graupner.jsn",
+     "size": 16886,
+     "hash": "cc1e08f4f7446aa61b77ae60c0cf5710539e0c75"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/hammer.jsn",
+     "destination": "Apps/ecu/status/hammer.jsn",
+     "size": 6174,
+     "hash": "0bcfeec3729daa68fc8bdfff2f9023fd4a771815"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/hornet.jsn",
+     "destination": "Apps/ecu/status/hornet.jsn",
+     "size": 11219,
+     "hash": "3d2028bbe07562f7ed49f5344686d5858ff1ec85"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/jakadofsky.jsn",
+     "destination": "Apps/ecu/status/jakadofsky.jsn",
+     "size": 7601,
+     "hash": "f2209de10483e84340a52e7e599d588403199175"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/jetcat.jsn",
+     "destination": "Apps/ecu/status/jetcat.jsn",
+     "size": 24936,
+     "hash": "73608e260804ba6e8d5eca8b9eb583c64648e648"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/kingtech.jsn",
+     "destination": "Apps/ecu/status/kingtech.jsn",
+     "size": 15409,
+     "hash": "b450145238b16e35b91a455dda2e68659cc6188f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/kingtechg1.jsn",
+     "destination": "Apps/ecu/status/kingtechg1.jsn",
+     "size": 20860,
+     "hash": "233d98c17a7cfe63da8e5a2bc73cfa40ca810fc6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/kingtechg2.jsn",
+     "destination": "Apps/ecu/status/kingtechg2.jsn",
+     "size": 19853,
+     "hash": "9e64b8a31a2a4da3926df3e0e7db2f93a6f76731"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/kingtechg3.jsn",
+     "destination": "Apps/ecu/status/kingtechg3.jsn",
+     "size": 11211,
+     "hash": "16da58ae14470bde72bdc514853ed6ada383526d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/kingtechg4.jsn",
+     "destination": "Apps/ecu/status/kingtechg4.jsn",
+     "size": 11211,
+     "hash": "16da58ae14470bde72bdc514853ed6ada383526d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/kingtechg5.jsn",
+     "destination": "Apps/ecu/status/kingtechg5.jsn",
+     "size": 11211,
+     "hash": "16da58ae14470bde72bdc514853ed6ada383526d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/lambert.jsn",
+     "destination": "Apps/ecu/status/lambert.jsn",
+     "size": 10646,
+     "hash": "ed4432c3afb269c04987874f306579eba72aaabf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/orbit.jsn",
+     "destination": "Apps/ecu/status/orbit.jsn",
+     "size": 12091,
+     "hash": "c692266844e167d95623f1120cb941245687c676"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/pbs.jsn",
+     "destination": "Apps/ecu/status/pbs.jsn",
+     "size": 4725,
+     "hash": "72b572543aa57eb1afac7e135c47b4cd57a4c6e8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/xicoyv10.jsn",
+     "destination": "Apps/ecu/status/xicoyv10.jsn",
+     "size": 20860,
+     "hash": "233d98c17a7cfe63da8e5a2bc73cfa40ca810fc6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/xicoyv6.jsn",
+     "destination": "Apps/ecu/status/xicoyv6.jsn",
+     "size": 20860,
+     "hash": "233d98c17a7cfe63da8e5a2bc73cfa40ca810fc6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/status/xicoyvx.jsn",
+     "destination": "Apps/ecu/status/xicoyvx.jsn",
+     "size": 20860,
+     "hash": "233d98c17a7cfe63da8e5a2bc73cfa40ca810fc6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/amt/generic.jsn",
+     "destination": "Apps/ecu/turbine/amt/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/behotec/generic.jsn",
+     "destination": "Apps/ecu/turbine/behotec/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/colibri/generic.jsn",
+     "destination": "Apps/ecu/turbine/colibri/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/evojet/generic.jsn",
+     "destination": "Apps/ecu/turbine/evojet/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/graupner/generic.jsn",
+     "destination": "Apps/ecu/turbine/graupner/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/hammer/generic.jsn",
+     "destination": "Apps/ecu/turbine/hammer/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/hornet/b100f.jsn",
+     "destination": "Apps/ecu/turbine/hornet/b100f.jsn",
+     "size": 4351,
+     "hash": "a8d3a92bacbbb1dcf8ac2bc1e84420614f7315ef"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/hornet/generic.jsn",
+     "destination": "Apps/ecu/turbine/hornet/generic.jsn",
+     "size": 4351,
+     "hash": "766eb5c748f666b4d9b052955814fbd68df7f69d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/jakadofsky/generic.jsn",
+     "destination": "Apps/ecu/turbine/jakadofsky/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/jetcat/generic.jsn",
+     "destination": "Apps/ecu/turbine/jetcat/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/jetcat/spt5.jsn",
+     "destination": "Apps/ecu/turbine/jetcat/spt5.jsn",
+     "size": 4384,
+     "hash": "b6b90abc3fe5e8a0307d9e95c5819506727fe310"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/kingtech/generic.jsn",
+     "destination": "Apps/ecu/turbine/kingtech/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/kingtechg1/generic.jsn",
+     "destination": "Apps/ecu/turbine/kingtechg1/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/kingtechg2/generic.jsn",
+     "destination": "Apps/ecu/turbine/kingtechg2/generic.jsn",
+     "size": 4352,
+     "hash": "2208bd26f0d21cc64cc3c64e4e7fcdd4f80fd442"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/kingtechg3/generic.jsn",
+     "destination": "Apps/ecu/turbine/kingtechg3/generic.jsn",
+     "size": 4352,
+     "hash": "2208bd26f0d21cc64cc3c64e4e7fcdd4f80fd442"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/kingtechg4/generic.jsn",
+     "destination": "Apps/ecu/turbine/kingtechg4/generic.jsn",
+     "size": 4352,
+     "hash": "2208bd26f0d21cc64cc3c64e4e7fcdd4f80fd442"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/kingtechg5/generic.jsn",
+     "destination": "Apps/ecu/turbine/kingtechg5/generic.jsn",
+     "size": 4352,
+     "hash": "2208bd26f0d21cc64cc3c64e4e7fcdd4f80fd442"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/lambert/generic.jsn",
+     "destination": "Apps/ecu/turbine/lambert/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/orbit/generic.jsn",
+     "destination": "Apps/ecu/turbine/orbit/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/pbs/generic.jsn",
+     "destination": "Apps/ecu/turbine/pbs/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/xicoyv10/generic.jsn",
+     "destination": "Apps/ecu/turbine/xicoyv10/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/xicoyv6/generic.jsn",
+     "destination": "Apps/ecu/turbine/xicoyv6/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine/xicoyvx/generic.jsn",
+     "destination": "Apps/ecu/turbine/xicoyvx/generic.jsn",
+     "size": 4351,
+     "hash": "efb6752bc116fa25d39ddf87c39ed41ee4157d5b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/amt/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/amt/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/behotec/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/behotec/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/colibri/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/colibri/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/evojet/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/evojet/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/graupner/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/graupner/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/hammer/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/hammer/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/hornet/b100f.jsn",
+     "destination": "Apps/ecu/turbine_16/hornet/b100f.jsn",
+     "size": 466,
+     "hash": "e240b333970a2008f646a294017aa1a8a3dc850d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/hornet/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/hornet/generic.jsn",
+     "size": 564,
+     "hash": "bc994978f915b0adf3750c81966d3f878ae5002e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/jakadofsky/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/jakadofsky/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/jetcat/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/jetcat/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/jetcat/spt5.jsn",
+     "destination": "Apps/ecu/turbine_16/jetcat/spt5.jsn",
+     "size": 466,
+     "hash": "25b8e41ff15e50f6a7ad7b1689565bdf20d09d6c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/kingtech/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/kingtech/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/kingtechg1/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/kingtechg1/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/kingtechg2/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/kingtechg2/generic.jsn",
+     "size": 565,
+     "hash": "4961487f88e3a967e95e0f4fbe74c7788d026734"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/kingtechg3/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/kingtechg3/generic.jsn",
+     "size": 565,
+     "hash": "4961487f88e3a967e95e0f4fbe74c7788d026734"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/kingtechg4/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/kingtechg4/generic.jsn",
+     "size": 565,
+     "hash": "4961487f88e3a967e95e0f4fbe74c7788d026734"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/kingtechg5/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/kingtechg5/generic.jsn",
+     "size": 565,
+     "hash": "4961487f88e3a967e95e0f4fbe74c7788d026734"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/lambert/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/lambert/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/orbit/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/orbit/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/pbs/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/pbs/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/xicoyv10/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/xicoyv10/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/xicoyv6/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/xicoyv6/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/ecu/turbine_16/xicoyvx/generic.jsn",
+     "destination": "Apps/ecu/turbine_16/xicoyvx/generic.jsn",
+     "size": 564,
+     "hash": "37c1407e9e460e5f727bbd16140122b7b68b8a7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-1s.jsn",
+     "destination": "Apps/batt/a123-1s.jsn",
+     "size": 109,
+     "hash": "38f9869087d6ae70b347f0bd089b55e7be2fcf09"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-2s.jsn",
+     "destination": "Apps/batt/a123-2s.jsn",
+     "size": 109,
+     "hash": "76c7fcd4e9f8f9cb902611e46da63812a5bfcec1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-3s.jsn",
+     "destination": "Apps/batt/a123-3s.jsn",
+     "size": 110,
+     "hash": "4508018a8da6bfb091dd95dfb1a07e2cea4791ff"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-4s.jsn",
+     "destination": "Apps/batt/a123-4s.jsn",
+     "size": 112,
+     "hash": "ef14d041cf7cfb5b8216b38407d846124bdd9ef4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-5s.jsn",
+     "destination": "Apps/batt/a123-5s.jsn",
+     "size": 112,
+     "hash": "bf7cdccc11bdd0e5ed15bc8d22f5b96125dd0417"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-6s.jsn",
+     "destination": "Apps/batt/a123-6s.jsn",
+     "size": 112,
+     "hash": "ca5af4f686f3fc249bb9158017915957075bd93b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-1s.jsn",
+     "destination": "Apps/batt/life-1s.jsn",
+     "size": 109,
+     "hash": "e0da1bb08cba75097f506c04e4f897a508914471"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-2s.jsn",
+     "destination": "Apps/batt/life-2s.jsn",
+     "size": 109,
+     "hash": "ac510af914ecaa2b9746726ebf25387030ad673c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-3s.jsn",
+     "destination": "Apps/batt/life-3s.jsn",
+     "size": 110,
+     "hash": "b0959776b49767f758558fafbdbbe88d19d1d36b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-4s.jsn",
+     "destination": "Apps/batt/life-4s.jsn",
+     "size": 112,
+     "hash": "44e413a7274bd13f29a76f55a4ed46f6e20439a6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-5s.jsn",
+     "destination": "Apps/batt/life-5s.jsn",
+     "size": 112,
+     "hash": "b1551947410a3e4cea465ee7e8ce2cb506320c52"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-6s.jsn",
+     "destination": "Apps/batt/life-6s.jsn",
+     "size": 112,
+     "hash": "ef8f3b03d5d856d4b767c398c6745c8f728c41dc"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/liion-2s.jsn",
+     "destination": "Apps/batt/liion-2s.jsn",
+     "size": 110,
+     "hash": "f66407978f648795c4edf2f49b3d7ff5fe61190e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/liion-3s.jsn",
+     "destination": "Apps/batt/liion-3s.jsn",
+     "size": 112,
+     "hash": "8c1dd1ea1271373470294f505f5f4ca6ba5717ea"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-1s.jsn",
+     "destination": "Apps/batt/lipo-1s.jsn",
+     "size": 109,
+     "hash": "cae4c48629bc2f7be5671c35701ce5fd6e5464d0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-2s.jsn",
+     "destination": "Apps/batt/lipo-2s.jsn",
+     "size": 109,
+     "hash": "550087518fbe78b456924f897ad47c78a19461a1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-3s.jsn",
+     "destination": "Apps/batt/lipo-3s.jsn",
+     "size": 111,
+     "hash": "ecb726f24bee0ff4775f3925b04e92e59bf8835a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-4s.jsn",
+     "destination": "Apps/batt/lipo-4s.jsn",
+     "size": 112,
+     "hash": "4de61e70c082fe9cb3891318ad994a6b39dd0ff9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-5s.jsn",
+     "destination": "Apps/batt/lipo-5s.jsn",
+     "size": 112,
+     "hash": "e5857525a2c87e8f1fded1f4117fe387019cf11b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-6s.jsn",
+     "destination": "Apps/batt/lipo-6s.jsn",
+     "size": 112,
+     "hash": "5241d635f46f224c84831b73a4f1f17061b39201"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-06s.jsn",
+     "destination": "Apps/batt/nicd-06s.jsn",
+     "size": 109,
+     "hash": "81b36fbf3f5a374bf60bd672fc9713edc9191d10"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-07s.jsn",
+     "destination": "Apps/batt/nicd-07s.jsn",
+     "size": 109,
+     "hash": "217cc79ce258653afc5e50b165a80bf3be61f691"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-08s.jsn",
+     "destination": "Apps/batt/nicd-08s.jsn",
+     "size": 109,
+     "hash": "78fed17664bfb5909eb35caf7bc2c446af7719bb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-09s.jsn",
+     "destination": "Apps/batt/nicd-09s.jsn",
+     "size": 110,
+     "hash": "5785611182e1140deb43011e7cef5c82fbe4e7fa"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-10s.jsn",
+     "destination": "Apps/batt/nicd-10s.jsn",
+     "size": 112,
+     "hash": "f7fb1dd9c034ea0dcb2005cff959f12c3c898d3e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-11s.jsn",
+     "destination": "Apps/batt/nicd-11s.jsn",
+     "size": 112,
+     "hash": "8354a3baf3e4e9b83dde747f02f93050853bd24b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-12s.jsn",
+     "destination": "Apps/batt/nicd-12s.jsn",
+     "size": 113,
+     "hash": "2737915acf449d7bac3a229028e072d65ad1b660"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nimh-04s.jsn",
+     "destination": "Apps/batt/nimh-04s.jsn",
+     "size": 109,
+     "hash": "3e44d1118a0153534dc097cc8e57679747f4a47e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nimh-05s.jsn",
+     "destination": "Apps/batt/nimh-05s.jsn",
+     "size": 109,
+     "hash": "cf2d5ed1ae5e8ec15675c9507b55dae0e3e494c1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nimh-06s.jsn",
+     "destination": "Apps/batt/nimh-06s.jsn",
+     "size": 109,
+     "hash": "ee7688dd597f41494223824a6ff0dc579baad5d1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/2nd%20comm.wav",
+     "destination": "Apps/sound/2nd comm.wav",
+     "size": 69638,
+     "hash": "9204a56eebb7ffa073ef682566097857823a4430"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/2nd%20diff.wav",
+     "destination": "Apps/sound/2nd diff.wav",
+     "size": 42374,
+     "hash": "19c26424d1179a0f82d09fa687218fc23d51b039"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/2nd%20engine%20failure.wav",
+     "destination": "Apps/sound/2nd engine failure.wav",
+     "size": 100344,
+     "hash": "ef95155b13dd9e9f5ac1b4fe4cab5e7589284c88"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Accelerate%20delay.wav",
+     "destination": "Apps/sound/Accelerate delay.wav",
+     "size": 83148,
+     "hash": "9a23b01075290bce9c00d08af02dce11fb171807"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Accelerate%20slow.wav",
+     "destination": "Apps/sound/Accelerate slow.wav",
+     "size": 52604,
+     "hash": "df87590d7a321593726803984b00aa599929a687"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Accelerate%20time%20out.wav",
+     "destination": "Apps/sound/Accelerate time out.wav",
+     "size": 64234,
+     "hash": "843f5e7cd297ad80efa32dd0e445aade71ee73ad"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Accelerate.wav",
+     "destination": "Apps/sound/Accelerate.wav",
+     "size": 41562,
+     "hash": "90a88e00ca53aafb36258f3d512264d5a44785bd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Armed.wav",
+     "destination": "Apps/sound/Armed.wav",
+     "size": 26526,
+     "hash": "1b3bd7bab63717774b2d21b6d11ae48ff1c332f6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Auto%20heat%20control.wav",
+     "destination": "Apps/sound/Auto heat control.wav",
+     "size": 56730,
+     "hash": "9f474e338af0dd7ea3d7fd9a23eec5075bb7130b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Auto%20off.wav",
+     "destination": "Apps/sound/Auto off.wav",
+     "size": 35000,
+     "hash": "937bfab8bd1e9095727b83e6bb4770b505247534"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Auto%20stop.wav",
+     "destination": "Apps/sound/Auto stop.wav",
+     "size": 71240,
+     "hash": "72930be49e0c7e3f33cfda8201faefd3d5ba1eb4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Auto.wav",
+     "destination": "Apps/sound/Auto.wav",
+     "size": 24990,
+     "hash": "d635a53850f0f8c3890890492c59fd082c6e15f7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Battery%20low.wav",
+     "destination": "Apps/sound/Battery low.wav",
+     "size": 38968,
+     "hash": "67ea50142245af45c018a25db08b3aee0cda1a97"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Burner%20on.wav",
+     "destination": "Apps/sound/Burner on.wav",
+     "size": 36760,
+     "hash": "a7cdae443a12d5e1b69522570181248ce12e33e6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Calibrate%20idle.wav",
+     "destination": "Apps/sound/Calibrate idle.wav",
+     "size": 48126,
+     "hash": "5570afb4fd7dfb14cc47cbc47d746648360074dd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Calibrate.wav",
+     "destination": "Apps/sound/Calibrate.wav",
+     "size": 36798,
+     "hash": "277e6a410e896261487d56585655d24130ce9f0d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Calibrated.wav",
+     "destination": "Apps/sound/Calibrated.wav",
+     "size": 73668,
+     "hash": "6f5997ccf24ce4f856197bdf5201deab077c9bb8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Calibration.wav",
+     "destination": "Apps/sound/Calibration.wav",
+     "size": 43518,
+     "hash": "d708a002a8f709c8532be0d454e3d4e8d61d6a1a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Clutch%20failure.wav",
+     "destination": "Apps/sound/Clutch failure.wav",
+     "size": 43802,
+     "hash": "b9be3fcba749f390fd26e4d08e8dafc1fdfc6837"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Cool%20down.wav",
+     "destination": "Apps/sound/Cool down.wav",
+     "size": 36872,
+     "hash": "b19b657d6ae8a2e42166da0f5530d09ffa4a31a8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Cool.wav",
+     "destination": "Apps/sound/Cool.wav",
+     "size": 21754,
+     "hash": "b59e5a5ce1ff6a8862aaad6fe1abf5158825a2d6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Cooling.wav",
+     "destination": "Apps/sound/Cooling.wav",
+     "size": 62422,
+     "hash": "5f8a1eb3fcb8ee82131493718b0f0d8beef1b11b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Device%20delay.wav",
+     "destination": "Apps/sound/Device delay.wav",
+     "size": 41954,
+     "hash": "b3bc3b3c1df0fd49010b6c5436381f7245491bab"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Disarmed.wav",
+     "destination": "Apps/sound/Disarmed.wav",
+     "size": 35046,
+     "hash": "2d1cf4485c1b0985efaa5e85bdab94baf4687abb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ecu%20converter%20offline.wav",
+     "destination": "Apps/sound/Ecu converter offline.wav",
+     "size": 117102,
+     "hash": "44f3e5d0ddd31be8e961d33ba52ad6c707573a3e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ecu%20offline.wav",
+     "destination": "Apps/sound/Ecu offline.wav",
+     "size": 61296,
+     "hash": "e0e4c2d8b694346869daca6b4c08d4cc54b33a55"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ecu%20online.wav",
+     "destination": "Apps/sound/Ecu online.wav",
+     "size": 61854,
+     "hash": "23a83235046bf23e3d5829b59cc38c072f7c2de9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ecu%20reboot.wav",
+     "destination": "Apps/sound/Ecu reboot.wav",
+     "size": 54024,
+     "hash": "4c1852357657a58912f47a9cd975ec872be216dd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Egt%20error.wav",
+     "destination": "Apps/sound/Egt error.wav",
+     "size": 86676,
+     "hash": "2516611e00429a977c80bc0e3f813423d5deae40"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Egt%20sensor%20problem.wav",
+     "destination": "Apps/sound/Egt sensor problem.wav",
+     "size": 111810,
+     "hash": "88f871ef81b717b93d333a440535cfaabec93ad3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Emergency.wav",
+     "destination": "Apps/sound/Emergency.wav",
+     "size": 38596,
+     "hash": "20b45735bad254a344f4357c9ec4335839931afd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Error.wav",
+     "destination": "Apps/sound/Error.wav",
+     "size": 56910,
+     "hash": "f69f8531191f02b5d30859f934ea9159ff377533"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Failsafe.wav",
+     "destination": "Apps/sound/Failsafe.wav",
+     "size": 36766,
+     "hash": "cd4ff9c2164acc8668c37ac6c70864ee27fd5c15"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Failure.wav",
+     "destination": "Apps/sound/Failure.wav",
+     "size": 27586,
+     "hash": "7a3171ca198e2aafbcf9fc4e28f8f1d5c73c0d10"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fire.wav",
+     "destination": "Apps/sound/Fire.wav",
+     "size": 60216,
+     "hash": "01b332413c2c9cf7ee360f9b3bc8826ac0506c94"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Flameout.wav",
+     "destination": "Apps/sound/Flameout.wav",
+     "size": 33626,
+     "hash": "b324f4fc39f1df73e50cae143daa4acdabbbbf79"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20failure.wav",
+     "destination": "Apps/sound/Fuel failure.wav",
+     "size": 43604,
+     "hash": "dad84f80d00d98464fbfcfa408ab10750f2aa653"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20heat.wav",
+     "destination": "Apps/sound/Fuel heat.wav",
+     "size": 37016,
+     "hash": "0f743fd2297c00ccf0a0e2d18afde448cb1f6edc"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20ignition.wav",
+     "destination": "Apps/sound/Fuel ignition.wav",
+     "size": 47852,
+     "hash": "b76c32632ee96974b4bf906ca08320c4bf9855cf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20ramp.wav",
+     "destination": "Apps/sound/Fuel ramp.wav",
+     "size": 75430,
+     "hash": "c923c93ed43b0cc76a43852e36a2cbd6b677e8f4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20sensor%20problem.wav",
+     "destination": "Apps/sound/Fuel sensor problem.wav",
+     "size": 101446,
+     "hash": "d2376e4f075e9c58bc03fbc961393190817b7f28"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/GdReady.wav",
+     "destination": "Apps/sound/GdReady.wav",
+     "size": 44622,
+     "hash": "721e50a911c6a7faad7cea5592f0a04ab9a46480"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glow%20bad.wav",
+     "destination": "Apps/sound/Glow bad.wav",
+     "size": 66172,
+     "hash": "731d992875c2932eab11b6b32addd023b47a20a4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glow%20plug.wav",
+     "destination": "Apps/sound/Glow plug.wav",
+     "size": 70800,
+     "hash": "037ca43f3a7fbb26ef550d8915e59a667a870946"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glow%20test.wav",
+     "destination": "Apps/sound/Glow test.wav",
+     "size": 38314,
+     "hash": "04368a28726b74241276411009216bec5a580310"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glow.wav",
+     "destination": "Apps/sound/Glow.wav",
+     "size": 22266,
+     "hash": "72d2209f5a6728a7302e9aacaf8b3a0bde7d3d86"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glowplug.wav",
+     "destination": "Apps/sound/Glowplug.wav",
+     "size": 38968,
+     "hash": "fb3bb2c1e0ebeb6d27fc260e0274cdb173026b86"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Go%20idle.wav",
+     "destination": "Apps/sound/Go idle.wav",
+     "size": 34348,
+     "hash": "ccc83a223efd87316a579ef829e54c18605a2bd0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Heat.wav",
+     "destination": "Apps/sound/Heat.wav",
+     "size": 21408,
+     "hash": "b14187571b532a457166b35874c971f7d5a6b5e7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/High%20temp%20off.wav",
+     "destination": "Apps/sound/High temp off.wav",
+     "size": 46922,
+     "hash": "b1b4ce43b4cd30bd558eae731bac730c7117c401"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/High%20temp.wav",
+     "destination": "Apps/sound/High temp.wav",
+     "size": 36368,
+     "hash": "a657fb97bd03a5cfa950bc97b0d7ec9c83ce0e52"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Idle.wav",
+     "destination": "Apps/sound/Idle.wav",
+     "size": 25500,
+     "hash": "29a585dbe5cb9b5dfd74466e8c05aed08f5e12b6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignite.wav",
+     "destination": "Apps/sound/Ignite.wav",
+     "size": 30144,
+     "hash": "ebaae95524551668d356b67daaf92b1940c72c17"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignition%20failure.wav",
+     "destination": "Apps/sound/Ignition failure.wav",
+     "size": 52412,
+     "hash": "c67b161577ace6be055b532557d5dadb6b8b0509"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignition%20time%20out.wav",
+     "destination": "Apps/sound/Ignition time out.wav",
+     "size": 57022,
+     "hash": "f73e2679eb8ab12458f7d41435840c9648526d4d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignition.wav",
+     "destination": "Apps/sound/Ignition.wav",
+     "size": 33786,
+     "hash": "d8f06b44dfc581a737223bbde82da163c8e58df3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignitor%20bad.wav",
+     "destination": "Apps/sound/Ignitor bad.wav",
+     "size": 75650,
+     "hash": "9256f88a52adeb6370cc7de68838d051a481ed53"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Kerosin%20full.wav",
+     "destination": "Apps/sound/Kerosin full.wav",
+     "size": 50864,
+     "hash": "4af862d11303bda3c6cc6b3e3ef281d551bcea0e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Learn%20high.wav",
+     "destination": "Apps/sound/Learn high.wav",
+     "size": 31892,
+     "hash": "1d67cdcc45fb0c4501d540897a76feebf508178b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Learn%20low.wav",
+     "destination": "Apps/sound/Learn low.wav",
+     "size": 32428,
+     "hash": "dc2692bac321313937862a3915beacc08920bfd1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Lock.wav",
+     "destination": "Apps/sound/Lock.wav",
+     "size": 55588,
+     "hash": "de78f0575daf0419d16f5c708909041604974517"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Low%20rpm.wav",
+     "destination": "Apps/sound/Low rpm.wav",
+     "size": 82046,
+     "hash": "d864f68f2b8e42a647bc29ce10414a9de4953381"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Low%20temp%20off.wav",
+     "destination": "Apps/sound/Low temp off.wav",
+     "size": 46488,
+     "hash": "ca629dfb3b876a9567f70d13d6836785f032ad6d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Main%20fuel%20start.wav",
+     "destination": "Apps/sound/Main fuel start.wav",
+     "size": 54190,
+     "hash": "1f6d13c5074964ac5ce06c6a4444e376c86aa67a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Manual%20off.wav",
+     "destination": "Apps/sound/Manual off.wav",
+     "size": 41956,
+     "hash": "f289056b8612ac2a39f9464c505c39f51358cb36"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Max%20rpm.wav",
+     "destination": "Apps/sound/Max rpm.wav",
+     "size": 87338,
+     "hash": "5c8d3d4a59c2c131bfc7abe5d979cdd82f557bc8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/No%20oil.wav",
+     "destination": "Apps/sound/No oil.wav",
+     "size": 27546,
+     "hash": "064b7827cc23e37481b2d129805e4e5caf9f6721"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/No%20pump.wav",
+     "destination": "Apps/sound/No pump.wav",
+     "size": 34424,
+     "hash": "af446bcc4723af8eb1523e6e05ddde8aa3104d73"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/No%20serial%20input.wav",
+     "destination": "Apps/sound/No serial input.wav",
+     "size": 94614,
+     "hash": "1971a6f19139a1ab740e1da045ae858fcdfef2b5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/No%20start%20clear.wav",
+     "destination": "Apps/sound/No start clear.wav",
+     "size": 81604,
+     "hash": "8441272a8614c7e67dc49c8f87d61bb7251fb5c8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Off.wav",
+     "destination": "Apps/sound/Off.wav",
+     "size": 54706,
+     "hash": "cefadfcf73e5b564f2ba6619e3327c6d20292833"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Out%20of%20fuel.wav",
+     "destination": "Apps/sound/Out of fuel.wav",
+     "size": 74108,
+     "hash": "e41e0381b1c58d826f46ecbcd2e5f6eaa8c1fdc9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Over%20current.wav",
+     "destination": "Apps/sound/Over current.wav",
+     "size": 39432,
+     "hash": "1865ef152db34a92026190a5cd1d95fb8f61a031"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Over%20rpm.wav",
+     "destination": "Apps/sound/Over rpm.wav",
+     "size": 53056,
+     "hash": "6035dc103fc322cd9c57a64216f9521d9617bc6e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Over%20temperature.wav",
+     "destination": "Apps/sound/Over temperature.wav",
+     "size": 46902,
+     "hash": "4d8bddcdd8dcb95de2f79813bf9b8247ee48e36a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Overload.wav",
+     "destination": "Apps/sound/Overload.wav",
+     "size": 67714,
+     "hash": "634c9410660e3ba00591427b8a20de53c16d2ff5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Power%20failure.wav",
+     "destination": "Apps/sound/Power failure.wav",
+     "size": 45076,
+     "hash": "de00fd0c6ce79260ed0f293fadf4536d573e0c66"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pre%20heat.wav",
+     "destination": "Apps/sound/Pre heat.wav",
+     "size": 33530,
+     "hash": "3dbef1b8879f9b5b4e9f5084b6c14e8059b7d546"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pre%20heat1.wav",
+     "destination": "Apps/sound/Pre heat1.wav",
+     "size": 42530,
+     "hash": "25fc615bf3dc6671e3a578734a6a6c2b211cb0a7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pre%20heat2.wav",
+     "destination": "Apps/sound/Pre heat2.wav",
+     "size": 39624,
+     "hash": "ce9022fe01691c8ac2dcc8b2baa42c0d542052c8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/PrimeVap.wav",
+     "destination": "Apps/sound/PrimeVap.wav",
+     "size": 70138,
+     "hash": "446ffb55f56a6a188c397aaaa6f45a320218d454"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Prop%20heat.wav",
+     "destination": "Apps/sound/Prop heat.wav",
+     "size": 35790,
+     "hash": "0b2e676dcd4f500bc0a0c2a4225c2b6540a26742"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Prop%20ignition.wav",
+     "destination": "Apps/sound/Prop ignition.wav",
+     "size": 46090,
+     "hash": "1bc57660f4fb99af74253386834a2953336305a0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pump%20comm.wav",
+     "destination": "Apps/sound/Pump comm.wav",
+     "size": 61244,
+     "hash": "6181122aaa3c4ccba0be9d6f8f00156184b12f71"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pump%20start.wav",
+     "destination": "Apps/sound/Pump start.wav",
+     "size": 39318,
+     "hash": "dfdc0ec92959081b64d27a30ca53eb8457de7869"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pumpv%20sensor%20problem.wav",
+     "destination": "Apps/sound/Pumpv sensor problem.wav",
+     "size": 118202,
+     "hash": "5e6221f0d114af95f0e4f7185ab01b9eb9e915eb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ramp%20delay.wav",
+     "destination": "Apps/sound/Ramp delay.wav",
+     "size": 37804,
+     "hash": "bd50b6869cb78d19e07e464930294a0482156f98"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ramp%20up.wav",
+     "destination": "Apps/sound/Ramp up.wav",
+     "size": 34990,
+     "hash": "2f3700ed6614c16192ed5a7922280cf61768b075"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rc%20off.wav",
+     "destination": "Apps/sound/Rc off.wav",
+     "size": 44092,
+     "hash": "094d4b5927b9c8d1477aa1f079566b0d3a3c9e5d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ready.wav",
+     "destination": "Apps/sound/Ready.wav",
+     "size": 54484,
+     "hash": "66904af0e3d89b93a03135ce3a99a223f83540dd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rel.wav",
+     "destination": "Apps/sound/Rel.wav",
+     "size": 54706,
+     "hash": "c279d9ea7564a2ec84c64d84b0e1bf33acab4376"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Restart.wav",
+     "destination": "Apps/sound/Restart.wav",
+     "size": 67932,
+     "hash": "c7dec9e202041374352fbf63474aa463b32bbcdd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm%20high%20error.wav",
+     "destination": "Apps/sound/Rpm high error.wav",
+     "size": 96598,
+     "hash": "73fffc1d8b65800a8d672a93431cfd6f70843c99"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm%20low%20error.wav",
+     "destination": "Apps/sound/Rpm low error.wav",
+     "size": 94614,
+     "hash": "96a2842894b47ae801b93f885e35ad6188d3023c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm%20sensor%20problem.wav",
+     "destination": "Apps/sound/Rpm sensor problem.wav",
+     "size": 113574,
+     "hash": "453564ae2feedd7f4a0643f741ff97c8dffe026d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm2%20control.wav",
+     "destination": "Apps/sound/Rpm2 control.wav",
+     "size": 68408,
+     "hash": "fb2f2cf466c325d2175f1aa0b2eab33ffee3e8fb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm2%20failure.wav",
+     "destination": "Apps/sound/Rpm2 failure.wav",
+     "size": 65636,
+     "hash": "748a9b16cb182efe89aed66f1e7b299a82e16ae7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm2%20sensor%20problem.wav",
+     "destination": "Apps/sound/Rpm2 sensor problem.wav",
+     "size": 127688,
+     "hash": "f3857c9016cae8fefa83628decd6c25fc800f615"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Run.wav",
+     "destination": "Apps/sound/Run.wav",
+     "size": 23630,
+     "hash": "6f4b7dc5037f5c74c8a10a8812a662afa09df5b6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/RunReg.wav",
+     "destination": "Apps/sound/RunReg.wav",
+     "size": 26558,
+     "hash": "bec1fec1b9410c6b7d3d1e8deb538bc22eda58ca"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Running.wav",
+     "destination": "Apps/sound/Running.wav",
+     "size": 26558,
+     "hash": "bec1fec1b9410c6b7d3d1e8deb538bc22eda58ca"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/RxPwFail.wav",
+     "destination": "Apps/sound/RxPwFail.wav",
+     "size": 101446,
+     "hash": "04f5b21afc3a46f5053e6c952e189e4a26a99077"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Sensors%20missing.wav",
+     "destination": "Apps/sound/Sensors missing.wav",
+     "size": 86896,
+     "hash": "92c229b8b0729522d7ea465f6dd89e66929cdcfe"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Set%20idle.wav",
+     "destination": "Apps/sound/Set idle.wav",
+     "size": 33358,
+     "hash": "dac8c6b715177c6fbbf2d10589ffd73c107ce9ea"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Shut%20down.wav",
+     "destination": "Apps/sound/Shut down.wav",
+     "size": 39154,
+     "hash": "92d78e3dfe3a79522130c3fb5cbe710afa952991"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Slow%20down.wav",
+     "destination": "Apps/sound/Slow down.wav",
+     "size": 40600,
+     "hash": "a2c42172bb9de495ca6b78ded8afa83c894ec4e3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Speed%20control.wav",
+     "destination": "Apps/sound/Speed control.wav",
+     "size": 49804,
+     "hash": "0033d673d87a355b7436c01ea018f6ecdaf9478e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Speed%20low.wav",
+     "destination": "Apps/sound/Speed low.wav",
+     "size": 66832,
+     "hash": "07b44bbb1fdb20355be39c25825a661c3533e15c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Speed%20sensor%20problem.wav",
+     "destination": "Apps/sound/Speed sensor problem.wav",
+     "size": 101006,
+     "hash": "85cf97385bfebc5c2ba78cc40079a63bbad15ec8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Spin.wav",
+     "destination": "Apps/sound/Spin.wav",
+     "size": 56690,
+     "hash": "138cadbc14e262e402e54b478e1782c5644fca20"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stabilise.wav",
+     "destination": "Apps/sound/Stabilise.wav",
+     "size": 44622,
+     "hash": "014bc6f3776aa108be4b4d2c7d898b1d57d4cbdb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage%201.wav",
+     "destination": "Apps/sound/Stage 1.wav",
+     "size": 41052,
+     "hash": "29f016ad89a7c03dc494779f54f1ab89f6bcf5c4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage%202.wav",
+     "destination": "Apps/sound/Stage 2.wav",
+     "size": 38280,
+     "hash": "a5e8383a8e3363507826af1c9e9f6c9c219f8eb2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage%203.wav",
+     "destination": "Apps/sound/Stage 3.wav",
+     "size": 39738,
+     "hash": "ed02ba7a10c766dc41ed92949c86f458e26ae98c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage1.wav",
+     "destination": "Apps/sound/Stage1.wav",
+     "size": 73004,
+     "hash": "be58ffd8dd5abc271f09d9c5c28c416e382c6670"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage2.wav",
+     "destination": "Apps/sound/Stage2.wav",
+     "size": 70138,
+     "hash": "a031f663ab2dd83c2c1622e3620449867c22c4b6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage3.wav",
+     "destination": "Apps/sound/Stage3.wav",
+     "size": 71682,
+     "hash": "a2a554b67549f7b139dd9a3d5287aa33d3c64f4c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Standby%20start.wav",
+     "destination": "Apps/sound/Standby start.wav",
+     "size": 51924,
+     "hash": "2ea720888ec744e546bd09dd8b8c84e5e4c54bdb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Standby.wav",
+     "destination": "Apps/sound/Standby.wav",
+     "size": 35168,
+     "hash": "ab9a09b4613aa0e5c8055a858f6e2bf2f0a72df9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Start%20bad.wav",
+     "destination": "Apps/sound/Start bad.wav",
+     "size": 70580,
+     "hash": "55c6b9a0df0ab378fb11ffc374de31fa385b582e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Start%20clearance.wav",
+     "destination": "Apps/sound/Start clearance.wav",
+     "size": 82486,
+     "hash": "a1a78b423474997d910d1b780ed45213f39b8da0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Start%20on.wav",
+     "destination": "Apps/sound/Start on.wav",
+     "size": 70360,
+     "hash": "30c8102cfea7145201431fc84d2d772ab431abb8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Start.wav",
+     "destination": "Apps/sound/Start.wav",
+     "size": 59776,
+     "hash": "fc1daef28271864fdf671a86e81228270f90b31a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Started%20up.wav",
+     "destination": "Apps/sound/Started up.wav",
+     "size": 73004,
+     "hash": "c3aa77595a3c35799e9542bd8ccad989dcb006f5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Starting.wav",
+     "destination": "Apps/sound/Starting.wav",
+     "size": 67494,
+     "hash": "1b7c460728511792dbcc543bcc1f935defb3f49f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Startup.wav",
+     "destination": "Apps/sound/Startup.wav",
+     "size": 39086,
+     "hash": "0c2fa9550a9e44e5bfcfd31a003c27fa4262e1cc"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Steadyb.wav",
+     "destination": "Apps/sound/Steadyb.wav",
+     "size": 29272,
+     "hash": "a8ae02e3240762f8c21470c4f67c9663d2a712db"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stick%20low.wav",
+     "destination": "Apps/sound/Stick low.wav",
+     "size": 64406,
+     "hash": "ccd05444046c4de31c6eebeb3c3cccd3a3747cf6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stop.wav",
+     "destination": "Apps/sound/Stop.wav",
+     "size": 58232,
+     "hash": "b2cd720b9dd39d668f9d43df5f062db016ffccd6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Supply%20ass%20low.wav",
+     "destination": "Apps/sound/Supply ass low.wav",
+     "size": 84250,
+     "hash": "f54014eb1cbd92a8862c61c686f361aecbb0dc3e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Supply%20low%20err.wav",
+     "destination": "Apps/sound/Supply low err.wav",
+     "size": 83810,
+     "hash": "23ad4ef6bf58dcb31ba4e37232f0402dc6418177"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Switch%20failure.wav",
+     "destination": "Apps/sound/Switch failure.wav",
+     "size": 78958,
+     "hash": "26873d760d701f9a4caf2a737aad375a3e1a8cb9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Switch%20off.wav",
+     "destination": "Apps/sound/Switch off.wav",
+     "size": 40456,
+     "hash": "cb409da318afe1368e5d915477ea96f76cd29e4a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Temp%20failure.wav",
+     "destination": "Apps/sound/Temp failure.wav",
+     "size": 43600,
+     "hash": "d67b159f352f0606feb30769494a729d0dfda48d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Test.wav",
+     "destination": "Apps/sound/Test.wav",
+     "size": 59996,
+     "hash": "8afd9b184032375b1ee98e9d540fdb14d55fb1fb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Throttle%20failure.wav",
+     "destination": "Apps/sound/Throttle failure.wav",
+     "size": 80722,
+     "hash": "efd730c0b751a8262d9eacf94f579501d8ec4821"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Timeout.wav",
+     "destination": "Apps/sound/Timeout.wav",
+     "size": 66612,
+     "hash": "843bc2d56954e5731cbad6c7c92c4841bf391b4a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Trim%20low.wav",
+     "destination": "Apps/sound/Trim low.wav",
+     "size": 62864,
+     "hash": "d052cc463b1cf5c7ba6c6e20ed9b54222fb38e04"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ts%20registered.wav",
+     "destination": "Apps/sound/Ts registered.wav",
+     "size": 59142,
+     "hash": "fc8d1e157f0ccf3a2f40f61daf21d101cb673751"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Turbine%20off.wav",
+     "destination": "Apps/sound/Turbine off.wav",
+     "size": 43372,
+     "hash": "966c61ba750f0cc0618b9d6c02286b6e3e280f9c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Unknown%20status%20code.wav",
+     "destination": "Apps/sound/Unknown status code.wav",
+     "size": 97700,
+     "hash": "ba69359e9cf44b634f733922c00137c51ce092fa"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Unknown%20status%20configuration.wav",
+     "destination": "Apps/sound/Unknown status configuration.wav",
+     "size": 124818,
+     "hash": "892b9b09b2b44502a843f20f224a5641506ffe1f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Unknown.wav",
+     "destination": "Apps/sound/Unknown.wav",
+     "size": 64406,
+     "hash": "88b44b6f3dc7ef58e4e4d48534eb5c01c393b121"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/User%20off.wav",
+     "destination": "Apps/sound/User off.wav",
+     "size": 69918,
+     "hash": "23a4ea2a1aecd4a4283e6f78b9f09cab5f11f30c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Wait%20acceleration.wav",
+     "destination": "Apps/sound/Wait acceleration.wav",
+     "size": 59876,
+     "hash": "542a6cce69fa559a1b11fd3db2f9e02d5516892f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Watchdog.wav",
+     "destination": "Apps/sound/Watchdog.wav",
+     "size": 37316,
+     "hash": "cef7427b1161641b7e75710a8d68e47bf3c41484"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Weak%20gas.wav",
+     "destination": "Apps/sound/Weak gas.wav",
+     "size": 68816,
+     "hash": "dfa9fda1e2499d221869cba7d865b1fbe4085441"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Wrong%20pump.wav",
+     "destination": "Apps/sound/Wrong pump.wav",
+     "size": 72344,
+     "hash": "809411f8e2427860b776a9040b9ba95f668d3f45"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/check_switch.wav",
+     "destination": "Apps/sound/check_switch.wav",
+     "size": 91526,
+     "hash": "6e454ed5103898b61879bf2f70ea88a664e46000"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl1_critical.wav",
+     "destination": "Apps/sound/cyl1_critical.wav",
+     "size": 84984,
+     "hash": "94d5516943b47ba1bf029d7e8c60fb057c4c7f90"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl1_warning.wav",
+     "destination": "Apps/sound/cyl1_warning.wav",
+     "size": 84310,
+     "hash": "a76d1d88c4693ae29be5e25bdb44974f68226617"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl2_critical.wav",
+     "destination": "Apps/sound/cyl2_critical.wav",
+     "size": 85178,
+     "hash": "63218c83b62c3557c496d5579425e456004e1400"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl2_warning.wav",
+     "destination": "Apps/sound/cyl2_warning.wav",
+     "size": 84580,
+     "hash": "32df1ab5cad0f6799e4c119f6ffa8ec313bac791"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl3_critical.wav",
+     "destination": "Apps/sound/cyl3_critical.wav",
+     "size": 86454,
+     "hash": "97200022fb9ef99be031a10e742d583f3ea4a47c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl3_warning.wav",
+     "destination": "Apps/sound/cyl3_warning.wav",
+     "size": 86000,
+     "hash": "3f73801733e1bc8d2f9fdf9cd087be23281d10c8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl4_critical.wav",
+     "destination": "Apps/sound/cyl4_critical.wav",
+     "size": 86594,
+     "hash": "f5d52c404eec9a127fbcbcee837603fc6377875b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl4_warning.wav",
+     "destination": "Apps/sound/cyl4_warning.wav",
+     "size": 86040,
+     "hash": "9596b40fc907a97278352bfd8d5c3fbef5c76375"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl5_critical.wav",
+     "destination": "Apps/sound/cyl5_critical.wav",
+     "size": 89006,
+     "hash": "c49973cc07bc976673add2f2d60397bfdfd4b3f4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl5_warning.wav",
+     "destination": "Apps/sound/cyl5_warning.wav",
+     "size": 88464,
+     "hash": "cb7116a0e02597c5496d3c007acbf7bdf07e66c2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl6_critical.wav",
+     "destination": "Apps/sound/cyl6_critical.wav",
+     "size": 92694,
+     "hash": "6c097c2287c468cac01ebbce8c66a223183672ee"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl6_warning.wav",
+     "destination": "Apps/sound/cyl6_warning.wav",
+     "size": 91976,
+     "hash": "503df899930fc14182d88914286164836b66988c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl7_critical.wav",
+     "destination": "Apps/sound/cyl7_critical.wav",
+     "size": 93686,
+     "hash": "7c6fa357e95f8e4cf2a0b51f09cfa012be731510"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl7_warning.wav",
+     "destination": "Apps/sound/cyl7_warning.wav",
+     "size": 93150,
+     "hash": "bc17254987269546b11d5c9182ade55571849106"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl8_critical.wav",
+     "destination": "Apps/sound/cyl8_critical.wav",
+     "size": 119306,
+     "hash": "587641f34889bfc8c6d94c62240b71995728c4bf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl8_warning.wav",
+     "destination": "Apps/sound/cyl8_warning.wav",
+     "size": 118204,
+     "hash": "69380df4ee9e7b4a223f9284b8e58948856a2b6b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl9_critical.wav",
+     "destination": "Apps/sound/cyl9_critical.wav",
+     "size": 123272,
+     "hash": "200fc8e52935dba93a6e2769bebd7710731a6f0b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl9_warning.wav",
+     "destination": "Apps/sound/cyl9_warning.wav",
+     "size": 122392,
+     "hash": "b225010c9379f0c6d1435d5763a3a4bfce2076e9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ecuv_high.wav",
+     "destination": "Apps/sound/ecuv_high.wav",
+     "size": 96818,
+     "hash": "b8f6194d15634f5d4d3b1aa97b8fbfacfa302837"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ecuv_lost.wav",
+     "destination": "Apps/sound/ecuv_lost.wav",
+     "size": 123496,
+     "hash": "d47e85b793c4ab72f248c1a4ddb1d1cf4fc5f97f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ecuv_low.wav",
+     "destination": "Apps/sound/ecuv_low.wav",
+     "size": 96818,
+     "hash": "2bfefceecb50653249a7f3d85ffaa3bd1197e6b1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/egt_high.wav",
+     "destination": "Apps/sound/egt_high.wav",
+     "size": 95494,
+     "hash": "3b4351b7af5d18df90362eb1907bb62c06deb60b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/egt_low.wav",
+     "destination": "Apps/sound/egt_low.wav",
+     "size": 95052,
+     "hash": "e554de54ddd561fe24ee37c8da88d8b8bc26fba2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/engine_stopped.wav",
+     "destination": "Apps/sound/engine_stopped.wav",
+     "size": 43156,
+     "hash": "b3e1671685c5dc02ea0f6e6ff6fa98199911af8f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fault.wav",
+     "destination": "Apps/sound/fault.wav",
+     "size": 66018,
+     "hash": "2bb0499e9da60e0e0403fea043ec9a4a66640e7f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_10%25.wav",
+     "destination": "Apps/sound/fuel_10%.wav",
+     "size": 106078,
+     "hash": "760443addbbb26053c8fba6ae2699622cb211ac9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_100%25.wav",
+     "destination": "Apps/sound/fuel_100%.wav",
+     "size": 122614,
+     "hash": "0befd9da5ee56c1f737ff1f2df331c3b486f8a19"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_20%25.wav",
+     "destination": "Apps/sound/fuel_20%.wav",
+     "size": 112252,
+     "hash": "8f3c2628405fb3b0e6140d41c739188a4dee5e39"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_25%25.wav",
+     "destination": "Apps/sound/fuel_25%.wav",
+     "size": 126582,
+     "hash": "0652d1f2bbf13f2b97a03856150e19b1f15be0e5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_30%25.wav",
+     "destination": "Apps/sound/fuel_30%.wav",
+     "size": 110708,
+     "hash": "6704033bbedbe737bc7d9fd4b1b9da5002c520f3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_40%25.wav",
+     "destination": "Apps/sound/fuel_40%.wav",
+     "size": 111150,
+     "hash": "2c475660b57eba3b361d751600e59d48821159bf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_5%25.wav",
+     "destination": "Apps/sound/fuel_5%.wav",
+     "size": 108946,
+     "hash": "028a0385282dc50eff86538638a67845314b2bfd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_50%25.wav",
+     "destination": "Apps/sound/fuel_50%.wav",
+     "size": 111150,
+     "hash": "d56c260d6cd2420b37d81050a3fea5712267e391"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_60%25.wav",
+     "destination": "Apps/sound/fuel_60%.wav",
+     "size": 114898,
+     "hash": "2407bf3925ff2147dc19c7a39f09ed992159c3aa"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_70%25.wav",
+     "destination": "Apps/sound/fuel_70%.wav",
+     "size": 116000,
+     "hash": "e61a66184bc2c2be64f80280f1d04fe5a413964d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_75%25.wav",
+     "destination": "Apps/sound/fuel_75%.wav",
+     "size": 130332,
+     "hash": "37d8c57575a4b708b1db593e2b5f87796cddc47a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_80%25.wav",
+     "destination": "Apps/sound/fuel_80%.wav",
+     "size": 109164,
+     "hash": "dce068205321d874376aedd586b3715a4b5f628c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_90%25.wav",
+     "destination": "Apps/sound/fuel_90%.wav",
+     "size": 111370,
+     "hash": "f84928d1bab5d42b901fefe5689791188f1ee486"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_critical.wav",
+     "destination": "Apps/sound/fuel_critical.wav",
+     "size": 94170,
+     "hash": "37ef2534077e229ab9abd32fc08efe9ab63038ea"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_empty.wav",
+     "destination": "Apps/sound/fuel_empty.wav",
+     "size": 85572,
+     "hash": "9f7c27c33c5f2ee423f6ddf5a659e225d4eee286"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_full.wav",
+     "destination": "Apps/sound/fuel_full.wav",
+     "size": 83810,
+     "hash": "02c997440aa85af70699655f41184abec21a8305"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_warning.wav",
+     "destination": "Apps/sound/fuel_warning.wav",
+     "size": 92628,
+     "hash": "8ce30d5b185b410fcf07ea2fc090ba3e4df63beb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_check.wav",
+     "destination": "Apps/sound/ignition_check.wav",
+     "size": 114456,
+     "hash": "90b40b9a6557dd6dec28354cebccb99c3c2426b3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_critical.wav",
+     "destination": "Apps/sound/ignition_critical.wav",
+     "size": 102988,
+     "hash": "de8173da42fb8e7c8232e0e19eec2cc286ea2caf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_current.wav",
+     "destination": "Apps/sound/ignition_current.wav",
+     "size": 87556,
+     "hash": "7a830eb6dce7265c24ae22ecc2abbf2b51e97e1e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_lost.wav",
+     "destination": "Apps/sound/ignition_lost.wav",
+     "size": 117984,
+     "hash": "3b165d920e2695d00bb2cede36dd0d6d2650ed6f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_off.wav",
+     "destination": "Apps/sound/ignition_off.wav",
+     "size": 51342,
+     "hash": "248176be54ea65165b4cda52575097c3f51565d9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_on.wav",
+     "destination": "Apps/sound/ignition_on.wav",
+     "size": 51784,
+     "hash": "bb891591b01d546d9bdfa3c674745c576d64bd6b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_warning.wav",
+     "destination": "Apps/sound/ignition_warning.wav",
+     "size": 91306,
+     "hash": "94a16f1d757f123b20b7f72c0bf1da503c138a14"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/no_response.wav",
+     "destination": "Apps/sound/no_response.wav",
+     "size": 97258,
+     "hash": "a12cce74b90641de14b2e7ac8ccc04c796de5f59"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/pumpv_high.wav",
+     "destination": "Apps/sound/pumpv_high.wav",
+     "size": 52724,
+     "hash": "c442cfee1c9a79f04473f16e1a8f305336ad4e31"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/pumpv_low.wav",
+     "destination": "Apps/sound/pumpv_low.wav",
+     "size": 33626,
+     "hash": "b324f4fc39f1df73e50cae143daa4acdabbbbf79"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm2_high.wav",
+     "destination": "Apps/sound/rpm2_high.wav",
+     "size": 94614,
+     "hash": "ee9d330f4363007a665865e5f4adb96f32be331f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm2_low.wav",
+     "destination": "Apps/sound/rpm2_low.wav",
+     "size": 94394,
+     "hash": "655db5f8240ec652639c20481bc4e083ee0c4dca"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_critical.wav",
+     "destination": "Apps/sound/rpm_critical.wav",
+     "size": 106976,
+     "hash": "97d21849f444ce9e556e5ed35760418014f766c8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_high.wav",
+     "destination": "Apps/sound/rpm_high.wav",
+     "size": 77636,
+     "hash": "ec8f9dd5253173e5cb30d2e50abff9817bc8a70b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_lost.wav",
+     "destination": "Apps/sound/rpm_lost.wav",
+     "size": 70504,
+     "hash": "78407f7f0dcda09022ef33d7a3cef91bb0fcf473"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_low.wav",
+     "destination": "Apps/sound/rpm_low.wav",
+     "size": 43116,
+     "hash": "0886931e12e6196a1568cb40ede6c7ca024d39e1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_warning.wav",
+     "destination": "Apps/sound/rpm_warning.wav",
+     "size": 52878,
+     "hash": "22f18a03ca9f3837683bba2bd0db7acbdb0aa5ef"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/sensor_lost.wav",
+     "destination": "Apps/sound/sensor_lost.wav",
+     "size": 66554,
+     "hash": "2bbabc0fca885a5e5ab7b2015d0c7b8920a1af36"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/telemetry_lost.wav",
+     "destination": "Apps/sound/telemetry_lost.wav",
+     "size": 67070,
+     "hash": "5caa00b64181c0c6f82090ffa6dc9a213ae972d5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/throttle_high.wav",
+     "destination": "Apps/sound/throttle_high.wav",
+     "size": 36790,
+     "hash": "11849491af4957e7270037595a330aebb451faf1"
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "name": {
+    "en": "Radial Dashboard",
+    "cz": "Radial Dashboard",
+    "de": "Radial Dashboard",
+    "fr": "Radial Dashboard"
+   },
+   "author": "Thomas Ekdahl",
+   "version": "1.2",
+   "hw": [
+    678,
+    679,
+    3859,
+    3860,
+    3866
+   ],
+   "releaseDate": "Thu, 31 Dec 2026 00:00:00 +0000",
+   "description": {
+    "en": "https://thomasekdahln.github.io/jeti/radial/docs/en.html",
+    "cz": "https://thomasekdahln.github.io/jeti/radial/docs/en.html",
+    "de": "https://thomasekdahln.github.io/jeti/radial/docs/en.html",
+    "fr": "https://thomasekdahln.github.io/jeti/radial/docs/en.html"
+   },
+   "previewIcon": "https://thomasekdahln.github.io/jeti/logo.png",
+   "files": [
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial.lc",
+     "destination": "Apps/radial.lc",
+     "size": 27876,
+     "hash": "586150a2baafccc3bc4ded0df9b9fcce523e500b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/alarm.jpg",
+     "destination": "Apps/radial/docs/alarm.jpg",
+     "size": 51709,
+     "hash": "4be057a517961039efadc703754b44a1bb4cdf2a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/battery.jpg",
+     "destination": "Apps/radial/docs/battery.jpg",
+     "size": 53659,
+     "hash": "a74052293634b9820471b7fdae2620e22ebaf40a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/cylinders-3.jpg",
+     "destination": "Apps/radial/docs/cylinders-3.jpg",
+     "size": 44818,
+     "hash": "56eb3189c191262fbfdfb77822b08ab2e3f68b7c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/cylinders-7.jpg",
+     "destination": "Apps/radial/docs/cylinders-7.jpg",
+     "size": 57182,
+     "hash": "e548a88a1d2de4a34f3ca006d0a4092f7b3e4825"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/cylinders-9.jpg",
+     "destination": "Apps/radial/docs/cylinders-9.jpg",
+     "size": 58699,
+     "hash": "e031200cc10a4c31ce772d9efb6fbc739e28c682"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/en.html",
+     "destination": "Apps/radial/docs/en.html",
+     "size": 4928,
+     "hash": "9c42973d740253961a9b350e0f78cc793b4bb90a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/engines.jpg",
+     "destination": "Apps/radial/docs/engines.jpg",
+     "size": 28713,
+     "hash": "1c17dd327f67b44b571930eb8017c7c5660e0eb5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/message.jpg",
+     "destination": "Apps/radial/docs/message.jpg",
+     "size": 52957,
+     "hash": "08c838ae883761eec437f49195602f2b9f031ada"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/normal.jpg",
+     "destination": "Apps/radial/docs/normal.jpg",
+     "size": 52253,
+     "hash": "a6041d07a05537dcffbe203195fcd73cb5474977"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/setup.jpg",
+     "destination": "Apps/radial/docs/setup.jpg",
+     "size": 49737,
+     "hash": "00a173ac0e8044a6617781d3147a9433974b7168"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/docs/small.jpg",
+     "destination": "Apps/radial/docs/small.jpg",
+     "size": 38240,
+     "hash": "e520bc382eb10af9edbf1945f0f752ee2673e6c9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/moki/s150.jsn",
+     "destination": "Apps/radial/engine/moki/s150.jsn",
+     "size": 370,
+     "hash": "aa88835b59bc59a7cb0a3f81c4c65fd372cbfad0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/moki/s180.jsn",
+     "destination": "Apps/radial/engine/moki/s180.jsn",
+     "size": 428,
+     "hash": "5248e2d248291a850e4b78c3ac794019b21d1fa8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/moki/s215.jsn",
+     "destination": "Apps/radial/engine/moki/s215.jsn",
+     "size": 384,
+     "hash": "ee890db0009c7f3d47ae4a0c3d4ab94de7139d79"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/moki/s250-7.jsn",
+     "destination": "Apps/radial/engine/moki/s250-7.jsn",
+     "size": 418,
+     "hash": "8aa738322144e99296c9e8aa77b1ce660c33f7f0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/moki/s250.jsn",
+     "destination": "Apps/radial/engine/moki/s250.jsn",
+     "size": 403,
+     "hash": "2109cfd8cd895b974f8fb53c14e329844be9bec7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/moki/s300.jsn",
+     "destination": "Apps/radial/engine/moki/s300.jsn",
+     "size": 438,
+     "hash": "8357dc6a7bee3764bb80ebbc82eb95801b516b24"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/moki/s350-7.jsn",
+     "destination": "Apps/radial/engine/moki/s350-7.jsn",
+     "size": 386,
+     "hash": "22b496a37a891d6515761964a80c443081b7de14"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/moki/s400.jsn",
+     "destination": "Apps/radial/engine/moki/s400.jsn",
+     "size": 428,
+     "hash": "a46966c29632fecc1e2a61110717762bcf6b892c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ngh/gf150r5.jsn",
+     "destination": "Apps/radial/engine/ngh/gf150r5.jsn",
+     "size": 403,
+     "hash": "3c6200f1d6f048889dc7f73f89ed28c4e68795e9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/os/fr5-300.jsn",
+     "destination": "Apps/radial/engine/os/fr5-300.jsn",
+     "size": 415,
+     "hash": "cdc5d4b1fb2789b94be9e4aae0085202b631d6a0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/os/fr7-420.jsn",
+     "destination": "Apps/radial/engine/os/fr7-420.jsn",
+     "size": 415,
+     "hash": "bedf9e80be05483e15ae648b94da0e858bd34a60"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/other/1-cylinder.jsn",
+     "destination": "Apps/radial/engine/other/1-cylinder.jsn",
+     "size": 411,
+     "hash": "eaa9d1c1cb2e8a914c95a949b17d71636ac06954"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/other/2-cylinder.jsn",
+     "destination": "Apps/radial/engine/other/2-cylinder.jsn",
+     "size": 412,
+     "hash": "13fe6ba9de07ce77d10b63ddc92dee80d129bbc6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/other/3-cylinder.jsn",
+     "destination": "Apps/radial/engine/other/3-cylinder.jsn",
+     "size": 412,
+     "hash": "9263d33a26239155f709a4a6290bac80522e01fd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/other/4-cylinder.jsn",
+     "destination": "Apps/radial/engine/other/4-cylinder.jsn",
+     "size": 412,
+     "hash": "63ad7fad110d38ac68a2706d0c6a4a1424da8f90"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/other/5-cylinder.jsn",
+     "destination": "Apps/radial/engine/other/5-cylinder.jsn",
+     "size": 412,
+     "hash": "93f18b0b5bc97a5e5914f587dd8ee9184a5c71a2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/other/6-cylinder.jsn",
+     "destination": "Apps/radial/engine/other/6-cylinder.jsn",
+     "size": 412,
+     "hash": "c4d4b0ca890787f64d7070ff3c0f740493cc8ab1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/other/7-cylinder.jsn",
+     "destination": "Apps/radial/engine/other/7-cylinder.jsn",
+     "size": 412,
+     "hash": "883086df1a6910c25731bc36f1f88e2e1814890c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/other/8-cylinder.jsn",
+     "destination": "Apps/radial/engine/other/8-cylinder.jsn",
+     "size": 412,
+     "hash": "9483c616ca339a5ffa907ab37b3956d0871c31f2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/other/9-cylinder.jsn",
+     "destination": "Apps/radial/engine/other/9-cylinder.jsn",
+     "size": 412,
+     "hash": "5e51f340564005c00f91ba2695f0175f99f67747"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fa-120r3.jsn",
+     "destination": "Apps/radial/engine/saito/fa-120r3.jsn",
+     "size": 406,
+     "hash": "9c14f61f137eb4ee7324c86627a31c674312fe71"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fa-170r3.jsn",
+     "destination": "Apps/radial/engine/saito/fa-170r3.jsn",
+     "size": 405,
+     "hash": "34e65dac1a13327e442e7ff2df00f3739393451e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fa-200r3.jsn",
+     "destination": "Apps/radial/engine/saito/fa-200r3.jsn",
+     "size": 405,
+     "hash": "45c215bb537f45f143580df37c6ef528875aae82"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fa-325r5.jsn",
+     "destination": "Apps/radial/engine/saito/fa-325r5.jsn",
+     "size": 405,
+     "hash": "158807b01008a232c1a11f1fd10e904edc949c96"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fa-450r3.jsn",
+     "destination": "Apps/radial/engine/saito/fa-450r3.jsn",
+     "size": 404,
+     "hash": "5e26766ce9e5a47d73f70cada60220dc18278d7b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fa-90r3.jsn",
+     "destination": "Apps/radial/engine/saito/fa-90r3.jsn",
+     "size": 405,
+     "hash": "2f60c07eb7c238446ba4a2dd338788c09f03a8df"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fg-19r3.jsn",
+     "destination": "Apps/radial/engine/saito/fg-19r3.jsn",
+     "size": 405,
+     "hash": "6e6060189ad0041191feb628c670182e2e1c7993"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fg-33r3.jsn",
+     "destination": "Apps/radial/engine/saito/fg-33r3.jsn",
+     "size": 404,
+     "hash": "4fa57bd99ca3f65f9cd34079935779cab3b9b37d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fg-60r3.jsn",
+     "destination": "Apps/radial/engine/saito/fg-60r3.jsn",
+     "size": 404,
+     "hash": "624ef5cb83b2dc177481b307722a1fed22f51ca0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fg-73r5.jsn",
+     "destination": "Apps/radial/engine/saito/fg-73r5.jsn",
+     "size": 403,
+     "hash": "b0673cfd73976c180705e6f15d3e2d185003597d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fg-84r3.jsn",
+     "destination": "Apps/radial/engine/saito/fg-84r3.jsn",
+     "size": 404,
+     "hash": "faa8b06ef0f202a6e7c7821d70de7251f5dcddce"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/saito/fg-90r3.jsn",
+     "destination": "Apps/radial/engine/saito/fg-90r3.jsn",
+     "size": 404,
+     "hash": "add020e869aa1a8ed55b4de5ecb59540990c4640"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/seidel/r150.jsn",
+     "destination": "Apps/radial/engine/seidel/r150.jsn",
+     "size": 422,
+     "hash": "b0c719b3f307611b45e9bb3c24af0a506661b0c0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/seidel/r225.jsn",
+     "destination": "Apps/radial/engine/seidel/r225.jsn",
+     "size": 422,
+     "hash": "9d728f22f3067d1ae2fa2655b8ff9bb60d9f41d1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/seidel/r250.jsn",
+     "destination": "Apps/radial/engine/seidel/r250.jsn",
+     "size": 422,
+     "hash": "82c7de74c8d117ee93d0729369c7b1dd10526048"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/seidel/r400.jsn",
+     "destination": "Apps/radial/engine/seidel/r400.jsn",
+     "size": 422,
+     "hash": "eb9be95b74eb4bbfee5945694b9843fb62b7889d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/seidel/st-7-160.jsn",
+     "destination": "Apps/radial/engine/seidel/st-7-160.jsn",
+     "size": 425,
+     "hash": "8fe0c22933052a018eca735e6fe19be166a215ed"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/seidel/st-7-250.jsn",
+     "destination": "Apps/radial/engine/seidel/st-7-250.jsn",
+     "size": 425,
+     "hash": "e9ef728be237df0e758b11df70b20a7101308567"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/seidel/st-7-70.jsn",
+     "destination": "Apps/radial/engine/seidel/st-7-70.jsn",
+     "size": 424,
+     "hash": "fdabecdc18b77057cf5988e6e9037e2fd876fb61"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/seidel/st-770.jsn",
+     "destination": "Apps/radial/engine/seidel/st-770.jsn",
+     "size": 419,
+     "hash": "bf5725b50a75663e8c2c1a7fec8bf1b1367a3846"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/seidel/st-9-90.jsn",
+     "destination": "Apps/radial/engine/seidel/st-9-90.jsn",
+     "size": 424,
+     "hash": "776e21bfc789aebac57e552eab01a45872da76f9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/3-100.jsn",
+     "destination": "Apps/radial/engine/ums/3-100.jsn",
+     "size": 431,
+     "hash": "8461049d9cea3ee124b5ddb90eac7b5d4624656c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/5-100.jsn",
+     "destination": "Apps/radial/engine/ums/5-100.jsn",
+     "size": 431,
+     "hash": "c4b451aad45644f5250f8f5d9ec0792a45fe03e8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/5-125.jsn",
+     "destination": "Apps/radial/engine/ums/5-125.jsn",
+     "size": 431,
+     "hash": "63d04ceb97de4240cf9f624cb4b572c5f9805a67"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/5-150.jsn",
+     "destination": "Apps/radial/engine/ums/5-150.jsn",
+     "size": 431,
+     "hash": "cc1238a9d628bbdeeaab385994f345058f0fbaab"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/5-180.jsn",
+     "destination": "Apps/radial/engine/ums/5-180.jsn",
+     "size": 431,
+     "hash": "bb8c60dafbe7a5d1767601a41af2b049b756ffe8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/5-210.jsn",
+     "destination": "Apps/radial/engine/ums/5-210.jsn",
+     "size": 431,
+     "hash": "1c2357d0028edcb8a68706a8a798a02ed080329a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/5-260.jsn",
+     "destination": "Apps/radial/engine/ums/5-260.jsn",
+     "size": 431,
+     "hash": "e2ace33c9e584a87e61aebd267ca4c5d28fb127a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/5-55.jsn",
+     "destination": "Apps/radial/engine/ums/5-55.jsn",
+     "size": 430,
+     "hash": "ec47df055acc775eb61db8c0fd6ff57b386c24fb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/5-75.jsn",
+     "destination": "Apps/radial/engine/ums/5-75.jsn",
+     "size": 430,
+     "hash": "5cbb5fe4c7d4585e38b4aef59167b8051a57c595"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/7-160.jsn",
+     "destination": "Apps/radial/engine/ums/7-160.jsn",
+     "size": 410,
+     "hash": "55ba62def7edd636ac52bfad46c8722a652a99e5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/7-260.jsn",
+     "destination": "Apps/radial/engine/ums/7-260.jsn",
+     "size": 410,
+     "hash": "bd8621e941a1e1b186fdd58d9fe074994acc9af2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/7-35.jsn",
+     "destination": "Apps/radial/engine/ums/7-35.jsn",
+     "size": 409,
+     "hash": "a1075600818fa4062e7b8d06a0b3bd1ebe63c7dc"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/7-50.jsn",
+     "destination": "Apps/radial/engine/ums/7-50.jsn",
+     "size": 409,
+     "hash": "0e5a8bb542f1d652628f0a5aed5190b27b166eb9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/7-77.jsn",
+     "destination": "Apps/radial/engine/ums/7-77.jsn",
+     "size": 409,
+     "hash": "f07f8be9302e4a40d9f826d25506a725d1bae2ae"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/7-90.jsn",
+     "destination": "Apps/radial/engine/ums/7-90.jsn",
+     "size": 409,
+     "hash": "f8ef082db55ac356498e229b1ab4709872b3f47c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/9-115.jsn",
+     "destination": "Apps/radial/engine/ums/9-115.jsn",
+     "size": 410,
+     "hash": "8d55d1079b687c86c84aec7a44446c4c30db6cd4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/radial/engine/ums/9-99.jsn",
+     "destination": "Apps/radial/engine/ums/9-99.jsn",
+     "size": 409,
+     "hash": "1e569eee46fb64d00f1b1f66b3b95166bf167a74"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-1s.jsn",
+     "destination": "Apps/batt/a123-1s.jsn",
+     "size": 109,
+     "hash": "38f9869087d6ae70b347f0bd089b55e7be2fcf09"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-2s.jsn",
+     "destination": "Apps/batt/a123-2s.jsn",
+     "size": 109,
+     "hash": "76c7fcd4e9f8f9cb902611e46da63812a5bfcec1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-3s.jsn",
+     "destination": "Apps/batt/a123-3s.jsn",
+     "size": 110,
+     "hash": "4508018a8da6bfb091dd95dfb1a07e2cea4791ff"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-4s.jsn",
+     "destination": "Apps/batt/a123-4s.jsn",
+     "size": 112,
+     "hash": "ef14d041cf7cfb5b8216b38407d846124bdd9ef4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-5s.jsn",
+     "destination": "Apps/batt/a123-5s.jsn",
+     "size": 112,
+     "hash": "bf7cdccc11bdd0e5ed15bc8d22f5b96125dd0417"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/a123-6s.jsn",
+     "destination": "Apps/batt/a123-6s.jsn",
+     "size": 112,
+     "hash": "ca5af4f686f3fc249bb9158017915957075bd93b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-1s.jsn",
+     "destination": "Apps/batt/life-1s.jsn",
+     "size": 109,
+     "hash": "e0da1bb08cba75097f506c04e4f897a508914471"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-2s.jsn",
+     "destination": "Apps/batt/life-2s.jsn",
+     "size": 109,
+     "hash": "ac510af914ecaa2b9746726ebf25387030ad673c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-3s.jsn",
+     "destination": "Apps/batt/life-3s.jsn",
+     "size": 110,
+     "hash": "b0959776b49767f758558fafbdbbe88d19d1d36b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-4s.jsn",
+     "destination": "Apps/batt/life-4s.jsn",
+     "size": 112,
+     "hash": "44e413a7274bd13f29a76f55a4ed46f6e20439a6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-5s.jsn",
+     "destination": "Apps/batt/life-5s.jsn",
+     "size": 112,
+     "hash": "b1551947410a3e4cea465ee7e8ce2cb506320c52"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/life-6s.jsn",
+     "destination": "Apps/batt/life-6s.jsn",
+     "size": 112,
+     "hash": "ef8f3b03d5d856d4b767c398c6745c8f728c41dc"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/liion-2s.jsn",
+     "destination": "Apps/batt/liion-2s.jsn",
+     "size": 110,
+     "hash": "f66407978f648795c4edf2f49b3d7ff5fe61190e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/liion-3s.jsn",
+     "destination": "Apps/batt/liion-3s.jsn",
+     "size": 112,
+     "hash": "8c1dd1ea1271373470294f505f5f4ca6ba5717ea"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-1s.jsn",
+     "destination": "Apps/batt/lipo-1s.jsn",
+     "size": 109,
+     "hash": "cae4c48629bc2f7be5671c35701ce5fd6e5464d0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-2s.jsn",
+     "destination": "Apps/batt/lipo-2s.jsn",
+     "size": 109,
+     "hash": "550087518fbe78b456924f897ad47c78a19461a1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-3s.jsn",
+     "destination": "Apps/batt/lipo-3s.jsn",
+     "size": 111,
+     "hash": "ecb726f24bee0ff4775f3925b04e92e59bf8835a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-4s.jsn",
+     "destination": "Apps/batt/lipo-4s.jsn",
+     "size": 112,
+     "hash": "4de61e70c082fe9cb3891318ad994a6b39dd0ff9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-5s.jsn",
+     "destination": "Apps/batt/lipo-5s.jsn",
+     "size": 112,
+     "hash": "e5857525a2c87e8f1fded1f4117fe387019cf11b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/lipo-6s.jsn",
+     "destination": "Apps/batt/lipo-6s.jsn",
+     "size": 112,
+     "hash": "5241d635f46f224c84831b73a4f1f17061b39201"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-06s.jsn",
+     "destination": "Apps/batt/nicd-06s.jsn",
+     "size": 109,
+     "hash": "81b36fbf3f5a374bf60bd672fc9713edc9191d10"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-07s.jsn",
+     "destination": "Apps/batt/nicd-07s.jsn",
+     "size": 109,
+     "hash": "217cc79ce258653afc5e50b165a80bf3be61f691"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-08s.jsn",
+     "destination": "Apps/batt/nicd-08s.jsn",
+     "size": 109,
+     "hash": "78fed17664bfb5909eb35caf7bc2c446af7719bb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-09s.jsn",
+     "destination": "Apps/batt/nicd-09s.jsn",
+     "size": 110,
+     "hash": "5785611182e1140deb43011e7cef5c82fbe4e7fa"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-10s.jsn",
+     "destination": "Apps/batt/nicd-10s.jsn",
+     "size": 112,
+     "hash": "f7fb1dd9c034ea0dcb2005cff959f12c3c898d3e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-11s.jsn",
+     "destination": "Apps/batt/nicd-11s.jsn",
+     "size": 112,
+     "hash": "8354a3baf3e4e9b83dde747f02f93050853bd24b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nicd-12s.jsn",
+     "destination": "Apps/batt/nicd-12s.jsn",
+     "size": 113,
+     "hash": "2737915acf449d7bac3a229028e072d65ad1b660"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nimh-04s.jsn",
+     "destination": "Apps/batt/nimh-04s.jsn",
+     "size": 109,
+     "hash": "3e44d1118a0153534dc097cc8e57679747f4a47e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nimh-05s.jsn",
+     "destination": "Apps/batt/nimh-05s.jsn",
+     "size": 109,
+     "hash": "cf2d5ed1ae5e8ec15675c9507b55dae0e3e494c1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/batt/nimh-06s.jsn",
+     "destination": "Apps/batt/nimh-06s.jsn",
+     "size": 109,
+     "hash": "ee7688dd597f41494223824a6ff0dc579baad5d1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/2nd%20comm.wav",
+     "destination": "Apps/sound/2nd comm.wav",
+     "size": 69638,
+     "hash": "9204a56eebb7ffa073ef682566097857823a4430"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/2nd%20diff.wav",
+     "destination": "Apps/sound/2nd diff.wav",
+     "size": 42374,
+     "hash": "19c26424d1179a0f82d09fa687218fc23d51b039"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/2nd%20engine%20failure.wav",
+     "destination": "Apps/sound/2nd engine failure.wav",
+     "size": 100344,
+     "hash": "ef95155b13dd9e9f5ac1b4fe4cab5e7589284c88"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Accelerate%20delay.wav",
+     "destination": "Apps/sound/Accelerate delay.wav",
+     "size": 83148,
+     "hash": "9a23b01075290bce9c00d08af02dce11fb171807"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Accelerate%20slow.wav",
+     "destination": "Apps/sound/Accelerate slow.wav",
+     "size": 52604,
+     "hash": "df87590d7a321593726803984b00aa599929a687"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Accelerate%20time%20out.wav",
+     "destination": "Apps/sound/Accelerate time out.wav",
+     "size": 64234,
+     "hash": "843f5e7cd297ad80efa32dd0e445aade71ee73ad"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Accelerate.wav",
+     "destination": "Apps/sound/Accelerate.wav",
+     "size": 41562,
+     "hash": "90a88e00ca53aafb36258f3d512264d5a44785bd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Armed.wav",
+     "destination": "Apps/sound/Armed.wav",
+     "size": 26526,
+     "hash": "1b3bd7bab63717774b2d21b6d11ae48ff1c332f6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Auto%20heat%20control.wav",
+     "destination": "Apps/sound/Auto heat control.wav",
+     "size": 56730,
+     "hash": "9f474e338af0dd7ea3d7fd9a23eec5075bb7130b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Auto%20off.wav",
+     "destination": "Apps/sound/Auto off.wav",
+     "size": 35000,
+     "hash": "937bfab8bd1e9095727b83e6bb4770b505247534"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Auto%20stop.wav",
+     "destination": "Apps/sound/Auto stop.wav",
+     "size": 71240,
+     "hash": "72930be49e0c7e3f33cfda8201faefd3d5ba1eb4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Auto.wav",
+     "destination": "Apps/sound/Auto.wav",
+     "size": 24990,
+     "hash": "d635a53850f0f8c3890890492c59fd082c6e15f7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Battery%20low.wav",
+     "destination": "Apps/sound/Battery low.wav",
+     "size": 38968,
+     "hash": "67ea50142245af45c018a25db08b3aee0cda1a97"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Burner%20on.wav",
+     "destination": "Apps/sound/Burner on.wav",
+     "size": 36760,
+     "hash": "a7cdae443a12d5e1b69522570181248ce12e33e6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Calibrate%20idle.wav",
+     "destination": "Apps/sound/Calibrate idle.wav",
+     "size": 48126,
+     "hash": "5570afb4fd7dfb14cc47cbc47d746648360074dd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Calibrate.wav",
+     "destination": "Apps/sound/Calibrate.wav",
+     "size": 36798,
+     "hash": "277e6a410e896261487d56585655d24130ce9f0d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Calibrated.wav",
+     "destination": "Apps/sound/Calibrated.wav",
+     "size": 73668,
+     "hash": "6f5997ccf24ce4f856197bdf5201deab077c9bb8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Calibration.wav",
+     "destination": "Apps/sound/Calibration.wav",
+     "size": 43518,
+     "hash": "d708a002a8f709c8532be0d454e3d4e8d61d6a1a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Clutch%20failure.wav",
+     "destination": "Apps/sound/Clutch failure.wav",
+     "size": 43802,
+     "hash": "b9be3fcba749f390fd26e4d08e8dafc1fdfc6837"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Cool%20down.wav",
+     "destination": "Apps/sound/Cool down.wav",
+     "size": 36872,
+     "hash": "b19b657d6ae8a2e42166da0f5530d09ffa4a31a8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Cool.wav",
+     "destination": "Apps/sound/Cool.wav",
+     "size": 21754,
+     "hash": "b59e5a5ce1ff6a8862aaad6fe1abf5158825a2d6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Cooling.wav",
+     "destination": "Apps/sound/Cooling.wav",
+     "size": 62422,
+     "hash": "5f8a1eb3fcb8ee82131493718b0f0d8beef1b11b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Device%20delay.wav",
+     "destination": "Apps/sound/Device delay.wav",
+     "size": 41954,
+     "hash": "b3bc3b3c1df0fd49010b6c5436381f7245491bab"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Disarmed.wav",
+     "destination": "Apps/sound/Disarmed.wav",
+     "size": 35046,
+     "hash": "2d1cf4485c1b0985efaa5e85bdab94baf4687abb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ecu%20converter%20offline.wav",
+     "destination": "Apps/sound/Ecu converter offline.wav",
+     "size": 117102,
+     "hash": "44f3e5d0ddd31be8e961d33ba52ad6c707573a3e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ecu%20offline.wav",
+     "destination": "Apps/sound/Ecu offline.wav",
+     "size": 61296,
+     "hash": "e0e4c2d8b694346869daca6b4c08d4cc54b33a55"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ecu%20online.wav",
+     "destination": "Apps/sound/Ecu online.wav",
+     "size": 61854,
+     "hash": "23a83235046bf23e3d5829b59cc38c072f7c2de9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ecu%20reboot.wav",
+     "destination": "Apps/sound/Ecu reboot.wav",
+     "size": 54024,
+     "hash": "4c1852357657a58912f47a9cd975ec872be216dd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Egt%20error.wav",
+     "destination": "Apps/sound/Egt error.wav",
+     "size": 86676,
+     "hash": "2516611e00429a977c80bc0e3f813423d5deae40"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Egt%20sensor%20problem.wav",
+     "destination": "Apps/sound/Egt sensor problem.wav",
+     "size": 111810,
+     "hash": "88f871ef81b717b93d333a440535cfaabec93ad3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Emergency.wav",
+     "destination": "Apps/sound/Emergency.wav",
+     "size": 38596,
+     "hash": "20b45735bad254a344f4357c9ec4335839931afd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Error.wav",
+     "destination": "Apps/sound/Error.wav",
+     "size": 56910,
+     "hash": "f69f8531191f02b5d30859f934ea9159ff377533"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Failsafe.wav",
+     "destination": "Apps/sound/Failsafe.wav",
+     "size": 36766,
+     "hash": "cd4ff9c2164acc8668c37ac6c70864ee27fd5c15"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Failure.wav",
+     "destination": "Apps/sound/Failure.wav",
+     "size": 27586,
+     "hash": "7a3171ca198e2aafbcf9fc4e28f8f1d5c73c0d10"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fire.wav",
+     "destination": "Apps/sound/Fire.wav",
+     "size": 60216,
+     "hash": "01b332413c2c9cf7ee360f9b3bc8826ac0506c94"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Flameout.wav",
+     "destination": "Apps/sound/Flameout.wav",
+     "size": 33626,
+     "hash": "b324f4fc39f1df73e50cae143daa4acdabbbbf79"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20failure.wav",
+     "destination": "Apps/sound/Fuel failure.wav",
+     "size": 43604,
+     "hash": "dad84f80d00d98464fbfcfa408ab10750f2aa653"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20heat.wav",
+     "destination": "Apps/sound/Fuel heat.wav",
+     "size": 37016,
+     "hash": "0f743fd2297c00ccf0a0e2d18afde448cb1f6edc"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20ignition.wav",
+     "destination": "Apps/sound/Fuel ignition.wav",
+     "size": 47852,
+     "hash": "b76c32632ee96974b4bf906ca08320c4bf9855cf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20ramp.wav",
+     "destination": "Apps/sound/Fuel ramp.wav",
+     "size": 75430,
+     "hash": "c923c93ed43b0cc76a43852e36a2cbd6b677e8f4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Fuel%20sensor%20problem.wav",
+     "destination": "Apps/sound/Fuel sensor problem.wav",
+     "size": 101446,
+     "hash": "d2376e4f075e9c58bc03fbc961393190817b7f28"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/GdReady.wav",
+     "destination": "Apps/sound/GdReady.wav",
+     "size": 44622,
+     "hash": "721e50a911c6a7faad7cea5592f0a04ab9a46480"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glow%20bad.wav",
+     "destination": "Apps/sound/Glow bad.wav",
+     "size": 66172,
+     "hash": "731d992875c2932eab11b6b32addd023b47a20a4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glow%20plug.wav",
+     "destination": "Apps/sound/Glow plug.wav",
+     "size": 70800,
+     "hash": "037ca43f3a7fbb26ef550d8915e59a667a870946"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glow%20test.wav",
+     "destination": "Apps/sound/Glow test.wav",
+     "size": 38314,
+     "hash": "04368a28726b74241276411009216bec5a580310"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glow.wav",
+     "destination": "Apps/sound/Glow.wav",
+     "size": 22266,
+     "hash": "72d2209f5a6728a7302e9aacaf8b3a0bde7d3d86"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Glowplug.wav",
+     "destination": "Apps/sound/Glowplug.wav",
+     "size": 38968,
+     "hash": "fb3bb2c1e0ebeb6d27fc260e0274cdb173026b86"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Go%20idle.wav",
+     "destination": "Apps/sound/Go idle.wav",
+     "size": 34348,
+     "hash": "ccc83a223efd87316a579ef829e54c18605a2bd0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Heat.wav",
+     "destination": "Apps/sound/Heat.wav",
+     "size": 21408,
+     "hash": "b14187571b532a457166b35874c971f7d5a6b5e7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/High%20temp%20off.wav",
+     "destination": "Apps/sound/High temp off.wav",
+     "size": 46922,
+     "hash": "b1b4ce43b4cd30bd558eae731bac730c7117c401"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/High%20temp.wav",
+     "destination": "Apps/sound/High temp.wav",
+     "size": 36368,
+     "hash": "a657fb97bd03a5cfa950bc97b0d7ec9c83ce0e52"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Idle.wav",
+     "destination": "Apps/sound/Idle.wav",
+     "size": 25500,
+     "hash": "29a585dbe5cb9b5dfd74466e8c05aed08f5e12b6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignite.wav",
+     "destination": "Apps/sound/Ignite.wav",
+     "size": 30144,
+     "hash": "ebaae95524551668d356b67daaf92b1940c72c17"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignition%20failure.wav",
+     "destination": "Apps/sound/Ignition failure.wav",
+     "size": 52412,
+     "hash": "c67b161577ace6be055b532557d5dadb6b8b0509"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignition%20time%20out.wav",
+     "destination": "Apps/sound/Ignition time out.wav",
+     "size": 57022,
+     "hash": "f73e2679eb8ab12458f7d41435840c9648526d4d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignition.wav",
+     "destination": "Apps/sound/Ignition.wav",
+     "size": 33786,
+     "hash": "d8f06b44dfc581a737223bbde82da163c8e58df3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ignitor%20bad.wav",
+     "destination": "Apps/sound/Ignitor bad.wav",
+     "size": 75650,
+     "hash": "9256f88a52adeb6370cc7de68838d051a481ed53"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Kerosin%20full.wav",
+     "destination": "Apps/sound/Kerosin full.wav",
+     "size": 50864,
+     "hash": "4af862d11303bda3c6cc6b3e3ef281d551bcea0e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Learn%20high.wav",
+     "destination": "Apps/sound/Learn high.wav",
+     "size": 31892,
+     "hash": "1d67cdcc45fb0c4501d540897a76feebf508178b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Learn%20low.wav",
+     "destination": "Apps/sound/Learn low.wav",
+     "size": 32428,
+     "hash": "dc2692bac321313937862a3915beacc08920bfd1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Lock.wav",
+     "destination": "Apps/sound/Lock.wav",
+     "size": 55588,
+     "hash": "de78f0575daf0419d16f5c708909041604974517"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Low%20rpm.wav",
+     "destination": "Apps/sound/Low rpm.wav",
+     "size": 82046,
+     "hash": "d864f68f2b8e42a647bc29ce10414a9de4953381"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Low%20temp%20off.wav",
+     "destination": "Apps/sound/Low temp off.wav",
+     "size": 46488,
+     "hash": "ca629dfb3b876a9567f70d13d6836785f032ad6d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Main%20fuel%20start.wav",
+     "destination": "Apps/sound/Main fuel start.wav",
+     "size": 54190,
+     "hash": "1f6d13c5074964ac5ce06c6a4444e376c86aa67a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Manual%20off.wav",
+     "destination": "Apps/sound/Manual off.wav",
+     "size": 41956,
+     "hash": "f289056b8612ac2a39f9464c505c39f51358cb36"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Max%20rpm.wav",
+     "destination": "Apps/sound/Max rpm.wav",
+     "size": 87338,
+     "hash": "5c8d3d4a59c2c131bfc7abe5d979cdd82f557bc8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/No%20oil.wav",
+     "destination": "Apps/sound/No oil.wav",
+     "size": 27546,
+     "hash": "064b7827cc23e37481b2d129805e4e5caf9f6721"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/No%20pump.wav",
+     "destination": "Apps/sound/No pump.wav",
+     "size": 34424,
+     "hash": "af446bcc4723af8eb1523e6e05ddde8aa3104d73"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/No%20serial%20input.wav",
+     "destination": "Apps/sound/No serial input.wav",
+     "size": 94614,
+     "hash": "1971a6f19139a1ab740e1da045ae858fcdfef2b5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/No%20start%20clear.wav",
+     "destination": "Apps/sound/No start clear.wav",
+     "size": 81604,
+     "hash": "8441272a8614c7e67dc49c8f87d61bb7251fb5c8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Off.wav",
+     "destination": "Apps/sound/Off.wav",
+     "size": 54706,
+     "hash": "cefadfcf73e5b564f2ba6619e3327c6d20292833"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Out%20of%20fuel.wav",
+     "destination": "Apps/sound/Out of fuel.wav",
+     "size": 74108,
+     "hash": "e41e0381b1c58d826f46ecbcd2e5f6eaa8c1fdc9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Over%20current.wav",
+     "destination": "Apps/sound/Over current.wav",
+     "size": 39432,
+     "hash": "1865ef152db34a92026190a5cd1d95fb8f61a031"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Over%20rpm.wav",
+     "destination": "Apps/sound/Over rpm.wav",
+     "size": 53056,
+     "hash": "6035dc103fc322cd9c57a64216f9521d9617bc6e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Over%20temperature.wav",
+     "destination": "Apps/sound/Over temperature.wav",
+     "size": 46902,
+     "hash": "4d8bddcdd8dcb95de2f79813bf9b8247ee48e36a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Overload.wav",
+     "destination": "Apps/sound/Overload.wav",
+     "size": 67714,
+     "hash": "634c9410660e3ba00591427b8a20de53c16d2ff5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Power%20failure.wav",
+     "destination": "Apps/sound/Power failure.wav",
+     "size": 45076,
+     "hash": "de00fd0c6ce79260ed0f293fadf4536d573e0c66"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pre%20heat.wav",
+     "destination": "Apps/sound/Pre heat.wav",
+     "size": 33530,
+     "hash": "3dbef1b8879f9b5b4e9f5084b6c14e8059b7d546"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pre%20heat1.wav",
+     "destination": "Apps/sound/Pre heat1.wav",
+     "size": 42530,
+     "hash": "25fc615bf3dc6671e3a578734a6a6c2b211cb0a7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pre%20heat2.wav",
+     "destination": "Apps/sound/Pre heat2.wav",
+     "size": 39624,
+     "hash": "ce9022fe01691c8ac2dcc8b2baa42c0d542052c8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/PrimeVap.wav",
+     "destination": "Apps/sound/PrimeVap.wav",
+     "size": 70138,
+     "hash": "446ffb55f56a6a188c397aaaa6f45a320218d454"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Prop%20heat.wav",
+     "destination": "Apps/sound/Prop heat.wav",
+     "size": 35790,
+     "hash": "0b2e676dcd4f500bc0a0c2a4225c2b6540a26742"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Prop%20ignition.wav",
+     "destination": "Apps/sound/Prop ignition.wav",
+     "size": 46090,
+     "hash": "1bc57660f4fb99af74253386834a2953336305a0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pump%20comm.wav",
+     "destination": "Apps/sound/Pump comm.wav",
+     "size": 61244,
+     "hash": "6181122aaa3c4ccba0be9d6f8f00156184b12f71"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pump%20start.wav",
+     "destination": "Apps/sound/Pump start.wav",
+     "size": 39318,
+     "hash": "dfdc0ec92959081b64d27a30ca53eb8457de7869"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Pumpv%20sensor%20problem.wav",
+     "destination": "Apps/sound/Pumpv sensor problem.wav",
+     "size": 118202,
+     "hash": "5e6221f0d114af95f0e4f7185ab01b9eb9e915eb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ramp%20delay.wav",
+     "destination": "Apps/sound/Ramp delay.wav",
+     "size": 37804,
+     "hash": "bd50b6869cb78d19e07e464930294a0482156f98"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ramp%20up.wav",
+     "destination": "Apps/sound/Ramp up.wav",
+     "size": 34990,
+     "hash": "2f3700ed6614c16192ed5a7922280cf61768b075"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rc%20off.wav",
+     "destination": "Apps/sound/Rc off.wav",
+     "size": 44092,
+     "hash": "094d4b5927b9c8d1477aa1f079566b0d3a3c9e5d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ready.wav",
+     "destination": "Apps/sound/Ready.wav",
+     "size": 54484,
+     "hash": "66904af0e3d89b93a03135ce3a99a223f83540dd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rel.wav",
+     "destination": "Apps/sound/Rel.wav",
+     "size": 54706,
+     "hash": "c279d9ea7564a2ec84c64d84b0e1bf33acab4376"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Restart.wav",
+     "destination": "Apps/sound/Restart.wav",
+     "size": 67932,
+     "hash": "c7dec9e202041374352fbf63474aa463b32bbcdd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm%20high%20error.wav",
+     "destination": "Apps/sound/Rpm high error.wav",
+     "size": 96598,
+     "hash": "73fffc1d8b65800a8d672a93431cfd6f70843c99"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm%20low%20error.wav",
+     "destination": "Apps/sound/Rpm low error.wav",
+     "size": 94614,
+     "hash": "96a2842894b47ae801b93f885e35ad6188d3023c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm%20sensor%20problem.wav",
+     "destination": "Apps/sound/Rpm sensor problem.wav",
+     "size": 113574,
+     "hash": "453564ae2feedd7f4a0643f741ff97c8dffe026d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm2%20control.wav",
+     "destination": "Apps/sound/Rpm2 control.wav",
+     "size": 68408,
+     "hash": "fb2f2cf466c325d2175f1aa0b2eab33ffee3e8fb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm2%20failure.wav",
+     "destination": "Apps/sound/Rpm2 failure.wav",
+     "size": 65636,
+     "hash": "748a9b16cb182efe89aed66f1e7b299a82e16ae7"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Rpm2%20sensor%20problem.wav",
+     "destination": "Apps/sound/Rpm2 sensor problem.wav",
+     "size": 127688,
+     "hash": "f3857c9016cae8fefa83628decd6c25fc800f615"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Run.wav",
+     "destination": "Apps/sound/Run.wav",
+     "size": 23630,
+     "hash": "6f4b7dc5037f5c74c8a10a8812a662afa09df5b6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/RunReg.wav",
+     "destination": "Apps/sound/RunReg.wav",
+     "size": 26558,
+     "hash": "bec1fec1b9410c6b7d3d1e8deb538bc22eda58ca"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Running.wav",
+     "destination": "Apps/sound/Running.wav",
+     "size": 26558,
+     "hash": "bec1fec1b9410c6b7d3d1e8deb538bc22eda58ca"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/RxPwFail.wav",
+     "destination": "Apps/sound/RxPwFail.wav",
+     "size": 101446,
+     "hash": "04f5b21afc3a46f5053e6c952e189e4a26a99077"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Sensors%20missing.wav",
+     "destination": "Apps/sound/Sensors missing.wav",
+     "size": 86896,
+     "hash": "92c229b8b0729522d7ea465f6dd89e66929cdcfe"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Set%20idle.wav",
+     "destination": "Apps/sound/Set idle.wav",
+     "size": 33358,
+     "hash": "dac8c6b715177c6fbbf2d10589ffd73c107ce9ea"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Shut%20down.wav",
+     "destination": "Apps/sound/Shut down.wav",
+     "size": 39154,
+     "hash": "92d78e3dfe3a79522130c3fb5cbe710afa952991"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Slow%20down.wav",
+     "destination": "Apps/sound/Slow down.wav",
+     "size": 40600,
+     "hash": "a2c42172bb9de495ca6b78ded8afa83c894ec4e3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Speed%20control.wav",
+     "destination": "Apps/sound/Speed control.wav",
+     "size": 49804,
+     "hash": "0033d673d87a355b7436c01ea018f6ecdaf9478e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Speed%20low.wav",
+     "destination": "Apps/sound/Speed low.wav",
+     "size": 66832,
+     "hash": "07b44bbb1fdb20355be39c25825a661c3533e15c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Speed%20sensor%20problem.wav",
+     "destination": "Apps/sound/Speed sensor problem.wav",
+     "size": 101006,
+     "hash": "85cf97385bfebc5c2ba78cc40079a63bbad15ec8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Spin.wav",
+     "destination": "Apps/sound/Spin.wav",
+     "size": 56690,
+     "hash": "138cadbc14e262e402e54b478e1782c5644fca20"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stabilise.wav",
+     "destination": "Apps/sound/Stabilise.wav",
+     "size": 44622,
+     "hash": "014bc6f3776aa108be4b4d2c7d898b1d57d4cbdb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage%201.wav",
+     "destination": "Apps/sound/Stage 1.wav",
+     "size": 41052,
+     "hash": "29f016ad89a7c03dc494779f54f1ab89f6bcf5c4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage%202.wav",
+     "destination": "Apps/sound/Stage 2.wav",
+     "size": 38280,
+     "hash": "a5e8383a8e3363507826af1c9e9f6c9c219f8eb2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage%203.wav",
+     "destination": "Apps/sound/Stage 3.wav",
+     "size": 39738,
+     "hash": "ed02ba7a10c766dc41ed92949c86f458e26ae98c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage1.wav",
+     "destination": "Apps/sound/Stage1.wav",
+     "size": 73004,
+     "hash": "be58ffd8dd5abc271f09d9c5c28c416e382c6670"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage2.wav",
+     "destination": "Apps/sound/Stage2.wav",
+     "size": 70138,
+     "hash": "a031f663ab2dd83c2c1622e3620449867c22c4b6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stage3.wav",
+     "destination": "Apps/sound/Stage3.wav",
+     "size": 71682,
+     "hash": "a2a554b67549f7b139dd9a3d5287aa33d3c64f4c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Standby%20start.wav",
+     "destination": "Apps/sound/Standby start.wav",
+     "size": 51924,
+     "hash": "2ea720888ec744e546bd09dd8b8c84e5e4c54bdb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Standby.wav",
+     "destination": "Apps/sound/Standby.wav",
+     "size": 35168,
+     "hash": "ab9a09b4613aa0e5c8055a858f6e2bf2f0a72df9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Start%20bad.wav",
+     "destination": "Apps/sound/Start bad.wav",
+     "size": 70580,
+     "hash": "55c6b9a0df0ab378fb11ffc374de31fa385b582e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Start%20clearance.wav",
+     "destination": "Apps/sound/Start clearance.wav",
+     "size": 82486,
+     "hash": "a1a78b423474997d910d1b780ed45213f39b8da0"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Start%20on.wav",
+     "destination": "Apps/sound/Start on.wav",
+     "size": 70360,
+     "hash": "30c8102cfea7145201431fc84d2d772ab431abb8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Start.wav",
+     "destination": "Apps/sound/Start.wav",
+     "size": 59776,
+     "hash": "fc1daef28271864fdf671a86e81228270f90b31a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Started%20up.wav",
+     "destination": "Apps/sound/Started up.wav",
+     "size": 73004,
+     "hash": "c3aa77595a3c35799e9542bd8ccad989dcb006f5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Starting.wav",
+     "destination": "Apps/sound/Starting.wav",
+     "size": 67494,
+     "hash": "1b7c460728511792dbcc543bcc1f935defb3f49f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Startup.wav",
+     "destination": "Apps/sound/Startup.wav",
+     "size": 39086,
+     "hash": "0c2fa9550a9e44e5bfcfd31a003c27fa4262e1cc"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Steadyb.wav",
+     "destination": "Apps/sound/Steadyb.wav",
+     "size": 29272,
+     "hash": "a8ae02e3240762f8c21470c4f67c9663d2a712db"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stick%20low.wav",
+     "destination": "Apps/sound/Stick low.wav",
+     "size": 64406,
+     "hash": "ccd05444046c4de31c6eebeb3c3cccd3a3747cf6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Stop.wav",
+     "destination": "Apps/sound/Stop.wav",
+     "size": 58232,
+     "hash": "b2cd720b9dd39d668f9d43df5f062db016ffccd6"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Supply%20ass%20low.wav",
+     "destination": "Apps/sound/Supply ass low.wav",
+     "size": 84250,
+     "hash": "f54014eb1cbd92a8862c61c686f361aecbb0dc3e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Supply%20low%20err.wav",
+     "destination": "Apps/sound/Supply low err.wav",
+     "size": 83810,
+     "hash": "23ad4ef6bf58dcb31ba4e37232f0402dc6418177"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Switch%20failure.wav",
+     "destination": "Apps/sound/Switch failure.wav",
+     "size": 78958,
+     "hash": "26873d760d701f9a4caf2a737aad375a3e1a8cb9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Switch%20off.wav",
+     "destination": "Apps/sound/Switch off.wav",
+     "size": 40456,
+     "hash": "cb409da318afe1368e5d915477ea96f76cd29e4a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Temp%20failure.wav",
+     "destination": "Apps/sound/Temp failure.wav",
+     "size": 43600,
+     "hash": "d67b159f352f0606feb30769494a729d0dfda48d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Test.wav",
+     "destination": "Apps/sound/Test.wav",
+     "size": 59996,
+     "hash": "8afd9b184032375b1ee98e9d540fdb14d55fb1fb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Throttle%20failure.wav",
+     "destination": "Apps/sound/Throttle failure.wav",
+     "size": 80722,
+     "hash": "efd730c0b751a8262d9eacf94f579501d8ec4821"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Timeout.wav",
+     "destination": "Apps/sound/Timeout.wav",
+     "size": 66612,
+     "hash": "843bc2d56954e5731cbad6c7c92c4841bf391b4a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Trim%20low.wav",
+     "destination": "Apps/sound/Trim low.wav",
+     "size": 62864,
+     "hash": "d052cc463b1cf5c7ba6c6e20ed9b54222fb38e04"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Ts%20registered.wav",
+     "destination": "Apps/sound/Ts registered.wav",
+     "size": 59142,
+     "hash": "fc8d1e157f0ccf3a2f40f61daf21d101cb673751"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Turbine%20off.wav",
+     "destination": "Apps/sound/Turbine off.wav",
+     "size": 43372,
+     "hash": "966c61ba750f0cc0618b9d6c02286b6e3e280f9c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Unknown%20status%20code.wav",
+     "destination": "Apps/sound/Unknown status code.wav",
+     "size": 97700,
+     "hash": "ba69359e9cf44b634f733922c00137c51ce092fa"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Unknown%20status%20configuration.wav",
+     "destination": "Apps/sound/Unknown status configuration.wav",
+     "size": 124818,
+     "hash": "892b9b09b2b44502a843f20f224a5641506ffe1f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Unknown.wav",
+     "destination": "Apps/sound/Unknown.wav",
+     "size": 64406,
+     "hash": "88b44b6f3dc7ef58e4e4d48534eb5c01c393b121"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/User%20off.wav",
+     "destination": "Apps/sound/User off.wav",
+     "size": 69918,
+     "hash": "23a4ea2a1aecd4a4283e6f78b9f09cab5f11f30c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Wait%20acceleration.wav",
+     "destination": "Apps/sound/Wait acceleration.wav",
+     "size": 59876,
+     "hash": "542a6cce69fa559a1b11fd3db2f9e02d5516892f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Watchdog.wav",
+     "destination": "Apps/sound/Watchdog.wav",
+     "size": 37316,
+     "hash": "cef7427b1161641b7e75710a8d68e47bf3c41484"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Weak%20gas.wav",
+     "destination": "Apps/sound/Weak gas.wav",
+     "size": 68816,
+     "hash": "dfa9fda1e2499d221869cba7d865b1fbe4085441"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/Wrong%20pump.wav",
+     "destination": "Apps/sound/Wrong pump.wav",
+     "size": 72344,
+     "hash": "809411f8e2427860b776a9040b9ba95f668d3f45"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/check_switch.wav",
+     "destination": "Apps/sound/check_switch.wav",
+     "size": 91526,
+     "hash": "6e454ed5103898b61879bf2f70ea88a664e46000"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl1_critical.wav",
+     "destination": "Apps/sound/cyl1_critical.wav",
+     "size": 84984,
+     "hash": "94d5516943b47ba1bf029d7e8c60fb057c4c7f90"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl1_warning.wav",
+     "destination": "Apps/sound/cyl1_warning.wav",
+     "size": 84310,
+     "hash": "a76d1d88c4693ae29be5e25bdb44974f68226617"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl2_critical.wav",
+     "destination": "Apps/sound/cyl2_critical.wav",
+     "size": 85178,
+     "hash": "63218c83b62c3557c496d5579425e456004e1400"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl2_warning.wav",
+     "destination": "Apps/sound/cyl2_warning.wav",
+     "size": 84580,
+     "hash": "32df1ab5cad0f6799e4c119f6ffa8ec313bac791"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl3_critical.wav",
+     "destination": "Apps/sound/cyl3_critical.wav",
+     "size": 86454,
+     "hash": "97200022fb9ef99be031a10e742d583f3ea4a47c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl3_warning.wav",
+     "destination": "Apps/sound/cyl3_warning.wav",
+     "size": 86000,
+     "hash": "3f73801733e1bc8d2f9fdf9cd087be23281d10c8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl4_critical.wav",
+     "destination": "Apps/sound/cyl4_critical.wav",
+     "size": 86594,
+     "hash": "f5d52c404eec9a127fbcbcee837603fc6377875b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl4_warning.wav",
+     "destination": "Apps/sound/cyl4_warning.wav",
+     "size": 86040,
+     "hash": "9596b40fc907a97278352bfd8d5c3fbef5c76375"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl5_critical.wav",
+     "destination": "Apps/sound/cyl5_critical.wav",
+     "size": 89006,
+     "hash": "c49973cc07bc976673add2f2d60397bfdfd4b3f4"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl5_warning.wav",
+     "destination": "Apps/sound/cyl5_warning.wav",
+     "size": 88464,
+     "hash": "cb7116a0e02597c5496d3c007acbf7bdf07e66c2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl6_critical.wav",
+     "destination": "Apps/sound/cyl6_critical.wav",
+     "size": 92694,
+     "hash": "6c097c2287c468cac01ebbce8c66a223183672ee"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl6_warning.wav",
+     "destination": "Apps/sound/cyl6_warning.wav",
+     "size": 91976,
+     "hash": "503df899930fc14182d88914286164836b66988c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl7_critical.wav",
+     "destination": "Apps/sound/cyl7_critical.wav",
+     "size": 93686,
+     "hash": "7c6fa357e95f8e4cf2a0b51f09cfa012be731510"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl7_warning.wav",
+     "destination": "Apps/sound/cyl7_warning.wav",
+     "size": 93150,
+     "hash": "bc17254987269546b11d5c9182ade55571849106"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl8_critical.wav",
+     "destination": "Apps/sound/cyl8_critical.wav",
+     "size": 119306,
+     "hash": "587641f34889bfc8c6d94c62240b71995728c4bf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl8_warning.wav",
+     "destination": "Apps/sound/cyl8_warning.wav",
+     "size": 118204,
+     "hash": "69380df4ee9e7b4a223f9284b8e58948856a2b6b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl9_critical.wav",
+     "destination": "Apps/sound/cyl9_critical.wav",
+     "size": 123272,
+     "hash": "200fc8e52935dba93a6e2769bebd7710731a6f0b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/cyl9_warning.wav",
+     "destination": "Apps/sound/cyl9_warning.wav",
+     "size": 122392,
+     "hash": "b225010c9379f0c6d1435d5763a3a4bfce2076e9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ecuv_high.wav",
+     "destination": "Apps/sound/ecuv_high.wav",
+     "size": 96818,
+     "hash": "b8f6194d15634f5d4d3b1aa97b8fbfacfa302837"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ecuv_lost.wav",
+     "destination": "Apps/sound/ecuv_lost.wav",
+     "size": 123496,
+     "hash": "d47e85b793c4ab72f248c1a4ddb1d1cf4fc5f97f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ecuv_low.wav",
+     "destination": "Apps/sound/ecuv_low.wav",
+     "size": 96818,
+     "hash": "2bfefceecb50653249a7f3d85ffaa3bd1197e6b1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/egt_high.wav",
+     "destination": "Apps/sound/egt_high.wav",
+     "size": 95494,
+     "hash": "3b4351b7af5d18df90362eb1907bb62c06deb60b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/egt_low.wav",
+     "destination": "Apps/sound/egt_low.wav",
+     "size": 95052,
+     "hash": "e554de54ddd561fe24ee37c8da88d8b8bc26fba2"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/engine_stopped.wav",
+     "destination": "Apps/sound/engine_stopped.wav",
+     "size": 43156,
+     "hash": "b3e1671685c5dc02ea0f6e6ff6fa98199911af8f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fault.wav",
+     "destination": "Apps/sound/fault.wav",
+     "size": 66018,
+     "hash": "2bb0499e9da60e0e0403fea043ec9a4a66640e7f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_10%25.wav",
+     "destination": "Apps/sound/fuel_10%.wav",
+     "size": 106078,
+     "hash": "760443addbbb26053c8fba6ae2699622cb211ac9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_100%25.wav",
+     "destination": "Apps/sound/fuel_100%.wav",
+     "size": 122614,
+     "hash": "0befd9da5ee56c1f737ff1f2df331c3b486f8a19"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_20%25.wav",
+     "destination": "Apps/sound/fuel_20%.wav",
+     "size": 112252,
+     "hash": "8f3c2628405fb3b0e6140d41c739188a4dee5e39"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_25%25.wav",
+     "destination": "Apps/sound/fuel_25%.wav",
+     "size": 126582,
+     "hash": "0652d1f2bbf13f2b97a03856150e19b1f15be0e5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_30%25.wav",
+     "destination": "Apps/sound/fuel_30%.wav",
+     "size": 110708,
+     "hash": "6704033bbedbe737bc7d9fd4b1b9da5002c520f3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_40%25.wav",
+     "destination": "Apps/sound/fuel_40%.wav",
+     "size": 111150,
+     "hash": "2c475660b57eba3b361d751600e59d48821159bf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_5%25.wav",
+     "destination": "Apps/sound/fuel_5%.wav",
+     "size": 108946,
+     "hash": "028a0385282dc50eff86538638a67845314b2bfd"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_50%25.wav",
+     "destination": "Apps/sound/fuel_50%.wav",
+     "size": 111150,
+     "hash": "d56c260d6cd2420b37d81050a3fea5712267e391"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_60%25.wav",
+     "destination": "Apps/sound/fuel_60%.wav",
+     "size": 114898,
+     "hash": "2407bf3925ff2147dc19c7a39f09ed992159c3aa"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_70%25.wav",
+     "destination": "Apps/sound/fuel_70%.wav",
+     "size": 116000,
+     "hash": "e61a66184bc2c2be64f80280f1d04fe5a413964d"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_75%25.wav",
+     "destination": "Apps/sound/fuel_75%.wav",
+     "size": 130332,
+     "hash": "37d8c57575a4b708b1db593e2b5f87796cddc47a"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_80%25.wav",
+     "destination": "Apps/sound/fuel_80%.wav",
+     "size": 109164,
+     "hash": "dce068205321d874376aedd586b3715a4b5f628c"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_90%25.wav",
+     "destination": "Apps/sound/fuel_90%.wav",
+     "size": 111370,
+     "hash": "f84928d1bab5d42b901fefe5689791188f1ee486"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_critical.wav",
+     "destination": "Apps/sound/fuel_critical.wav",
+     "size": 94170,
+     "hash": "37ef2534077e229ab9abd32fc08efe9ab63038ea"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_empty.wav",
+     "destination": "Apps/sound/fuel_empty.wav",
+     "size": 85572,
+     "hash": "9f7c27c33c5f2ee423f6ddf5a659e225d4eee286"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_full.wav",
+     "destination": "Apps/sound/fuel_full.wav",
+     "size": 83810,
+     "hash": "02c997440aa85af70699655f41184abec21a8305"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/fuel_warning.wav",
+     "destination": "Apps/sound/fuel_warning.wav",
+     "size": 92628,
+     "hash": "8ce30d5b185b410fcf07ea2fc090ba3e4df63beb"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_check.wav",
+     "destination": "Apps/sound/ignition_check.wav",
+     "size": 114456,
+     "hash": "90b40b9a6557dd6dec28354cebccb99c3c2426b3"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_critical.wav",
+     "destination": "Apps/sound/ignition_critical.wav",
+     "size": 102988,
+     "hash": "de8173da42fb8e7c8232e0e19eec2cc286ea2caf"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_current.wav",
+     "destination": "Apps/sound/ignition_current.wav",
+     "size": 87556,
+     "hash": "7a830eb6dce7265c24ae22ecc2abbf2b51e97e1e"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_lost.wav",
+     "destination": "Apps/sound/ignition_lost.wav",
+     "size": 117984,
+     "hash": "3b165d920e2695d00bb2cede36dd0d6d2650ed6f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_off.wav",
+     "destination": "Apps/sound/ignition_off.wav",
+     "size": 51342,
+     "hash": "248176be54ea65165b4cda52575097c3f51565d9"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_on.wav",
+     "destination": "Apps/sound/ignition_on.wav",
+     "size": 51784,
+     "hash": "bb891591b01d546d9bdfa3c674745c576d64bd6b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/ignition_warning.wav",
+     "destination": "Apps/sound/ignition_warning.wav",
+     "size": 91306,
+     "hash": "94a16f1d757f123b20b7f72c0bf1da503c138a14"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/no_response.wav",
+     "destination": "Apps/sound/no_response.wav",
+     "size": 97258,
+     "hash": "a12cce74b90641de14b2e7ac8ccc04c796de5f59"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/pumpv_high.wav",
+     "destination": "Apps/sound/pumpv_high.wav",
+     "size": 52724,
+     "hash": "c442cfee1c9a79f04473f16e1a8f305336ad4e31"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/pumpv_low.wav",
+     "destination": "Apps/sound/pumpv_low.wav",
+     "size": 33626,
+     "hash": "b324f4fc39f1df73e50cae143daa4acdabbbbf79"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm2_high.wav",
+     "destination": "Apps/sound/rpm2_high.wav",
+     "size": 94614,
+     "hash": "ee9d330f4363007a665865e5f4adb96f32be331f"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm2_low.wav",
+     "destination": "Apps/sound/rpm2_low.wav",
+     "size": 94394,
+     "hash": "655db5f8240ec652639c20481bc4e083ee0c4dca"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_critical.wav",
+     "destination": "Apps/sound/rpm_critical.wav",
+     "size": 106976,
+     "hash": "97d21849f444ce9e556e5ed35760418014f766c8"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_high.wav",
+     "destination": "Apps/sound/rpm_high.wav",
+     "size": 77636,
+     "hash": "ec8f9dd5253173e5cb30d2e50abff9817bc8a70b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_lost.wav",
+     "destination": "Apps/sound/rpm_lost.wav",
+     "size": 70504,
+     "hash": "78407f7f0dcda09022ef33d7a3cef91bb0fcf473"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_low.wav",
+     "destination": "Apps/sound/rpm_low.wav",
+     "size": 43116,
+     "hash": "0886931e12e6196a1568cb40ede6c7ca024d39e1"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/rpm_warning.wav",
+     "destination": "Apps/sound/rpm_warning.wav",
+     "size": 52878,
+     "hash": "22f18a03ca9f3837683bba2bd0db7acbdb0aa5ef"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/sensor_lost.wav",
+     "destination": "Apps/sound/sensor_lost.wav",
+     "size": 66554,
+     "hash": "2bbabc0fca885a5e5ab7b2015d0c7b8920a1af36"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/telemetry_lost.wav",
+     "destination": "Apps/sound/telemetry_lost.wav",
+     "size": 67070,
+     "hash": "5caa00b64181c0c6f82090ffa6dc9a213ae972d5"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/sound/throttle_high.wav",
+     "destination": "Apps/sound/throttle_high.wav",
+     "size": 36790,
+     "hash": "11849491af4957e7270037595a330aebb451faf1"
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "name": {
+    "en": "Speed warning",
+    "cz": "Speed warning",
+    "de": "Speed warning",
+    "fr": "Speed warning"
+   },
+   "author": "Thomas Ekdahl",
+   "version": "2.3",
+   "hw": [
+    678,
+    679,
+    652,
+    653,
+    3857,
+    3858,
+    3859,
+    3860,
+    3861,
+    3862,
+    3863,
+    3864,
+    3865,
+    3866
+   ],
+   "releaseDate": "Thu, 31 Dec 2026 00:00:00 +0000",
+   "description": {
+    "en": "https://thomasekdahln.github.io/jeti/speedwar/docs/en.html",
+    "cz": "https://thomasekdahln.github.io/jeti/speedwar/docs/en.html",
+    "de": "https://thomasekdahln.github.io/jeti/speedwar/docs/en.html",
+    "fr": "https://thomasekdahln.github.io/jeti/speedwar/docs/en.html"
+   },
+   "previewIcon": "https://thomasekdahln.github.io/jeti/logo.png",
+   "files": [
+    {
+     "url": "https://thomasekdahln.github.io/jeti/speedwar.lc",
+     "destination": "Apps/speedwar.lc",
+     "size": 3937,
+     "hash": "842ddb990ae8de3218ba63801eaf4adfc5ca807b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/speedwar/docs/en.html",
+     "destination": "Apps/speedwar/docs/en.html",
+     "size": 1054,
+     "hash": "6612854b03bd93331d98d64df2c05c7065d1fb95"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/speedwar/docs/setup.jpg",
+     "destination": "Apps/speedwar/docs/setup.jpg",
+     "size": 41266,
+     "hash": "34a62cdc197e8583732342c3b86200121a7b863b"
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "name": {
+    "en": "Full Stop",
+    "cz": "Full Stop",
+    "de": "Full Stop",
+    "fr": "Full Stop"
+   },
+   "author": "Thomas Ekdahl",
+   "version": "0.3",
+   "hw": [
+    678,
+    679,
+    652,
+    653,
+    3857,
+    3858,
+    3859,
+    3860,
+    3861,
+    3862,
+    3863,
+    3864,
+    3865,
+    3866
+   ],
+   "releaseDate": "Thu, 31 Dec 2026 00:00:00 +0000",
+   "description": {
+    "en": "https://thomasekdahln.github.io/jeti/fullstopp/docs/en.html",
+    "cz": "https://thomasekdahln.github.io/jeti/fullstopp/docs/en.html",
+    "de": "https://thomasekdahln.github.io/jeti/fullstopp/docs/en.html",
+    "fr": "https://thomasekdahln.github.io/jeti/fullstopp/docs/en.html"
+   },
+   "previewIcon": "https://thomasekdahln.github.io/jeti/logo.png",
+   "files": [
+    {
+     "url": "https://thomasekdahln.github.io/jeti/fullstopp.lc",
+     "destination": "Apps/fullstopp.lc",
+     "size": 2659,
+     "hash": "d29fda27603186e9af97c00cd4a09824c7781c2b"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/fullstopp/docs/en.html",
+     "destination": "Apps/fullstopp/docs/en.html",
+     "size": 981,
+     "hash": "831374d0d873400070fe38295f8af56a53b48f18"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/fullstopp/docs/setup.jpg",
+     "destination": "Apps/fullstopp/docs/setup.jpg",
+     "size": 37365,
+     "hash": "f85e7327595930bba7c589aa4fcbe9184d711b6c"
+    }
+   ]
+  },
+  {
+   "id": 0,
+   "name": {
+    "en": "SensorList",
+    "cz": "SensorList",
+    "de": "SensorList",
+    "fr": "SensorList"
+   },
+   "author": "Thomas Ekdahl",
+   "version": "3.1",
+   "hw": [
+    678,
+    679,
+    652,
+    653,
+    3857,
+    3858,
+    3859,
+    3860,
+    3861,
+    3862,
+    3863,
+    3864,
+    3865,
+    3866
+   ],
+   "releaseDate": "Thu, 31 Dec 2026 00:00:00 +0000",
+   "description": {
+    "en": "https://thomasekdahln.github.io/jeti/senslist/docs/en.html",
+    "cz": "https://thomasekdahln.github.io/jeti/senslist/docs/en.html",
+    "de": "https://thomasekdahln.github.io/jeti/senslist/docs/en.html",
+    "fr": "https://thomasekdahln.github.io/jeti/senslist/docs/en.html"
+   },
+   "previewIcon": "https://thomasekdahln.github.io/jeti/logo.png",
+   "files": [
+    {
+     "url": "https://thomasekdahln.github.io/jeti/senslist.lc",
+     "destination": "Apps/senslist.lc",
+     "size": 4517,
+     "hash": "16b9f139d12efab13b2633a27c1a73a58089c0ca"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/senslist/docs/en.html",
+     "destination": "Apps/senslist/docs/en.html",
+     "size": 467,
+     "hash": "54def6cd6d063865539cc5a40675bde6b21e4f69"
+    },
+    {
+     "url": "https://thomasekdahln.github.io/jeti/senslist/docs/setup.jpg",
+     "destination": "Apps/senslist/docs/setup.jpg",
+     "size": 33755,
+     "hash": "384c984ec0f9e58aef45876f8e195e5106c5af2e"
+    }
+   ]
+  }
+ ]
+}

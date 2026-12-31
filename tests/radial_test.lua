@@ -306,8 +306,31 @@ end)
 test("throttle: idle, throttle bursts, planned stop and no throttle control are silent", function()
     flying({throttle = true}); set(6, 1100); run(60)
     for _ = 1, 10 do GAS.value = 1; run(3); GAS.value = -1; run(3) end
-    GAS.value = 1; IGN.value = -1; run(8); set(6, 0); run(60); silent("with throttle")
+    GAS.value = -1; IGN.value = -1; run(1); GAS.value = 1; run(7); set(6, 0); run(60); silent("with throttle")
     flying(); GAS.value = 1; set(6, 1100); run(60); silent("not selected")
+end)
+
+test("ignition: switched off with the throttle up is told once, at idle it is silent", function()
+    flying({throttle = true}); GAS.value = 0; IGN.value = -1; run(1); set(6, 0); run(60)
+    eq("message", count("msg", "Ignition switched off, throttle 50%"), 1); eq("sound", count("snd", "ignition_off"), 1); eq("all", count("msg"), 1); eq("vibration", count("vib"), 1)
+    flying({throttle = true}); GAS.value = -0.7; IGN.value = -1; run(1); set(6, 0); run(60); silent("idle, 15 percent")
+    flying(); GAS.value = 1; IGN.value = -1; run(1); set(6, 0); run(60); silent("no throttle selected")
+end)
+
+test("ignition: switched on with the throttle up, but only when the engine stands still", function()
+    start({throttle = true}); temps(20); set(6, 0); IGN.value = -1; GAS.value = 1; run(5); silent("off")
+    IGN.value = 1; run(20); eq("message", count("msg", "Ignition on, throttle 100%"), 1); eq("sound", count("snd", "throttle_high"), 1); eq("all", count("msg"), 1)
+    start({throttle = true}); temps(20); set(6, 0); IGN.value = -1; GAS.value = -1; run(5); IGN.value = 1; run(20); silent("at idle")
+    start({throttle = true}); temps(20); set(6, 0); GAS.value = 1; run(20); silent("already on at the start of the app")
+    flying({throttle = true}); GAS.value = 1; IGN.value = -1; run(0.4); IGN.value = 1; run(20); eq("in flight", count("snd", "throttle_high"), 0)
+end)
+
+test("ignition: left on after the engine stopped is told three times, not before start or without the model", function()
+    start(); temps(20); set(6, 0); run(900); silent("before the first start")
+    flying(); IGN.value = -1; set(6, 0); run(5); temps(60); run(900); silent("switched off")
+    IGN.value = 1; run(170); silent("not yet"); run(15); eq("first", count("snd", "ignition_on"), 1); run(1200); eq("three", count("snd", "ignition_on"), 3)
+    IGN.value = -1; run(5); IGN.value = 1; run(185); eq("again", count("snd", "ignition_on"), 4)
+    temps(nil); set(6, nil); run(900); eq("model off", count("snd", "ignition_on"), 4)
 end)
 
 test("ignition symbol: green when on, grey when off, hidden without a switch", function()
@@ -357,7 +380,7 @@ test("switch off and on again right before the stop is planned", function()
 end)
 
 test("heat soak is silent for 10 minutes even if the switch is turned on again", function()
-    flying(); IGN.value = -1; set(6, 0); run(5); IGN.value = 1; temps(145); run(590); silent("soak")
+    flying(); IGN.value = -1; set(6, 0); run(5); IGN.value = 1; temps(145); run(590); eq("soak", count("snd", "cyl"), 0); eq("only the ignition left on", count("msg"), count("msg", "Ignition still on"))
     run(20); eq("active after", count("snd", "cyl1_critical"), 1)
 end)
 
@@ -726,7 +749,7 @@ test("every sound the app can ask for is in the common folder", function()
         local f = realOpen("sound/" .. name .. ".wav", "rb"); assert(f, "missing " .. name)
         eq("format", f:read(4), "RIFF"); f:close(); n = n + 1
     end
-    eq("sounds", n, 33)
+    eq("sounds", n, 36)
 end)
 
 test("random data: no script fault", function()

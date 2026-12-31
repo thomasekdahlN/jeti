@@ -40,6 +40,9 @@ Monitors the temperature of every cylinder, the RPM and the ignition battery on 
 | High RPM | Above the warning or critical limit for 2 seconds | Critical |
 | Low RPM | Below the low limit for 2 seconds while the engine runs | ✅ |
 | Engine not responding | Throttle at 70% or more for 5 seconds, but the RPM stays too low. Only with a throttle control selected | ✅ |
+| Ignition switched off | The ignition is switched off while the engine runs with the throttle at 20% or more. Only with a throttle control selected | ✅ |
+| Throttle high | The ignition is switched on with the throttle at 20% or more while the engine is not running. Only with a throttle control selected | ✅ |
+| Ignition still on | The ignition has been on for 3 minutes after the engine stopped. Repeated every 3 minutes, up to 3 times | – |
 | Engine stopped | The engine stops without the ignition switch being turned off | ✅ |
 | Ignition battery low | For 5 seconds below the warning voltage of the battery type, or 80% of the capacity used | ✅ |
 | Ignition battery critical | For 5 seconds below the lowest voltage of the battery type, or 90% of the capacity used | ✅ |
@@ -48,7 +51,7 @@ Monitors the temperature of every cylinder, the RPM and the ignition battery on 
 | Sensor lost | A sensor gives no valid data for 5 seconds | RPM sensor |
 | Telemetry lost | All sensors are lost. Repeated up to 5 times | ✅ |
 
-Critical temperature, RPM and battery alarms repeat every 30 seconds for as long as they last, and so do low RPM and "Engine not responding". The others are given once. Every alarm is also a transmitter message, which Jeti writes to the flight log.
+Critical temperature, RPM and battery alarms repeat every 30 seconds for as long as they last, and so do low RPM and "Engine not responding". The others are given once, except "Ignition still on". Every alarm is also a transmitter message, which Jeti writes to the flight log.
 
 After a planned stop, temperature alarms wait 10 minutes, because the cylinders get warmer for a while when the engine stops.
 
@@ -90,6 +93,7 @@ The app works without it. With the throttle selected, it knows what you ask the 
 
 - **Engine not responding** warns when the throttle is high but the engine does not follow.
 - The messages for a stopped or too slow engine include the throttle position, for example "Engine stopped, throttle 45%". This is written to the flight log and helps you find the cause afterwards.
+- **Ignition switched off** and **Throttle high** warn if you use the ignition switch with the throttle up, which is probably a mistake.
 - **A thin line along the left edge** of the full window follows the stick, with full throttle at the top. It turns red when the engine does not follow, and grey when the ignition is off.
 
 Full throttle must read as high. If your stick works the other way, reverse it when you select it.

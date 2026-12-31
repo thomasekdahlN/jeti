@@ -32,6 +32,9 @@ local TEMP_HYST, RPM_HYST, LOW_HYST = 3, 200, 50
 
 local POWER_HOLD    = 5000    -- High throttle this long without the rpm for it = not responding
 local POWER_THROTTLE = 70     -- High throttle, in percent
+local IDLE_THROTTLE  = 20     -- Switching the ignition with more throttle than this is probably a mistake
+local LEFT_ON_TIME   = 180000 -- Ignition still on this long after the engine stopped, also time between repeats
+local LEFT_ON_MAX    = 3
 
 -- Limits: 1 normal from, 2 warning, 3 critical (C), 4 low, 5 warning, 6 critical (rpm),
 -- 7 lowest rpm at high throttle (only used if a throttle control is selected).
@@ -47,8 +50,9 @@ local BATT_USED      = {80, 90} -- Percent of the capacity used: warning, critic
 local EV_LOW, EV_STOPPED, EV_OFFLINE, EV_CYL_LOST, EV_RPM_LOST, EV_SWITCH, EV_POWER = 11, 12, 13, 13, 23, 24, 25
 -- (EV_CYL_LOST + cylinder = 14-22)
 local EV_BATT, EV_BATT_LOST, EV_AMPS, EV_BATT_TYPE = 26, 27, 28, 29
-local EV_ORDER = {12, 10, 11, 25, 26, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 23, 14, 15, 16, 17, 18, 19, 20, 21, 22,
-    27, 28, 24, 29} -- Most serious first, every event once
+local EV_IGN_OFF, EV_IGN_ON, EV_LEFT_ON = 30, 31, 32
+local EV_ORDER = {12, 10, 11, 25, 30, 31, 26, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 23, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+    27, 28, 24, 29, 32} -- Most serious first, every event once
 local WARNING, CRITICAL = 1, 2
 
 -- Settings
@@ -93,6 +97,8 @@ local offlineCount, offlineAt
 local soundUntil, soundSeverity
 local lastRun, faultAt = false, false
 local ignitionOn              -- Ignition switch position, nil if no switch is selected
+local wasOn                   -- The same one cycle earlier
+local hasRun, leftSince, leftCount -- For the ignition left on after the engine stopped
 
 -- Setup menu and graphics, only created when they are used
 local menu                    -- Lists while the setup menu is open
@@ -239,6 +245,7 @@ local function resetState()
     running, switchOff, alarmsOn = false, false, true
     startSince, stopSince, lowSince, switchOffAt, soakSince = false, false, false, false, false
     lowSaidAt, powerSince, powerSaidAt, throttlePos = false, false, false, nil
+    wasOn, hasRun, leftSince, leftCount = nil, false, false, 0
     offlineCount, offlineAt = 0, false
     soundUntil, soundSeverity = false, 0
     resetBattery()
@@ -294,6 +301,33 @@ local function readSensors(now)
                 end
             end
         end
+    end
+end
+
+----------------------------------------------------------------------
+-- The ignition switched with the throttle up, or left on so it empties the ignition battery.
+-- A switch that is already on when the app starts is not a change.
+local function checkIgnition(now)
+    local volts = battValue[1]
+
+    if(throttlePos and throttlePos >= IDLE_THROTTLE) then
+        if(running and wasOn and ignitionOn == false) then
+            event[EV_IGN_OFF] = CRITICAL
+        elseif(not running and wasOn == false and ignitionOn) then
+            event[EV_IGN_ON] = CRITICAL
+        end
+    end
+    wasOn  = ignitionOn
+    hasRun = hasRun or running
+
+    -- No telemetry or no voltage: the model or the ignition battery is already disconnected
+    if(running or not hasRun or not ignitionOn or validCount == 0 or (volts and volts < 1)) then
+        leftSince, leftCount = false, 0
+    elseif(not leftSince) then
+        leftSince = now
+    elseif(leftCount < LEFT_ON_MAX and passed(leftSince, now, LEFT_ON_TIME)) then
+        leftSince, leftCount = now, leftCount + 1
+        event[EV_LEFT_ON] = WARNING
     end
 end
 
@@ -617,6 +651,12 @@ local function describe(ev, severity)
         return "RPM sensor lost", "rpm_lost"
     elseif(ev == EV_SWITCH) then
         return "Check ignition switch setup", "check_switch"
+    elseif(ev == EV_IGN_OFF) then
+        return "Ignition switched off" .. gas, "ignition_off"
+    elseif(ev == EV_IGN_ON) then
+        return "Ignition on" .. gas, "throttle_high"
+    elseif(ev == EV_LEFT_ON) then
+        return "Ignition still on", "ignition_on"
     elseif(ev == EV_BATT) then
         return string.format("Ignition battery %s: %s", severity == CRITICAL and "critical" or "low", batteryText()), "ignition_" .. word
     elseif(ev == EV_BATT_LOST) then
@@ -703,6 +743,7 @@ local function loopBody(now)
     throttlePos = readThrottle()
 
     readSensors(now)
+    checkIgnition(now)
     updateEngine(now)
     checkPower(now)
     checkBattery(now)

@@ -26,7 +26,7 @@
       <rect x="312" y="302" width="112" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
       <text x="368" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Sensor list</text>
       <rect x="434" y="302" width="112" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
-      <text x="490" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">208 sounds</text>
+      <text x="490" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">211 sounds</text>
       <rect x="560" y="36" width="330" height="308" rx="16" fill="#05080f" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.16"/>
       <text x="725" y="68" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Turbines</text>
       <text x="725" y="90" text-anchor="middle" font-size="14" fill="#cdd6f4">RPM, EGT, pump, fuel and ECU battery</text>
