@@ -92,6 +92,7 @@ local validCount, configured
 local offlineCount, offlineAt
 local soundUntil, soundSeverity
 local lastRun, faultAt = false, false
+local ignitionOn              -- Ignition switch position, nil if no switch is selected
 
 -- Setup menu and graphics, only created when they are used
 local menu                    -- Lists while the setup menu is open
@@ -688,9 +689,16 @@ end
 ----------------------------------------------------------------------
 -- One cycle of sensor reading and alarm processing (called through pcall from loop)
 local function loopBody(now)
-    local silent
+    local silent, info
 
-    switchOff = isOff(ignitionSwitch)
+    switchOff  = isOff(ignitionSwitch)
+    ignitionOn = nil
+    if(ignitionSwitch) then
+        info = system.getSwitchInfo(ignitionSwitch)
+        if(info and info.assigned ~= false and type(info.value) == "number") then
+            ignitionOn = not switchOff
+        end
+    end
     alarmsOn  = not isOff(alarmSwitch)
     throttlePos = readThrottle()
 
@@ -742,6 +750,8 @@ end
 ----------------------------------------------------------------------
 -- Graphics. The telemetry canvas is 319 x 159 on the DC/DS-24.
 ----------------------------------------------------------------------
+local IGNITION = RPM + 1      -- Place of the ignition symbol among the shapes
+local SPARK = {21, 5, 11, 17, 17, 17, 13, 28, 25, 14, 18, 14, 21, 5} -- Lightning, beside the RPM text
 local CX, CY = 212, 78        -- Center of the engine, CY depends on the number of cylinders
 -- Cylinder outline from the crankcase and out: distance, half width, ...
 local PROFILE = {22, 11, 28, 11, 28, 18, 31, 18, 31, 16, 35, 16, 35, 19, 38, 19, 38, 16, 42, 16, 42, 19, 45, 19,
@@ -852,6 +862,12 @@ local function buildShapes()
         shape:addPoint(CX + 26 * math.cos(math.rad(deg)), CY + 26 * math.sin(math.rad(deg)))
     end
     list[RPM] = shape
+
+    shape = lcd.renderer()
+    for i = 1, #SPARK, 2 do
+        shape:addPoint(SPARK[i], SPARK[i + 1])
+    end
+    list[IGNITION] = shape
     shapes, layout = list, pos
 end
 
@@ -957,14 +973,44 @@ local function batteryLabel()
 end
 
 ----------------------------------------------------------------------
+-- The throttle stick as a thin line along the left edge, full throttle at the top. Grey when the
+-- ignition is off, red when the engine does not follow the throttle.
+local function drawThrottle()
+    local height = throttlePos * 158 // 100
+
+    lcd.setColor(205, 205, 205)
+    lcd.drawFilledRectangle(0, 0, 4, 158)
+    if(switchOff) then
+        lcd.setColor(150, 150, 150)
+    elseif(powerSince and passed(powerSince, lastRun, POWER_HOLD)) then
+        lcd.setColor(215, 25, 25)
+    else
+        setTextColor()
+    end
+    if(height > 0) then
+        lcd.drawFilledRectangle(0, 158 - height, 4, height)
+    end
+end
+
+----------------------------------------------------------------------
 local function drawFull()
+    local left   = throttlePos and 8 or 0 -- Room for the throttle line
+    local middle = 50 + left // 2
+
     if(not shapes) then
         buildShapes()
     end
 
+    if(throttlePos) then
+        drawThrottle()
+    end
+    if(ignitionOn ~= nil) then -- Position of the switch: green is on, grey is off
+        if(ignitionOn) then lcd.setColor(10, 140, 60) else lcd.setColor(190, 190, 190) end
+        shapes[IGNITION]:renderPolygon()
+    end
     setTextColor()
-    drawCentered(50, 18, "RPM", FONT_MINI)
-    drawRpm(0, 28, 100)
+    drawCentered(middle, 18, "RPM", FONT_MINI)
+    drawRpm(left, 28, 100 - left)
     if(sensorId(RPM) ~= 0) then
         drawMax(RPM, 32, 73)
         lcd.drawLine(32, 90, 34, 94)
@@ -972,11 +1018,11 @@ local function drawFull()
         lcd.drawText(39, 86, number(lowRpm), FONT_MINI)
     end
     if(hasBattery()) then
-        drawCentered(50, 112, stateText(), FONT_BOLD)
-        drawCentered(50, 130, batteryLabel(), FONT_MINI)
-        drawBattery(0, 138, 100, 20, FONT_BOLD)
+        drawCentered(middle, 112, stateText(), FONT_BOLD)
+        drawCentered(middle, 130, batteryLabel(), FONT_MINI)
+        drawBattery(left, 138, 100 - left, 20, FONT_BOLD)
     else
-        drawCentered(50, 132, stateText(), FONT_BOLD)
+        drawCentered(middle, 132, stateText(), FONT_BOLD)
     end
 
     for i = 1, cylinders do
@@ -1324,4 +1370,4 @@ local function init()
     collectgarbage()
 end
 
-return {init = init, loop = loop, author = "Thomas Ekdahl", version = "1.1", name = "Radial Dashboard"}
+return {init = init, loop = loop, author = "Thomas Ekdahl", version = "1.2", name = "Radial Dashboard"}

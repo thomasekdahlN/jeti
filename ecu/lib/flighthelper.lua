@@ -25,7 +25,8 @@ local PUMP_RISE       = 1.15 -- Warn when the last three runs are this much abov
 local PUMP_DELAY      = 8    -- Seconds from the summary to the pump message, so both can be read
 
 -- Read by the telemetry windows. The peak values are kept until the next start.
-local flight = {running = false, seconds = 0, maxRpm = false, maxEgt = false, fuelMinutes = false}
+local flight = {running = false, seconds = 0, maxRpm = false, maxEgt = false, fuelMinutes = false,
+                slow = false} -- slow = the turbine does not follow the throttle
 
 local startAt, stopAt, startedAt = false, false, 0
 local maxPump, powerRpm, powerPump = false, 0, false
@@ -58,6 +59,7 @@ function flighthelper.reset()
     flight.maxRpm, flight.maxEgt = false, false
     startAt, stopAt = false, false
     throttleAt, throttleSaidAt = false, false
+    flight.slow = false
     pumpText = false
 end
 
@@ -174,12 +176,16 @@ end
 local function notResponding(now, rpm, limits, throttle)
     if(not throttle or throttle < HIGH_THROTTLE or type(limits.power) ~= "number"
         or rpm < limits.low.value or rpm >= limits.power) then
-        throttleAt = false
+        throttleAt  = false
+        flight.slow = false
     elseif(not throttleAt) then
         throttleAt = now
-    elseif(now - throttleAt >= THROTTLE_HOLD and (not throttleSaidAt or now - throttleSaidAt >= THROTTLE_REPEAT)) then
-        throttleSaidAt = now
-        return true
+    elseif(now - throttleAt >= THROTTLE_HOLD) then
+        flight.slow = true
+        if(not throttleSaidAt or now - throttleSaidAt >= THROTTLE_REPEAT) then
+            throttleSaidAt = now
+            return true
+        end
     end
     return false
 end
@@ -214,6 +220,7 @@ function flighthelper.update(now, sensors, config, stopped, throttle)
     end
 
     if(stopped or flighthelper.isStopRpm(rpm, limits.low.value)) then
+        throttleAt, flight.slow = false, false
         if(not stopAt) then
             stopAt = now
         elseif(now - stopAt >= STOP_HOLD) then

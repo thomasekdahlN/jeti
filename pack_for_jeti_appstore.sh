@@ -2,7 +2,7 @@
 #
 # Package all apps for the Jeti App Store.
 #
-# The .lc files are compiled with Jeti Studio (they must match the Jeti Lua build), so this script
+# The .lc files must be compiled first, see README.md (they must match the Jeti Lua build), so this script
 # only packages them. It refuses to run when a required .lc file is missing or older than its .lua
 # source, because the source files are removed from the package and a stale .lc would silently
 # ship old code.
@@ -15,10 +15,10 @@ problems=0
 
 check() {
     if [ ! -f "$1.lc" ]; then
-        echo "ERROR: $1.lc is missing - compile $1.lua with Jeti Studio"
+        echo "ERROR: $1.lc is missing - compile $1.lua"
         problems=1
     elif [ "$1.lua" -nt "$1.lc" ]; then
-        echo "ERROR: $1.lc is older than $1.lua - recompile it with Jeti Studio"
+        echo "ERROR: $1.lc is older than $1.lua - recompile it"
         problems=1
     fi
 }

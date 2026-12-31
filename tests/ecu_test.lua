@@ -589,6 +589,62 @@ test("throttle without response is announced", function()
     silent("idle")
 end)
 
+test("switched off with the throttle up is told once, a planned stop is silent", function()
+    for _, position in ipairs({0.5, -1}) do
+        warm("kingtech", "kingtechg1", {turbineOffSwitch = "t", throttleInput = "s"})
+        switches.t = {value = 1, assigned = true}
+        switches.s = {value = position, assigned = true, mode = "P"}
+        run(10)
+        silent("switch on")
+        switches.t.value = -1
+        run(1)
+        stopped()
+        run(60)
+        assert(count("Turbine switched off, throttle 75%%") == (position == 0.5 and 1 or 0), dump())
+        assert(count("SND Turbine off") == (position == 0.5 and 1 or 0), dump())
+    end
+end)
+
+test("throttle line follows the stick, and shows switched off and not following", function()
+    local bars, real = {}, lcd.drawFilledRectangle
+    lcd.drawFilledRectangle = function(x, y, w, h) if(w == 4) then bars[#bars + 1] = {y, h} end real(x, y, w, h) end
+    local ok, err = pcall(function()
+        warm(nil, nil, {throttleInput = "s"})
+        for _, c in ipairs({{-1, false}, {0, 66}, {1, 133}}) do
+            switches.s = {value = c[1], assigned = true, mode = "P"}
+            run(1)
+            bars = {}
+            draw(1, 319, 159)
+            assert(bars[1][1] == 26 and bars[1][2] == 133, "track")
+            assert((bars[2] and bars[2][2] or false) == c[2], tostring(bars[2] and bars[2][2]))
+            assert(not bars[2] or bars[2][1] + bars[2][2] == 159, "bottom")
+        end
+        warm()
+        bars = {}
+        draw(1, 319, 159)
+        assert(#bars == 0, "no throttle selected")
+    end)
+    lcd.drawFilledRectangle = real
+    assert(ok, err)
+end)
+
+test("switch symbol: green when on, grey when off, hidden without a switch", function()
+    local color, seen, real = "", {}, lcd.setColor
+    lcd.setColor = function(r, g, b, ...) color = r .. "," .. g .. "," .. b; seen[color] = (seen[color] or 0) + 1; real(r, g, b, ...) end
+    local ok, err = pcall(function()
+        for _, c in ipairs({{1, 1, 0}, {-1, 0, 1}, {false, 0, 0}}) do
+            warm("kingtech", "kingtechg1", c[1] and {turbineOffSwitch = "t"} or nil)
+            if(c[1]) then switches.t = {value = c[1], assigned = true} end
+            run(1)
+            seen = {}
+            draw(1, 319, 159)
+            assert((seen["10,140,60"] or 0) == c[2] and (seen["190,190,190"] or 0) == c[3], tostring(c[1]))
+        end
+    end)
+    lcd.setColor = real
+    assert(ok, err)
+end)
+
 test("run timer, fuel time left and flight summary", function()
     warm()
     for i = 1, 180 do

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Jeti telemetry dashboards" width="100%">
+<img src="assets/banner.svg" alt="Jeti telemetry dashboards for turbines and radial engines, with voice alarms, battery monitoring, speed warnings, full stop and sensor list" width="100%">
 
 <p>
   <img alt="Lua 5.3" src="https://img.shields.io/badge/Lua-5.3-2C2D72?style=for-the-badge&logo=lua&logoColor=white">
@@ -12,6 +12,8 @@
 </div>
 
 Engine monitoring apps for Jeti DC/DS transmitters. They follow the **silent cockpit** principle: no sound, vibration or message while everything is normal, so when an app speaks, it matters.
+
+**[Install with Jeti Studio ↓](#-install-with-jeti-studio)**
 
 ## ✈️ The apps
 
@@ -34,22 +36,6 @@ Temperature of every cylinder, RPM and ignition battery for radial engines with 
 ## 🔊 Only the sounds?
 
 All 208 voice files are in the [`sound/`](sound) folder. Download them as [jeti-sounds.zip](jeti-sounds.zip) to use them in your own alarms, without installing any app.
-
-## 📥 Install with Jeti Studio
-
-Jeti Studio can install and update the apps directly from this repository:
-
-1. Open Jeti Studio and go to **File → Configuration**, to the list of app sources.
-2. Add this on a **new line** below the existing address:
-
-   ```text
-   https://thomasekdahln.github.io/jeti/Apps.json
-   ```
-
-3. Connect the transmitter and open the list of Lua apps. The apps from this repository are at the bottom of the list.
-4. Install the app you want, then add it on the transmitter under Applications → User Applications.
-
-You can also copy the files by hand, see the page for each app.
 
 ## 🧰 Smaller helpers
 
@@ -94,7 +80,7 @@ To add an app:
 To publish a new version:
 
 1. Raise the version in the `.lua` file and in `Apps.csv`.
-2. Compile the changed `.lua` files, including those in `ecu/lib/`, to `.lc` with Jeti Studio.
+2. Compile the changed `.lua` files, including those in `ecu/lib/`, to `.lc`. On a Mac or PC you can use [jeti-lc](https://github.com/davidmcq137/JetiLuaTest#jeti-lc-making-lc-files), an independent tool.
 3. Run `python3 make_apps_json.py`. It writes `Apps.json` with the address, size and checksum of every file. It stops if a compiled file is missing or older than its source.
 4. Commit and push `Apps.json` **together with** the `.lc` files and everything else that changed. Jeti Studio compares checksums, so they must match.
 
@@ -103,3 +89,19 @@ If a sound changed, also run `python3 make_apps_json.py --sounds` to update `jet
 GitHub Pages must be turned on once: **Settings → Pages → Deploy from a branch → master → / (root)**.
 
 For Jeti's own app list, `pack_for_jeti_appstore.sh` builds the archive to send to Jeti.
+
+## 📥 Install with Jeti Studio
+
+Jeti Studio can install and update the apps directly from this repository:
+
+1. Open Jeti Studio and go to **File → Configuration**, to the list of app sources.
+2. Add this on a **new line** below the existing address:
+
+   ```text
+   https://thomasekdahln.github.io/jeti/Apps.json
+   ```
+
+3. Connect the transmitter and open the list of Lua apps. The apps from this repository are at the bottom of the list.
+4. Install the app you want, then add it on the transmitter under Applications → User Applications.
+
+You can also copy the files by hand, see the page for each app.

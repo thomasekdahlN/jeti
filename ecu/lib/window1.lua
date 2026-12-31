@@ -188,10 +188,31 @@ function window.small(width, height)
 end
 
 ----------------------------------------------------------------------
+-- The throttle stick as a thin line along the left edge, full throttle at the top. Grey when the
+-- turbine switch is off, red when the turbine does not follow the throttle.
+local function drawThrottle(top, height, state)
+    local length = state.throttle * height // 100
+
+    drawh.setColor(drawh.GREY)
+    lcd.drawFilledRectangle(0, top, 4, height)
+    if(state.switchOff) then
+        lcd.setColor(150, 150, 150)
+    elseif(flighth.state().slow) then
+        drawh.setColor(drawh.RED)
+    else
+        drawh.setTextColor()
+    end
+    if(length > 0) then
+        lcd.drawFilledRectangle(0, top + height - length, 4, length)
+    end
+end
+
+----------------------------------------------------------------------
 function window.full(width, height)
     local sensorID, sensors, config, state = getState()
     local flight = flighth.state()
     local pump, rpm2
+    local left = state.throttle and 8 or 0 -- Room for the throttle line
 
     if(not lcd.renderer or width < 300 or height < 150) then
         return window.small(width, height)
@@ -222,8 +243,18 @@ function window.full(width, height)
         drawh.centered(width // 2, 80, "RPM2", FONT_MINI)
         drawh.centered(width // 2, 94, string.format("%.0f", math.min(rpm2.value, 99999)), FONT_BOLD)
     end
+    if(state.switchOn ~= nil) then -- Smaller if RPM2 needs the room
+        if(rpm2 and rpm2.value > 0) then
+            drawh.spark(width // 2, 58, 15, state.switchOn)
+        else
+            drawh.spark(width // 2, 66, 26, state.switchOn)
+        end
+    end
 
-    drawBars(sensors, config, 0, 111, width, 22, 4, FONT_BOLD, true)
+    drawBars(sensors, config, left, 111, width - left, 22, 4, FONT_BOLD, true)
+    if(state.throttle) then
+        drawThrottle(26, 133, state)
+    end
 end
 
 return window

@@ -310,6 +310,30 @@ test("throttle: idle, throttle bursts, planned stop and no throttle control are 
     flying(); GAS.value = 1; set(6, 1100); run(60); silent("not selected")
 end)
 
+test("ignition symbol: green when on, grey when off, hidden without a switch", function()
+    local function symbol() local _, p = draw(1); return p end
+    local function count1(p, color) local _, n = p:gsub(color, ""); return n end
+    flying(); local on = symbol()
+    IGN.value = -1; run(1); local off = symbol()
+    eq("green", count1(on, "10,140,60") - count1(off, "10,140,60"), 1)
+    eq("grey", count1(off, "190,190,190") - count1(on, "190,190,190"), 1)
+    flying({noSwitch = true}); local none = symbol()
+    eq("hidden", count1(on, "10,140,60") - count1(none, "10,140,60"), 1); eq("no grey", count1(none, "190,190,190"), count1(on, "190,190,190"))
+end)
+
+test("throttle: line follows the stick, grey when off and red when the engine does not follow", function()
+    local bars, real = {}, lcd.drawFilledRectangle
+    lcd.drawFilledRectangle = function(x, y, w, h) real(x, y, w, h); if(w == 4) then bars[#bars + 1] = {y, h, polygons[#polygons]} end end
+    local ok, err = pcall(function()
+        flying({throttle = true}); GAS.value = -1; run(1); draw(1); eq("only the track", #bars, 1)
+        GAS.value = 0; run(1); bars = {}; draw(1); eq("half", bars[2][2], 79); eq("top", bars[2][1], 79)
+        GAS.value = 1; set(6, 2400); run(8); bars = {}; draw(1); eq("full", bars[2][2], 158); eq("red", bars[2][3], "215,25,25")
+        IGN.value = -1; run(1); bars = {}; draw(1); eq("off", bars[2][3], "150,150,150")
+        flying(); bars = {}; draw(1); eq("no throttle", #bars, 0)
+    end)
+    lcd.drawFilledRectangle = real; assert(ok, err)
+end)
+
 test("throttle: position in the engine stop message, one-way control, odd values", function()
     flying({throttle = true}); GAS.value = -0.1; set(6, 0); run(5); eq("stop", count("msg", "Engine stopped, throttle 45%"), 1)
     flying({throttle = true}); GAS.value, GAS.mode = 0.45, "PC"; set(6, 0); run(5); eq("one-way", count("msg", "Engine stopped, throttle 45%"), 1)
@@ -454,7 +478,7 @@ test("full window: right colors, values and texts in every state", function()
     run(5); assert(draw(1):find("RUNNING"))
     set(1, 89); set(2, 90); set(3, 130); set(4, 140); set(5, nil); set(6, 4800); run(6)
     t, p = draw(1)
-    assert(p:find("^255,200,0 35,105,225 10,140,60 255,200,0 215,25,25"), p)
+    assert(p:find("^10,140,60 255,200,0 35,105,225 10,140,60 255,200,0 215,25,25"), p)
     assert(p:find("150,150,150 60,60,60$"), p) -- lost cylinder grey, then crankcase
     assert(t:find("4800") and not t:find("HOTTEST") and t:find("|?|", 1, true), t)
     set(6, 0); IGN.value = -1; run(3); assert(draw(1):find("IGN OFF"))
@@ -641,7 +665,7 @@ test("1 to 9 cylinders: alarms, windows and setup follow the number", function()
     for n = 1, 9 do
         flying({count = n}); detected(); silent("normal flight " .. n)
         local t, p = draw(1)
-        local _, green = p:gsub("10,140,60", ""); eq("cylinders drawn", green, n)
+        local _, green = p:gsub("10,140,60", ""); eq("cylinders drawn, and the ignition symbol", green, n + 1)
         for c = 1, 9 do eq("number " .. c .. " of " .. n, ("|" .. t .. "|"):find("|" .. c .. "|", 1, true) ~= nil, c <= n) end
         _, p = draw(2); _, green = p:gsub("10,140,60", ""); eq("small window", green, n)
         local f = openForm()
@@ -653,7 +677,7 @@ end)
 
 test("text and outlines of neighbours do not overlap with 1 to 9 cylinders", function()
     for n = 1, 9 do
-        start({count = n, battery = "lipo-2s", capacity = 5000}); set(20, 7.9); set(21, 1234); set(22, 1.2); for c = 1, 9 do set(sensorOf(c), 100 + c) end; set(6, 0); run(1)
+        start({count = n, battery = "lipo-2s", capacity = 5000, throttle = n % 2 == 1}); GAS.value = 0.5; set(20, 7.9); set(21, 1234); set(22, 1.2); for c = 1, 9 do set(sensorOf(c), 100 + c) end; set(6, 0); run(1)
         local boxes, real = {}, lcd.drawText
         lcd.drawText = function(x, y, s, font)
             real(x, y, s, font); boxes[#boxes + 1] = {x, y + 2, x + #s * DIGIT[font], y + HEIGHT[font] - 2, s}

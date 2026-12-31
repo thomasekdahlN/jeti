@@ -10,7 +10,7 @@
 -- # Can be used and changed non commercial, but feel free to send us changes back to be incorporated in the main code.
 -- # If using parts of this project elsewhere, please give me credit for it
 -- #                       
--- # Version: 4.1
+-- # Version: 4.2
 -- ############################################################################# 
 
 local loadh      = require "ecu/lib/loadhelper"
@@ -36,6 +36,7 @@ local OFFLINE_AUDIO = {enable = true, file = "Ecu converter offline.wav"}
 local DROPOUT_SECONDS = 3         -- a shorter telemetry gap keeps the last value and gives no alarm
 local START_GRACE     = 30        -- no alarms this long after power on, the ECU is starting up
 local RETURN_GRACE    = 3         -- the same when telemetry comes back while the turbine runs
+local SWITCH_THROTTLE = 20        -- switched off in flight above this throttle, in percent = probably a mistake
 local SWITCH_CHECK    = 15        -- turbine still running this long after its switch was turned off = wrong setup
 -- Optional sensors that are reported if they stop working while the turbine runs
 local LOST_AUDIO = {
@@ -46,6 +47,7 @@ local LOST_AUDIO = {
 }
 local THROTTLE_AUDIO = {enable = true, file = "no_response.wav"}
 local SWITCH_AUDIO   = {enable = true, file = "check_switch.wav"}
+local OFF_AUDIO      = {enable = true, file = "Turbine off.wav"}
 
 -- Monotonic seconds since the transmitter started. system.getTime() is the wall clock and jumps
 -- when the date/time is changed, which would stretch or cut the alarm cooldown windows.
@@ -139,6 +141,9 @@ local sensorState = {
     allOnline = false,
     hadFullSignal = false,
     quiet = false,     -- true while the turbine is stopped on purpose
+    switchOff = false, -- true while the turbine off switch is off
+    switchOn = nil,    -- position of the turbine off switch, nil if none is selected
+    throttle = nil,    -- percent, nil if it is not known
     offlineAlerts = 0, -- offline warnings given since the ECU was last online
     configError = false -- true when a sensor is selected but the configuration is unusable (no monitoring)
 }
@@ -873,6 +878,22 @@ local function readThrottle()
 end
 
 ----------------------------------------------------------------------
+-- A planned stop is done at low throttle. Switched off with the throttle up in a running turbine is
+-- probably a mistake, so it is told once.
+local function warnSwitchedOff()
+    if(not flighth.state().running or not throttlePos or throttlePos < SWITCH_THROTTLE) then
+        return
+    end
+    if(enableAlarmMessage) then
+        system.messageBox(string.format("ECU: Turbine switched off, throttle %d%%", throttlePos), 5)
+    end
+    alarmh.Audio(OFF_AUDIO)
+    if(enableAlarmHaptic) then
+        system.vibration(true, 4)
+    end
+end
+
+----------------------------------------------------------------------
 -- Is the turbine stopped on purpose? Known from the ECU status, or from the turbine off switch.
 -- Converters without status: stopped if it does not turn (that was announced when it happened).
 local function updateQuiet()
@@ -880,6 +901,7 @@ local function updateQuiet()
     local limits = hasSensorMapping("rpm") and config.rpm
     local now    = nowSeconds()
     local quiet  = turbineStopped
+    local info
 
     if(not hasSensorMapping("status")) then
         quiet = standingStill
@@ -888,7 +910,10 @@ local function updateQuiet()
     if(enableAlarmCheck(turbineOffSwitch)) then
         switchOffAt = false
     else
-        switchOffAt = switchOffAt or now
+        if(not switchOffAt) then
+            switchOffAt = now
+            warnSwitchedOff()
+        end
         if(limits and rpm and rpm.valid and rpm.value >= limits.low.value and now - switchOffAt >= SWITCH_CHECK) then
             -- Still running: a wrong switch or direction must not hide the alarms
             if(not switchSaid and not quiet) then
@@ -906,7 +931,15 @@ local function updateQuiet()
     if(quiet and not sensorState.quiet) then
         disarmLowAlarms()
     end
-    sensorState.quiet = quiet
+    sensorState.quiet     = quiet
+    sensorState.switchOff = switchOffAt and true or false
+    sensorState.switchOn  = nil
+    if(turbineOffSwitch) then
+        info = system.getSwitchInfo(turbineOffSwitch)
+        if(info and info.assigned ~= false) then
+            sensorState.switchOn = not switchOffAt
+        end
+    end
 end
 
 ----------------------------------------------------------------------
@@ -1135,6 +1168,7 @@ local function loopBody()
     enableAlarmMessage = enableAlarmCheck(messageOffSwitch)
 
     throttlePos        = readThrottle()
+    sensorState.throttle = throttlePos
 
     readParamsFromSensor(SensorID)
 
@@ -1236,4 +1270,4 @@ lang = loadh.fileJson(string.format("%s/locale/%s.jsn", APP_ROOT, system.getLoca
     or loadh.fileJson(string.format("%s/locale/en.jsn", APP_ROOT))
     or {appName = "ECU", window1 = "ECU", window2 = "ECU"}
 
-return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='4.1', name=lang.appName}
+return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='4.2', name=lang.appName}

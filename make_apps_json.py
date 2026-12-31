@@ -3,7 +3,7 @@
 
 Usage: python3 make_apps_json.py [base address]
 
-The apps come from Apps.csv. The .lc files are compiled with Jeti Studio. Nothing is written if one
+The apps come from Apps.csv. The .lc files must be compiled first, see README.md. Nothing is written if one
 is missing or older than its .lua source, so old code is never published by mistake.
 
        python3 make_apps_json.py --sounds
@@ -74,9 +74,9 @@ def main():
         for lc in compiled:
             source = lc[:-3] + ".lua"
             if not os.path.isfile(lc):
-                problems.append(f"{lc} is missing - compile {source} with Jeti Studio")
+                problems.append(f"{lc} is missing - compile {source}")
             elif os.path.getmtime(source) > os.path.getmtime(lc):
-                problems.append(f"{lc} is older than {source} - compile it again with Jeti Studio")
+                problems.append(f"{lc} is older than {source} - compile it again")
         if problems:
             continue
 

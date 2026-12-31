@@ -75,7 +75,7 @@ Copy `radial.lc` and the full `radial/`, `batt/` and `sound/` folders to `Apps/`
 2. Open **Radial Dashboard** and choose **Engine make** and **Engine**. The cylinders and limits are shown below. Use the make `other` if yours is not listed.
 3. Select the RPM sensor. If there is only one, it is already selected.
 4. Select a temperature sensor for each cylinder. Leave cylinders without a sensor at `---`.
-5. Select the **ignition switch**, where on means that the engine can run. Without it, every engine stop gives an alarm.
+5. Select the **ignition switch**, where on means that the engine can run. Without it, every engine stop gives an alarm. A lightning symbol in the full window shows the position of the switch: green is on, grey is off. It does not show whether the ignition has power.
 6. Optional: select your **throttle stick**. See [Throttle](#throttle).
 7. Optional: select a switch that turns off alarm sound and vibration. Messages are still shown.
 8. Optional: select the **ignition battery**. See [Ignition battery](#ignition-battery).
@@ -90,6 +90,7 @@ The app works without it. With the throttle selected, it knows what you ask the 
 
 - **Engine not responding** warns when the throttle is high but the engine does not follow.
 - The messages for a stopped or too slow engine include the throttle position, for example "Engine stopped, throttle 45%". This is written to the flight log and helps you find the cause afterwards.
+- **A thin line along the left edge** of the full window follows the stick, with full throttle at the top. It turns red when the engine does not follow, and grey when the ignition is off.
 
 Full throttle must read as high. If your stick works the other way, reverse it when you select it.
 

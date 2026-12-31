@@ -62,6 +62,7 @@ Your turbine or converter is not in the list? See [Is your turbine missing?](sen
 | 🧾 | Gives a flight summary after a planned stop, for example "Run 12:32 154K 790° 1.7V Fuel 87%": run time, highest RPM, EGT and pump voltage, and fuel used |
 | 🔧 | Follows the pump voltage from run to run and tells you after landing if it rises, which can mean a clogged fuel filter |
 | 🎚️ | Optional: warns if the turbine does not follow the throttle, and logs the throttle position with the low RPM alarm |
+| ⚡ | Optional: shows the throttle position and the turbine switch in the full window, and warns if you switch the turbine off with the throttle up |
 | 🪲 | Reports important faults through a shared logger to make debugging easier |
 
 ## 🧩 Feature sets
@@ -275,8 +276,10 @@ Assigning a switch is optional. If no switch is assigned, alarms are always enab
 
 `ecu.lua` has two more optional settings. The app works without them:
 
-- **Turbine off switch (on = run)**: the switch you stop the turbine with. The app then knows that a stop was planned. If the turbine is still running 15 seconds after the switch was turned off, the app says "Check switch setup", because the switch is probably reversed.
-- **Throttle**: warns if the RPM stays too low for 8 seconds at 70% throttle or more. Full throttle must read as high.
+- **Turbine off switch (on = run)**: the switch you stop the turbine with. The app then knows that a stop was planned. If the turbine is still running 15 seconds after the switch was turned off, the app says "Check switch setup", because the switch is probably reversed. A lightning symbol in the full window shows the position of the switch: green is on, grey is off. It does not show whether the turbine is running.
+- **Throttle**: warns if the RPM stays too low for 8 seconds at 70% throttle or more. Full throttle must read as high. A thin line along the left edge of the full window follows the stick, with full throttle at the top. It turns red when the turbine does not follow the throttle, and grey when the turbine switch is off.
+
+With both selected, the app says "Turbine off" and shows the throttle position if you switch a running turbine off with the throttle at 20% or more. That is probably a mistake. A normal stop from idle stays silent.
 
 **Reset pump voltage history** starts the pump voltage comparison again. Use it when you change turbine, pump or fuel filter.
 

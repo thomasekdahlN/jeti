@@ -946,4 +946,4 @@ end
 lang = fileJson(string.format("Apps/ecu/locale/%s.jsn", system.getLocale()))
     or fileJson("Apps/ecu/locale/en.jsn")
     or {appName = "ECU", window1 = "ECU", window2 = "ECU"}
-return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='4.1', name=string.format("%s -16", lang.appName)}
+return {init=init, loop=loop, author="Thomas Ekdahl - thomas@ekdahl.no", version='4.2', name=string.format("%s -16", lang.appName)}

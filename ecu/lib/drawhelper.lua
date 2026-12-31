@@ -118,6 +118,24 @@ function drawhelper.gauge(cx, cy, outer, inner, value, limits, scale)
 end
 
 ----------------------------------------------------------------------
+-- Lightning symbol for the position of the turbine switch: green is on, grey is off
+function drawhelper.spark(cx, top, height, on)
+    local s = height / 23
+
+    arc = arc or lcd.renderer()
+    if(on) then lcd.setColor(10, 140, 60) else lcd.setColor(190, 190, 190) end
+    arc:reset()
+    arc:addPoint(cx + 3 * s, top)
+    arc:addPoint(cx - 7 * s, top + 12 * s)
+    arc:addPoint(cx - s, top + 12 * s)
+    arc:addPoint(cx - 5 * s, top + height)
+    arc:addPoint(cx + 7 * s, top + 9 * s)
+    arc:addPoint(cx, top + 9 * s)
+    arc:addPoint(cx + 3 * s, top)
+    arc:renderPolygon()
+end
+
+----------------------------------------------------------------------
 -- Progress bar with a text at each end. percent false = no valid reading, color is optional.
 -- Without lcd.renderer the display may have one color only, so the bar is a line below the text.
 function drawhelper.bar(x, y, width, height, percent, left, right, font, color)

@@ -1,75 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="Jeti ECU Turbine Telemetry">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-label="Jeti telemetry dashboards for turbines and radial engines, with voice alarms, battery monitoring, speed warnings, full stop and sensor list">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a1020"/>
-      <stop offset="0.55" stop-color="#1a1f4a"/>
-      <stop offset="1" stop-color="#7a2a12"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.82" cy="0.5" r="0.55">
-      <stop offset="0" stop-color="#ff8a3d" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#ffd2a8"/>
-    </linearGradient>
-    <linearGradient id="arc" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#38bdf8"/>
-      <stop offset="0.5" stop-color="#fbbf24"/>
-      <stop offset="1" stop-color="#ef4444"/>
-    </linearGradient>
-    <linearGradient id="chip" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0.06"/>
-    </linearGradient>
-    <clipPath id="round"><rect width="1280" height="340" rx="20"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1020"/><stop offset="0.55" stop-color="#1a1f4a"/><stop offset="1" stop-color="#7a2a12"/></linearGradient>
+    <radialGradient id="glow" cx="0.8" cy="0.5" r="0.55"><stop offset="0" stop-color="#ff8a3d" stop-opacity="0.5"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd2a8"/></linearGradient>
+    <clipPath id="round"><rect width="1280" height="380" rx="20"/></clipPath>
   </defs>
-
   <g clip-path="url(#round)">
-    <rect width="1280" height="340" fill="url(#bg)"/>
-    <rect width="1280" height="340" fill="url(#glow)"/>
-    <!-- faint grid -->
-    <g stroke="#ffffff" stroke-opacity="0.05">
-      <path d="M0 85H1280M0 170H1280M0 255H1280"/>
-      <path d="M160 0V340M320 0V340M480 0V340M640 0V340M800 0V340M960 0V340M1120 0V340"/>
-    </g>
-
-    <!-- gauge -->
-    <g transform="translate(1030 175)">
-      <circle r="128" fill="#05080f" fill-opacity="0.55" stroke="#ffffff" stroke-opacity="0.15" stroke-width="2"/>
-      <path d="M-92 92A130 130 0 1 1 92 92" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="16" stroke-linecap="round" transform="scale(0.85)"/>
-      <path d="M-92 92A130 130 0 1 1 78 -104" fill="none" stroke="url(#arc)" stroke-width="16" stroke-linecap="round" transform="scale(0.85)"/>
-      <g stroke="#ffffff" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round">
-        <path d="M-78 78L-68 68"/><path d="M-96 0L-84 0"/><path d="M-78 -78L-68 -68"/>
-        <path d="M0 -96L0 -84"/><path d="M78 -78L68 -68"/><path d="M96 0L84 0"/><path d="M78 78L68 68"/>
-      </g>
-      <!-- turbine fan -->
-      <g fill="#ffffff" fill-opacity="0.9">
-        <path d="M0 0C-6 -22 -6 -44 0 -58C6 -44 6 -22 0 0Z"/>
-        <path d="M0 0C-6 -22 -6 -44 0 -58C6 -44 6 -22 0 0Z" transform="rotate(60)"/>
-        <path d="M0 0C-6 -22 -6 -44 0 -58C6 -44 6 -22 0 0Z" transform="rotate(120)"/>
-        <path d="M0 0C-6 -22 -6 -44 0 -58C6 -44 6 -22 0 0Z" transform="rotate(180)"/>
-        <path d="M0 0C-6 -22 -6 -44 0 -58C6 -44 6 -22 0 0Z" transform="rotate(240)"/>
-        <path d="M0 0C-6 -22 -6 -44 0 -58C6 -44 6 -22 0 0Z" transform="rotate(300)"/>
-      </g>
-      <circle r="9" fill="#ff8a3d"/>
-      <text y="108" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff" fill-opacity="0.7" letter-spacing="3">RPM</text>
-    </g>
-
-    <!-- text -->
-    <text x="64" y="40" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#ff8a3d" letter-spacing="5">JETI LUA APP</text>
-    <text x="64" y="124" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="url(#title)">ECU Turbine</text>
-    <text x="64" y="196" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" fill="url(#title)">Telemetry</text>
-    <text x="64" y="242" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" fill="#cdd6f4">A silent cockpit for your turbine. Quiet until it matters.</text>
-
-    <!-- chips -->
-    <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ffffff">
-      <rect x="64" y="272" width="150" height="34" rx="17" fill="url(#chip)" stroke="#ffffff" stroke-opacity="0.2"/>
-      <text x="139" y="294" text-anchor="middle">Lua 5.3</text>
-      <rect x="228" y="272" width="210" height="34" rx="17" fill="url(#chip)" stroke="#ffffff" stroke-opacity="0.2"/>
-      <text x="333" y="294" text-anchor="middle">20+ alarms in one app</text>
-      <rect x="452" y="272" width="210" height="34" rx="17" fill="url(#chip)" stroke="#ffffff" stroke-opacity="0.2"/>
-      <text x="557" y="294" text-anchor="middle">Jeti DC / DS radios</text>
+    <rect width="1280" height="380" fill="url(#bg)"/>
+    <rect width="1280" height="380" fill="url(#glow)"/>
+    <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+      <text x="56" y="56" font-size="15" font-weight="700" fill="#ff8a3d" letter-spacing="4">LUA APPS FOR JETI DC / DS</text>
+      <text x="54" y="124" font-size="62" font-weight="800" fill="url(#title)">Telemetry</text>
+      <text x="54" y="188" font-size="62" font-weight="800" fill="url(#title)">Dashboards</text>
+      <text x="56" y="228" font-size="20" fill="#cdd6f4">A silent cockpit. Quiet until it matters.</text>
+      <rect x="56" y="258" width="124" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="118" y="280" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Voice alarms</text>
+      <rect x="190" y="258" width="150" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="265" y="280" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Fuel and battery</text>
+      <rect x="350" y="258" width="106" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="403" y="280" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Flight log</text>
+      <rect x="56" y="302" width="136" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="124" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Speed warning</text>
+      <rect x="202" y="302" width="100" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="252" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Full Stop</text>
+      <rect x="312" y="302" width="112" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="368" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Sensor list</text>
+      <rect x="434" y="302" width="112" height="34" rx="17" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.22"/>
+      <text x="490" y="324" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">208 sounds</text>
+      <rect x="560" y="36" width="330" height="308" rx="16" fill="#05080f" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="725" y="68" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Turbines</text>
+      <text x="725" y="90" text-anchor="middle" font-size="14" fill="#cdd6f4">RPM, EGT, pump, fuel and ECU battery</text>
+      <rect x="574" y="112" width="5" height="212" rx="2" fill="#3b4460"/><rect x="574" y="175.6" width="5" height="148.4" rx="2" fill="#ffffff"/>
+      <path d="M604.0 206.0A56 56 0 0 1 716.0 206.0" fill="none" stroke="#3b4460" stroke-width="20"/>
+      <path d="M604.0 206.0A56 56 0 0 1 680.6 153.9" fill="none" stroke="#22a35a" stroke-width="20"/>
+      <path d="M697.2 182.4L719.1 168.5" stroke="#fbbf24" stroke-width="3"/>
+      <path d="M701.8 192.4L726.6 184.4" stroke="#ef4444" stroke-width="3"/>
+      <text x="660" y="202" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">131K</text>
+      <text x="660" y="224" text-anchor="middle" font-size="13" font-weight="600" fill="#cdd6f4">RPM</text>
+      <path d="M746.0 206.0A56 56 0 0 1 858.0 206.0" fill="none" stroke="#3b4460" stroke-width="20"/>
+      <path d="M746.0 206.0A56 56 0 0 1 834.9 160.7" fill="none" stroke="#22a35a" stroke-width="20"/>
+      <path d="M839.2 182.4L861.1 168.5" stroke="#fbbf24" stroke-width="3"/>
+      <path d="M843.8 192.4L868.6 184.4" stroke="#ef4444" stroke-width="3"/>
+      <text x="802" y="202" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">590°</text>
+      <text x="802" y="224" text-anchor="middle" font-size="13" font-weight="600" fill="#cdd6f4">EGT</text>
+      <rect x="590" y="256" width="284" height="28" rx="4" fill="#3b4460"/><rect x="590" y="256" width="193.12" height="28" rx="4" fill="#22a35a"/>
+      <text x="600" y="275" font-size="14" font-weight="700" fill="#ffffff">Fuel 68%</text><text x="864" y="275" text-anchor="end" font-size="14" font-weight="700" fill="#ffffff">11 min</text>
+      <rect x="590" y="296" width="284" height="28" rx="4" fill="#3b4460"/><rect x="590" y="296" width="170.4" height="28" rx="4" fill="#22a35a"/>
+      <text x="600" y="315" font-size="14" font-weight="700" fill="#ffffff">Battery 60%</text><text x="864" y="315" text-anchor="end" font-size="14" font-weight="700" fill="#ffffff">7.5V</text>
+      <rect x="908" y="36" width="330" height="308" rx="16" fill="#05080f" fill-opacity="0.6" stroke="#ffffff" stroke-opacity="0.16"/>
+      <text x="1073" y="68" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">Radial engines</text>
+      <text x="1073" y="90" text-anchor="middle" font-size="14" fill="#cdd6f4">Every cylinder, RPM and ignition battery</text>
+      <rect x="922" y="112" width="5" height="212" rx="2" fill="#3b4460"/><rect x="922" y="207.4" width="5" height="116.6" rx="2" fill="#ffffff"/>
+      <text x="984" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="#cdd6f4">RPM</text>
+      <text x="984" y="184" text-anchor="middle" font-size="34" font-weight="800" fill="#ffffff">4202</text>
+      <text x="984" y="272" text-anchor="middle" font-size="13" font-weight="600" fill="#cdd6f4">1 to 9 cylinders</text>
+      <rect x="938" y="296" width="284" height="28" rx="4" fill="#3b4460"/><rect x="938" y="296" width="176.08" height="28" rx="4" fill="#22a35a"/>
+      <text x="948" y="315" font-size="14" font-weight="700" fill="#ffffff">Ignition 62%</text><text x="1212" y="315" text-anchor="end" font-size="14" font-weight="700" fill="#ffffff">7.9V</text>
+      <g transform="translate(1134 190) rotate(0)" fill="#22a35a"><rect x="-15" y="-82" width="30" height="62" rx="4"/><rect x="-19" y="-78" width="38" height="5" rx="1"/><rect x="-19" y="-69" width="38" height="5" rx="1"/><rect x="-19" y="-60" width="38" height="5" rx="1"/><rect x="-19" y="-51" width="38" height="5" rx="1"/><rect x="-19" y="-42" width="38" height="5" rx="1"/></g>
+      <text x="1134.0" y="140.0" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">115</text>
+      <g transform="translate(1134 190) rotate(-72)" fill="#2f6fe0"><rect x="-15" y="-82" width="30" height="62" rx="4"/><rect x="-19" y="-78" width="38" height="5" rx="1"/><rect x="-19" y="-69" width="38" height="5" rx="1"/><rect x="-19" y="-60" width="38" height="5" rx="1"/><rect x="-19" y="-51" width="38" height="5" rx="1"/><rect x="-19" y="-42" width="38" height="5" rx="1"/></g>
+      <text x="1080.7" y="178.7" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">88</text>
+      <g transform="translate(1134 190) rotate(-144)" fill="#22a35a"><rect x="-15" y="-82" width="30" height="62" rx="4"/><rect x="-19" y="-78" width="38" height="5" rx="1"/><rect x="-19" y="-69" width="38" height="5" rx="1"/><rect x="-19" y="-60" width="38" height="5" rx="1"/><rect x="-19" y="-51" width="38" height="5" rx="1"/><rect x="-19" y="-42" width="38" height="5" rx="1"/></g>
+      <text x="1101.1" y="241.3" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">105</text>
+      <g transform="translate(1134 190) rotate(-216)" fill="#ef4444"><rect x="-15" y="-82" width="30" height="62" rx="4"/><rect x="-19" y="-78" width="38" height="5" rx="1"/><rect x="-19" y="-69" width="38" height="5" rx="1"/><rect x="-19" y="-60" width="38" height="5" rx="1"/><rect x="-19" y="-51" width="38" height="5" rx="1"/><rect x="-19" y="-42" width="38" height="5" rx="1"/></g>
+      <text x="1166.9" y="241.3" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">144</text>
+      <g transform="translate(1134 190) rotate(-288)" fill="#fbbf24"><rect x="-15" y="-82" width="30" height="62" rx="4"/><rect x="-19" y="-78" width="38" height="5" rx="1"/><rect x="-19" y="-69" width="38" height="5" rx="1"/><rect x="-19" y="-60" width="38" height="5" rx="1"/><rect x="-19" y="-51" width="38" height="5" rx="1"/><rect x="-19" y="-42" width="38" height="5" rx="1"/></g>
+      <text x="1187.3" y="178.7" text-anchor="middle" font-size="16" font-weight="800" fill="#111">134</text>
+      <circle cx="1134" cy="190" r="27" fill="#2a3147" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/><circle cx="1134" cy="190" r="7" fill="#ff8a3d"/>
     </g>
   </g>
 </svg>
