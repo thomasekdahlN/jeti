@@ -483,11 +483,15 @@ test("both windows stay inside the canvas with extreme values and dark theme", f
     end
 end)
 
-test("critical cylinder flashes, cylinder without sensor is outline only", function()
+test("critical cylinder flashes, cylinder without sensor is plain grey", function()
     flying({cylinders = {1, 2}}); set(1, 150)
     local seen = {}
     for _ = 1, 8 do run(0.2); local _, p = draw(1); local _, n = p:gsub("line", ""); seen[n] = true end
-    assert(seen[3] and seen[4], "3 outlines, and 4 when flashing")
+    assert(seen[0] and seen[1], "no outlines, only the flashing one")
+    local _, drawn = draw(1)
+    local _, grey = drawn:gsub("190,190,190", "")
+    eq("grey cylinders", grey, 3)
+    eq("no question mark", drawn:find("?", 1, true), nil)
 end)
 
 test("a drawing fault does not stop the monitoring", function()

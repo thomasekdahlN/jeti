@@ -21,7 +21,7 @@ Monitors the temperature of every cylinder, the RPM and the ignition battery on 
 
 - **The engine at a glance**, seen from the front with cylinder 1 at 12 o'clock and the others counted counter clockwise.
 - **Each cylinder** shows its temperature now, with the highest value beside it.
-- **Colors:** 🟦 cold, 🟩 normal, 🟨 warning, 🟥 critical with a flashing outline. Grey means that the sensor is lost. An outline only means that no sensor is selected.
+- **Colors:** 🟦 cold, 🟩 normal, 🟨 warning, 🟥 critical with a flashing outline. Light grey means that no sensor is selected. Darker grey with a `?` means that the sensor is lost.
 - **RPM** now, highest and lowest, and the engine state. The RPM turns yellow and red at its limits.
 - **Ignition battery:** a bar with the charge left and the voltage, and above it the current and used mAh. It is green, yellow or red, like the battery bar in the turbine dashboard, and only shown if you select a battery.
 - **Two windows:** "Radial Dashboard" (full screen) and "Radial small".

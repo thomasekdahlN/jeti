@@ -891,9 +891,9 @@ local function drawCylinder(i)
     local p = i * 6 - 5
     local black
 
-    if(sensorId(i) == 0) then -- No sensor selected: outline only
-        lcd.setColor(150, 150, 150)
-        shapes[i]:renderPolyline(1)
+    if(sensorId(i) == 0) then -- No sensor selected: plain light grey. A thin outline is hard to see
+        lcd.setColor(190, 190, 190)
+        shapes[i]:renderPolygon()
         return
     end
 
@@ -1014,8 +1014,8 @@ local function drawSmall()
         x = (i - 1) % perRow * step + 1
         y = 45 + (i - 1) // perRow * 12
         if(sensorId(i) == 0) then
-            lcd.setColor(150, 150, 150)
-            lcd.drawRectangle(x, y, step - 2, height)
+            lcd.setColor(190, 190, 190)
+            lcd.drawFilledRectangle(x, y, step - 2, height)
         else
             black = setLevelColor(i)
             lcd.drawFilledRectangle(x, y, step - 2, height)
